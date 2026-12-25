@@ -1,0 +1,48 @@
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
+import { defineConfig } from 'vitest/config'
+
+/** Cho phép mở qua đường hầm HTTPS của cloudflared khi thử trên điện thoại. */
+const TUNNEL_HOSTS = ['.trycloudflare.com']
+
+export default defineConfig({
+  // Đường dẫn tương đối để chạy được cả trong Capacitor.
+  base: './',
+  server: { allowedHosts: TUNNEL_HOSTS },
+  preview: { allowedHosts: TUNNEL_HOSTS },
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'prompt',
+      includeAssets: ['icons/*'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3,m4a}'],
+        globIgnores: ['**/*cyrillic*', '**/*greek*'],
+        maximumFileSizeToCacheInBytes: 3_000_000,
+      },
+      manifest: {
+        name: 'Nghe Nói Tiếng Trung',
+        short_name: 'Nghe Nói',
+        description: 'Học nghe và nói tiếng Trung giao tiếp cho người Việt.',
+        lang: 'vi',
+        display: 'standalone',
+        orientation: 'portrait',
+        start_url: './',
+        scope: './',
+        background_color: '#eef3fb',
+        theme_color: '#1d3fa6',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+    }),
+  ],
+  test: {
+    include: ['src/**/*.test.{ts,tsx}'],
+    coverage: { include: ['src/**'], exclude: ['src/main.tsx', '**/*.test.*'] },
+  },
+})

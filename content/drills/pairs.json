@@ -1,0 +1,238 @@
+[
+  {
+    "id": "zao-zhao",
+    "group": "z / zh",
+    "tip": "z: đầu lưỡi thẳng, chạm sau răng. zh: cong đầu lưỡi lên vòm miệng.",
+    "sounds": [
+      {
+        "id": "pair-zao-zhao-1",
+        "hanzi": "早",
+        "pinyin": "zǎo",
+        "meaning": "sớm",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-zao-zhao-2",
+        "hanzi": "找",
+        "pinyin": "zhǎo",
+        "meaning": "tìm",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "zi-zhi",
+    "group": "z / zh",
+    "tip": "z: đầu lưỡi thẳng, chạm sau răng. zh: cong đầu lưỡi lên vòm miệng.",
+    "sounds": [
+      {
+        "id": "pair-zi-zhi-1",
+        "hanzi": "字",
+        "pinyin": "zì",
+        "meaning": "chữ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-zi-zhi-2",
+        "hanzi": "至",
+        "pinyin": "zhì",
+        "meaning": "đến",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "cao-chao",
+    "group": "c / ch",
+    "tip": "c và ch đều bật hơi mạnh. c: lưỡi thẳng sau răng. ch: cong lưỡi.",
+    "sounds": [
+      {
+        "id": "pair-cao-chao-1",
+        "hanzi": "草",
+        "pinyin": "cǎo",
+        "meaning": "cỏ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-cao-chao-2",
+        "hanzi": "炒",
+        "pinyin": "chǎo",
+        "meaning": "xào",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ci-chi",
+    "group": "c / ch",
+    "tip": "c và ch đều bật hơi mạnh. c: lưỡi thẳng sau răng. ch: cong lưỡi.",
+    "sounds": [
+      {
+        "id": "pair-ci-chi-1",
+        "hanzi": "词",
+        "pinyin": "cí",
+        "meaning": "từ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-ci-chi-2",
+        "hanzi": "迟",
+        "pinyin": "chí",
+        "meaning": "muộn",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "si-shi",
+    "group": "s / sh",
+    "tip": "s: lưỡi thẳng, như “x” tiếng Việt. sh: cong lưỡi, như “s” đọc nặng.",
+    "sounds": [
+      {
+        "id": "pair-si-shi-1",
+        "hanzi": "四",
+        "pinyin": "sì",
+        "meaning": "số bốn",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-si-shi-2",
+        "hanzi": "是",
+        "pinyin": "shì",
+        "meaning": "là",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "san-shan",
+    "group": "s / sh",
+    "tip": "s: lưỡi thẳng, như “x” tiếng Việt. sh: cong lưỡi, như “s” đọc nặng.",
+    "sounds": [
+      {
+        "id": "pair-san-shan-1",
+        "hanzi": "三",
+        "pinyin": "sān",
+        "meaning": "số ba",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-san-shan-2",
+        "hanzi": "山",
+        "pinyin": "shān",
+        "meaning": "núi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ji-qi-xi",
+    "group": "j / q / x",
+    "tip": "j: không bật hơi. q: cùng vị trí nhưng bật hơi mạnh. x: chỉ xì hơi, không chặn lưỡi.",
+    "sounds": [
+      {
+        "id": "pair-ji-qi-xi-1",
+        "hanzi": "鸡",
+        "pinyin": "jī",
+        "meaning": "gà",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-ji-qi-xi-2",
+        "hanzi": "七",
+        "pinyin": "qī",
+        "meaning": "số bảy",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-ji-qi-xi-3",
+        "hanzi": "西",
+        "pinyin": "xī",
+        "meaning": "phía tây",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "jian-qian-xian",
+    "group": "j / q / x",
+    "tip": "j: không bật hơi. q: cùng vị trí nhưng bật hơi mạnh. x: chỉ xì hơi, không chặn lưỡi.",
+    "sounds": [
+      {
+        "id": "pair-jian-qian-xian-1",
+        "hanzi": "见",
+        "pinyin": "jiàn",
+        "meaning": "gặp",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-jian-qian-xian-2",
+        "hanzi": "欠",
+        "pinyin": "qiàn",
+        "meaning": "nợ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "pair-jian-qian-xian-3",
+        "hanzi": "现",
+        "pinyin": "xiàn",
+        "meaning": "hiện ra",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  }
+]

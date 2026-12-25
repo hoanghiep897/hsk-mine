@@ -1,0 +1,200 @@
+import { useEffect, useRef, useState } from 'react'
+import { useServices } from '../../app/services'
+import type { Player } from '../../app/usePlayer'
+import { compareHeard, type Comparison } from '../../core/speech/compare'
+import type { Clip } from '../../platform/audio/types'
+import type { ListenFailure, Listening } from '../../platform/recognition/recognizer'
+import type { MicFailure, Recording } from '../../platform/recorder/recorder'
+import { Button } from '../../ui/Button'
+import { Notice } from '../../ui/Notice'
+
+const MIC_MESSAGES: Readonly<Record<MicFailure, { title: string; body: string }>> = {
+  denied: {
+    title: 'App chưa được dùng micro',
+    body: 'Bấm biểu tượng cạnh thanh địa chỉ, cho phép Micro rồi tải lại trang. Trên iPhone: Cài đặt, Safari, Micro.',
+  },
+  'no-mic': { title: 'Không tìm thấy micro', body: 'Cắm hoặc bật micro rồi thử lại.' },
+  busy: { title: 'Micro đang bận', body: 'Tắt cuộc gọi hoặc ứng dụng khác đang dùng micro rồi thử lại.' },
+  insecure: { title: 'Cần mở app qua HTTPS', body: 'Trình duyệt chỉ cho ghi âm khi địa chỉ bắt đầu bằng https://.' },
+  unsupported: {
+    title: 'Trình duyệt này không ghi âm được',
+    body: 'Hãy mở bằng Safari trên iPhone hoặc Chrome trên Android, không mở trong Zalo hay Facebook.',
+  },
+  failed: { title: 'Không ghi âm được', body: 'Thử lại một lần nữa. Nếu vẫn lỗi, hãy tải lại trang.' },
+}
+const LISTEN_MESSAGES: Readonly<Record<ListenFailure, string>> = {
+  unsupported: 'Trình duyệt này không nhận được giọng nói tiếng Trung.',
+  insecure: 'Cần mở app qua HTTPS để dùng phần này.',
+  denied: 'App chưa được phép dùng micro hoặc nhận giọng nói.',
+  'no-speech': 'Máy không nghe thấy gì. Nói to hơn, gần micro hơn.',
+  network: 'Phần này cần có mạng.',
+  failed: 'Máy chưa nghe được. Hãy thử lại.',
+}
+const PRACTICE_ANYWAY = 'Bạn vẫn luyện được: nghe mẫu rồi nói to theo.'
+
+type Phase = 'idle' | 'opening' | 'recording' | 'listening'
+
+function recordLabel(phase: Phase, hasRecording: boolean): string {
+  if (phase === 'opening') return 'Đang mở micro, hãy bấm Cho phép'
+  if (phase === 'recording') return 'Đang ghi, bấm để dừng'
+  return hasRecording ? 'Ghi lại' : 'Bấm để ghi âm'
+}
+
+function HeardResult({ result }: { result: Comparison }) {
+  const box = useRef<HTMLDivElement>(null)
+  // Kết quả nằm dưới nút bấm nên có thể bị thanh dưới cùng che mất.
+  useEffect(() => box.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), [result])
+  return (
+    <div ref={box} role="status" className="scroll-mb-28 rounded-2xl bg-surface p-4">
+      <p className="font-bold">{result.isExact ? 'Máy nghe ra đúng câu' : 'Máy nghe ra câu khác'}</p>
+      {!result.isExact && (
+        <>
+          <p lang="zh-CN" className="mt-1 text-xl">
+            {result.heard || '(không rõ)'}
+          </p>
+          <p className="mt-2 text-base text-muted">Câu mẫu, chữ gạch chân là chữ máy chưa nghe ra:</p>
+          <p lang="zh-CN" className="text-xl">
+            {result.chars.map(({ char, isHeard }, index) => (
+              <span key={index} className={isHeard ? '' : 'text-bad underline decoration-2 underline-offset-4'}>
+                {char}
+              </span>
+            ))}
+          </p>
+        </>
+      )}
+      <p className="mt-2 text-base text-muted">
+        Đây không phải điểm phát âm. Máy đoán chữ theo ngữ cảnh nên không biết bạn đọc đúng thanh điệu hay chưa, và có
+        thể ghi chữ khác cùng âm. Hãy tự nghe lại so với mẫu.
+      </p>
+    </div>
+  )
+}
+
+type Props = { player: Player; name: string; clip: Clip }
+
+/** Ghi âm, nghe lại, so với mẫu. Đặt key theo câu để mỗi câu bắt đầu mới. */
+export function RecordPanel({ player, name, clip }: Props) {
+  const { recorder, recognizer } = useServices()
+  const [phase, setPhase] = useState<Phase>('idle')
+  const [ownUrl, setOwnUrl] = useState<string | null>(null)
+  const [micFailure, setMicFailure] = useState<MicFailure | null>(() => recorder.unavailableReason())
+  const [heard, setHeard] = useState<Comparison | null>(null)
+  const [listenFailure, setListenFailure] = useState<ListenFailure | null>(null)
+  const active = useRef<Recording | Listening | null>(null)
+  const isMounted = useRef(true)
+
+  useEffect(() => {
+    isMounted.current = true
+    return () => {
+      isMounted.current = false
+      active.current?.stop()
+    }
+  }, [])
+  useEffect(() => () => void (ownUrl && URL.revokeObjectURL(ownUrl)), [ownUrl])
+
+  const startRecording = async () => {
+    player.stop()
+    setPhase('opening')
+    const started = await recorder.start()
+    if (!started.ok) {
+      setMicFailure(started.reason)
+      setPhase('idle')
+      return
+    }
+    // Người học có thể đã rời màn hình trong lúc hộp thoại xin quyền đang mở.
+    if (!isMounted.current) {
+      started.recording.stop()
+      return
+    }
+    setMicFailure(null)
+    active.current = started.recording
+    setPhase('recording')
+    try {
+      const blob = await started.recording.result
+      if (isMounted.current) setOwnUrl(URL.createObjectURL(blob))
+    } catch (cause) {
+      console.error(cause)
+      setMicFailure('failed')
+    } finally {
+      active.current = null
+      setPhase('idle')
+    }
+  }
+
+  const checkSpeech = async () => {
+    player.stop()
+    setHeard(null)
+    setListenFailure(null)
+    setPhase('listening')
+    const listening = recognizer.listen()
+    active.current = listening
+    const result = await listening.result
+    active.current = null
+    setPhase('idle')
+    if (result.ok) setHeard(compareHeard(clip.hanzi, result.alternatives))
+    else setListenFailure(result.reason)
+  }
+
+  const playCompare = async (url: string) => {
+    const model = await player.play(`${name}:so-sanh`, clip)
+    if (model.status === 'ended' && isMounted.current) await player.playUrl(`${name}:so-sanh`, url)
+  }
+
+  const isRecording = phase === 'recording'
+  const isBusy = phase === 'opening' || phase === 'listening'
+
+  return (
+    <div className="space-y-3">
+      <Button
+        icon={isRecording ? 'stop' : 'mic'}
+        className={`min-h-20 w-full text-xl ${isRecording ? 'bg-bad! text-page!' : ''}`}
+        disabled={isBusy}
+        onClick={() => (isRecording ? active.current?.stop() : void startRecording())}
+      >
+        {recordLabel(phase, ownUrl !== null)}
+      </Button>
+      {micFailure && (
+        <Notice title={MIC_MESSAGES[micFailure].title} tone="bad">
+          <p>{MIC_MESSAGES[micFailure].body}</p>
+          <p>{PRACTICE_ANYWAY}</p>
+        </Notice>
+      )}
+      {ownUrl && (
+        <div className="flex gap-3">
+          <Button
+            variant="secondary"
+            icon="play"
+            className="flex-1 px-3! whitespace-nowrap"
+            disabled={phase !== 'idle'}
+            onClick={() => void player.playUrl(`${name}:toi`, ownUrl)}
+          >
+            Giọng tôi
+          </Button>
+          <Button
+            variant="secondary"
+            icon="play"
+            className="flex-1 px-3! whitespace-nowrap"
+            disabled={phase !== 'idle'}
+            onClick={() => void playCompare(ownUrl)}
+          >
+            Mẫu rồi tôi
+          </Button>
+        </div>
+      )}
+      {recognizer.isSupported() ? (
+        <div>
+          <Button variant="quiet" className="w-full" disabled={phase !== 'idle'} onClick={() => void checkSpeech()}>
+            {phase === 'listening' ? 'Đang nghe, bạn nói đi…' : 'Thử xem máy có nghe ra không'}
+          </Button>
+          <p className="text-center text-sm text-muted">
+            Cần mạng. Trình duyệt có thể gửi giọng nói tới máy chủ của Google hoặc Apple.
+          </p>
+        </div>
+      ) : (
+        <p className="text-base text-muted">Trình duyệt này không có phần nhận giọng nói. Ghi âm vẫn dùng bình thường.</p>
+      )}
+      {listenFailure && <Notice title={LISTEN_MESSAGES[listenFailure]} />}
+      {heard && <HeardResult result={heard} />}
+    </div>
+  )
+}

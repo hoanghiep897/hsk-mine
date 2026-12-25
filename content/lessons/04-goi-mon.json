@@ -1,0 +1,624 @@
+{
+  "id": "goi-mon",
+  "stage": "du-lich",
+  "order": 4,
+  "title": "Gọi món",
+  "goal": "Vào quán, gọi món, dặn khẩu vị và tính tiền.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Gọi món bằng 我要",
+      "body": "我要 (wǒ yào) + số lượng + món. Không biết tên món thì chỉ vào thực đơn và nói 这个.",
+      "examples": [
+        {
+          "hanzi": "这个",
+          "pinyin": "zhège",
+          "sandhi": [],
+          "meaning": "cái này",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "一份",
+          "pinyin": "yī fèn",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "yí",
+              "rule": "yi-4"
+            }
+          ],
+          "meaning": "một phần",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "一杯",
+          "pinyin": "yī bēi",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "một ly",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Âm bật hơi ch",
+      "body": "吃 (chī) và 炒 (chǎo) cong lưỡi và bật hơi mạnh. Để tay trước miệng, bạn phải thấy hơi thổi ra.",
+      "examples": [
+        {
+          "hanzi": "吃",
+          "pinyin": "chī",
+          "sandhi": [],
+          "meaning": "ăn",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "炒",
+          "pinyin": "chǎo",
+          "sandhi": [],
+          "meaning": "xào, rang",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l04-hai-nguoi",
+      "hanzi": "你好，两位。",
+      "pinyin": "Nǐ hǎo, liǎng wèi.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ní",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Xin chào, hai người.",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo",
+          "hint": "hảo hạng: tốt"
+        },
+        {
+          "hanzi": "两",
+          "reading": "lưỡng",
+          "hint": "lưỡng: hai"
+        },
+        {
+          "hanzi": "位",
+          "reading": "vị",
+          "hint": "quý vị"
+        }
+      ],
+      "topic": "nha-hang",
+      "stage": "du-lich",
+      "note": "位 là cách đếm người lịch sự. Một người là 一位 (yī wèi).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l04-thuc-don",
+      "hanzi": "请给我菜单。",
+      "pinyin": "Qǐng gěi wǒ càidān.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "géi",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Cho tôi xin thực đơn.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh",
+          "hint": "thỉnh cầu: xin"
+        },
+        {
+          "hanzi": "给",
+          "reading": "cấp",
+          "hint": "cung cấp: đưa"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "菜单",
+          "reading": "thái đơn",
+          "hint": "đơn: tờ giấy"
+        }
+      ],
+      "topic": "nha-hang",
+      "stage": "du-lich",
+      "note": "Nhiều quán chỉ có thực đơn quét mã trên bàn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l04-mon-nay",
+      "hanzi": "我要这个。",
+      "pinyin": "Wǒ yào zhège.",
+      "sandhi": [],
+      "meaning": "Tôi muốn món này.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu",
+          "hint": "cần"
+        },
+        {
+          "hanzi": "这个",
+          "reading": "giá cá"
+        }
+      ],
+      "topic": "nha-hang",
+      "stage": "du-lich",
+      "note": "Vừa nói vừa chỉ vào hình trong thực đơn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l04-com-rang",
+      "hanzi": "来一份炒饭。",
+      "pinyin": "Lái yī fèn chǎofàn.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Cho một phần cơm rang.",
+      "hanviet": [
+        {
+          "hanzi": "来",
+          "reading": "lai"
+        },
+        {
+          "hanzi": "一份",
+          "reading": "nhất phần"
+        },
+        {
+          "hanzi": "炒饭",
+          "reading": "sao phạn"
+        }
+      ],
+      "topic": "nha-hang",
+      "stage": "du-lich",
+      "note": "来 + số lượng + món là cách gọi món tự nhiên ở quán.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l04-khong-cay",
+      "hanzi": "不要辣。",
+      "pinyin": "Bù yào là.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Bú",
+          "rule": "bu-4"
+        }
+      ],
+      "meaning": "Đừng cho cay.",
+      "hanviet": [
+        {
+          "hanzi": "不要",
+          "reading": "bất yếu"
+        },
+        {
+          "hanzi": "辣",
+          "reading": "lạt"
+        }
+      ],
+      "topic": "khau-vi",
+      "stage": "du-lich",
+      "note": "Ít cay là 微辣 (wēi là).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l04-khong-an-thit-lon",
+      "hanzi": "我不吃猪肉。",
+      "pinyin": "Wǒ bù chī zhūròu.",
+      "sandhi": [],
+      "meaning": "Tôi không ăn thịt lợn.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "不",
+          "reading": "bất"
+        },
+        {
+          "hanzi": "吃",
+          "reading": "ngật"
+        },
+        {
+          "hanzi": "猪肉",
+          "reading": "trư nhục"
+        }
+      ],
+      "topic": "khau-vi",
+      "stage": "du-lich",
+      "note": "Thay 猪肉 bằng 牛肉 (niúròu) nếu không ăn thịt bò.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Âm Hán Việt của 吃 có sách ghi ngật, có sách ghi khiết. Câu tiếng Trung thì chắc chắn."
+      }
+    },
+    {
+      "id": "l04-chai-nuoc",
+      "hanzi": "我要一瓶水。",
+      "pinyin": "Wǒ yào yī píng shuǐ.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Tôi muốn một chai nước.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu",
+          "hint": "cần"
+        },
+        {
+          "hanzi": "一瓶",
+          "reading": "nhất bình",
+          "hint": "bình: chai"
+        },
+        {
+          "hanzi": "水",
+          "reading": "thủy"
+        }
+      ],
+      "topic": "do-uong",
+      "stage": "du-lich",
+      "note": "Quán Trung Quốc thường rót nước nóng. Muốn nước lạnh thì nói 冰水 (bīng shuǐ).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l04-rat-ngon",
+      "hanzi": "很好吃！",
+      "pinyin": "Hěn hǎochī!",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Hén",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Rất ngon!",
+      "hanviet": [
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "好吃",
+          "reading": "hảo ngật",
+          "hint": "ăn tốt"
+        }
+      ],
+      "topic": "khau-vi",
+      "stage": "du-lich",
+      "note": "Đồ uống ngon thì nói 很好喝 (hěn hǎohē).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Âm Hán Việt của 吃 có sách ghi ngật, có sách ghi khiết. Câu tiếng Trung thì chắc chắn."
+      }
+    },
+    {
+      "id": "l04-tinh-tien",
+      "hanzi": "服务员，买单！",
+      "pinyin": "Fúwùyuán, mǎidān!",
+      "sandhi": [],
+      "meaning": "Phục vụ ơi, tính tiền!",
+      "hanviet": [
+        {
+          "hanzi": "服务员",
+          "reading": "phục vụ viên"
+        },
+        {
+          "hanzi": "买单",
+          "reading": "mãi đơn"
+        }
+      ],
+      "topic": "nha-hang",
+      "stage": "du-lich",
+      "note": "Gọi to trong quán là bình thường, không bị coi là bất lịch sự.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l04-quet-the",
+      "hanzi": "可以刷卡吗？",
+      "pinyin": "Kěyǐ shuākǎ ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Quẹt thẻ được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ",
+          "hint": "có thể"
+        },
+        {
+          "hanzi": "刷卡",
+          "reading": "xoát tạp"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "thanh-toan",
+      "stage": "du-lich",
+      "note": "Phần lớn nơi ở Trung Quốc thanh toán bằng quét mã Alipay hoặc WeChat.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Ở quán ăn",
+    "situation": "Bạn và một người bạn vào quán ăn trưa.",
+    "roles": [
+      {
+        "id": "phuc-vu",
+        "name": "Phục vụ"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l04-d1",
+        "role": "phuc-vu",
+        "hanzi": "您好，几位？",
+        "pinyin": "Nín hǎo, jǐ wèi?",
+        "sandhi": [],
+        "meaning": "Xin chào, mấy người ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l04-d2",
+        "role": "ban",
+        "hanzi": "两位。请给我菜单。",
+        "pinyin": "Liǎng wèi. Qǐng gěi wǒ càidān.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Hai người. Cho tôi xin thực đơn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l04-d3",
+        "role": "phuc-vu",
+        "hanzi": "好的。您要吃什么？",
+        "pinyin": "Hǎo de. Nín yào chī shénme?",
+        "sandhi": [],
+        "meaning": "Vâng. Anh chị muốn ăn gì?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l04-d4",
+        "role": "ban",
+        "hanzi": "我要这个，来两份。不要辣。",
+        "pinyin": "Wǒ yào zhège, lái liǎng fèn. Bù yào là.",
+        "sandhi": [
+          {
+            "index": 7,
+            "spoken": "Bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Tôi muốn món này, cho hai phần. Đừng cho cay.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l04-d5",
+        "role": "phuc-vu",
+        "hanzi": "喝什么？",
+        "pinyin": "Hē shénme?",
+        "sandhi": [],
+        "meaning": "Uống gì ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l04-d6",
+        "role": "ban",
+        "hanzi": "两瓶水，谢谢。",
+        "pinyin": "Liǎng píng shuǐ, xièxie.",
+        "sandhi": [],
+        "meaning": "Hai chai nước, cảm ơn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l04-d7",
+        "role": "phuc-vu",
+        "hanzi": "好的，请稍等。",
+        "pinyin": "Hǎo de, qǐng shāo děng.",
+        "sandhi": [],
+        "meaning": "Vâng, xin chờ một chút.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l04-d8",
+        "role": "ban",
+        "hanzi": "服务员，买单！",
+        "pinyin": "Fúwùyuán, mǎidān!",
+        "sandhi": [],
+        "meaning": "Phục vụ ơi, tính tiền!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

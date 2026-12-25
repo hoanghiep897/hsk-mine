@@ -1,0 +1,659 @@
+{
+  "id": "gioi-thieu-cong-viec",
+  "stage": "cau-noi",
+  "order": 7,
+  "title": "Giới thiệu công việc, hẹn giờ",
+  "goal": "Giới thiệu nghề nghiệp, trao danh thiếp và hẹn gặp đối tác.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Nói nghề và nơi làm",
+      "body": "我是 (wǒ shì) + chức vụ. 我在 (wǒ zài) + công ty + 工作 (gōngzuò) là làm việc ở đâu.",
+      "examples": [
+        {
+          "hanzi": "公司",
+          "pinyin": "gōngsī",
+          "sandhi": [],
+          "meaning": "công ty",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "工作",
+          "pinyin": "gōngzuò",
+          "sandhi": [],
+          "meaning": "công việc, làm việc",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hẹn giờ từ lớn đến nhỏ",
+      "body": "Nói ngày trước, rồi buổi, rồi giờ.",
+      "examples": [
+        {
+          "hanzi": "明天下午",
+          "pinyin": "míngtiān xiàwǔ",
+          "sandhi": [],
+          "meaning": "chiều mai",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "下午三点",
+          "pinyin": "xiàwǔ sān diǎn",
+          "sandhi": [],
+          "meaning": "ba giờ chiều",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Gọi họ kèm chức vụ",
+      "body": "Trong công việc, gọi họ trước, chức vụ sau. Quản lý họ Vương là 王经理.",
+      "examples": [
+        {
+          "hanzi": "王经理",
+          "pinyin": "Wáng jīnglǐ",
+          "sandhi": [],
+          "meaning": "quản lý Vương",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "我姓阮",
+          "pinyin": "wǒ xìng Ruǎn",
+          "sandhi": [],
+          "meaning": "tôi họ Nguyễn",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l07-lam-nghe-gi",
+      "hanzi": "你做什么工作？",
+      "pinyin": "Nǐ zuò shénme gōngzuò?",
+      "sandhi": [],
+      "meaning": "Bạn làm nghề gì?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "做",
+          "reading": "tố"
+        },
+        {
+          "hanzi": "什么",
+          "reading": "thập ma"
+        },
+        {
+          "hanzi": "工作",
+          "reading": "công tác"
+        }
+      ],
+      "topic": "cong-viec",
+      "stage": "cau-noi",
+      "note": "Với đối tác lớn tuổi, đổi 你 thành 您.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-cong-ty-viet-nam",
+      "hanzi": "我在一家越南公司工作。",
+      "pinyin": "Wǒ zài yī jiā Yuènán gōngsī gōngzuò.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Tôi làm việc ở một công ty Việt Nam.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "一家",
+          "reading": "nhất gia"
+        },
+        {
+          "hanzi": "越南",
+          "reading": "Việt Nam"
+        },
+        {
+          "hanzi": "公司",
+          "reading": "công ty"
+        },
+        {
+          "hanzi": "工作",
+          "reading": "công tác"
+        }
+      ],
+      "topic": "cong-viec",
+      "stage": "cau-noi",
+      "note": "家 là từ để đếm công ty, cửa hàng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-quan-ly-kinh-doanh",
+      "hanzi": "我是销售经理。",
+      "pinyin": "Wǒ shì xiāoshòu jīnglǐ.",
+      "sandhi": [],
+      "meaning": "Tôi là quản lý kinh doanh.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "销售",
+          "reading": "tiêu thụ",
+          "hint": "bán hàng"
+        },
+        {
+          "hanzi": "经理",
+          "reading": "kinh lý",
+          "hint": "quản lý"
+        }
+      ],
+      "topic": "cong-viec",
+      "stage": "cau-noi",
+      "note": "Thay bằng nghề của bạn, ví dụ 工程师 (gōngchéngshī) là kỹ sư.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-danh-thiep",
+      "hanzi": "这是我的名片。",
+      "pinyin": "Zhè shì wǒ de míngpiàn.",
+      "sandhi": [],
+      "meaning": "Đây là danh thiếp của tôi.",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "我的",
+          "reading": "ngã đích"
+        },
+        {
+          "hanzi": "名片",
+          "reading": "danh phiến",
+          "hint": "danh: tên"
+        }
+      ],
+      "topic": "xa-giao",
+      "stage": "cau-noi",
+      "note": "Đưa và nhận danh thiếp bằng hai tay. Ngày nay nhiều người thêm WeChat thay danh thiếp.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-giup-do",
+      "hanzi": "请多关照。",
+      "pinyin": "Qǐng duō guānzhào.",
+      "sandhi": [],
+      "meaning": "Mong được giúp đỡ.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh",
+          "hint": "thỉnh cầu: xin"
+        },
+        {
+          "hanzi": "多",
+          "reading": "đa",
+          "hint": "đa số: nhiều"
+        },
+        {
+          "hanzi": "关照",
+          "reading": "quan chiếu",
+          "hint": "quan tâm"
+        }
+      ],
+      "topic": "xa-giao",
+      "stage": "cau-noi",
+      "note": "Câu xã giao khi mới gặp đối tác hoặc đồng nghiệp mới.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-mai-co-thoi-gian",
+      "hanzi": "您明天有时间吗？",
+      "pinyin": "Nín míngtiān yǒu shíjiān ma?",
+      "sandhi": [],
+      "meaning": "Ngày mai ông/bà có thời gian không?",
+      "hanviet": [
+        {
+          "hanzi": "您",
+          "reading": "nâm"
+        },
+        {
+          "hanzi": "明天",
+          "reading": "minh thiên"
+        },
+        {
+          "hanzi": "有",
+          "reading": "hữu",
+          "hint": "sở hữu: có"
+        },
+        {
+          "hanzi": "时间",
+          "reading": "thời gian"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "hen-gio",
+      "stage": "cau-noi",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Âm Hán Việt của 您 không thống nhất giữa các từ điển (nâm, nhẫm). Câu tiếng Trung thì chắc chắn."
+      }
+    },
+    {
+      "id": "l07-ba-gio-chieu",
+      "hanzi": "下午三点方便吗？",
+      "pinyin": "Xiàwǔ sān diǎn fāngbiàn ma?",
+      "sandhi": [],
+      "meaning": "Ba giờ chiều có tiện không?",
+      "hanviet": [
+        {
+          "hanzi": "下午",
+          "reading": "hạ ngọ",
+          "hint": "ngọ: giữa trưa"
+        },
+        {
+          "hanzi": "三",
+          "reading": "tam"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm"
+        },
+        {
+          "hanzi": "方便",
+          "reading": "phương tiện",
+          "hint": "thuận tiện"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "hen-gio",
+      "stage": "cau-noi",
+      "note": "方便吗 lịch sự hơn 可以吗 khi hẹn đối tác.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-gap-o-dau",
+      "hanzi": "我们在哪里见面？",
+      "pinyin": "Wǒmen zài nǎlǐ jiànmiàn?",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "ná",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Chúng ta gặp nhau ở đâu?",
+      "hanviet": [
+        {
+          "hanzi": "我们",
+          "reading": "ngã môn"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "哪里",
+          "reading": "na lý"
+        },
+        {
+          "hanzi": "见面",
+          "reading": "kiến diện",
+          "hint": "diện: mặt"
+        }
+      ],
+      "topic": "hen-gio",
+      "stage": "cau-noi",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-den-dung-gio",
+      "hanzi": "我会准时到。",
+      "pinyin": "Wǒ huì zhǔnshí dào.",
+      "sandhi": [],
+      "meaning": "Tôi sẽ đến đúng giờ.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "会",
+          "reading": "hội"
+        },
+        {
+          "hanzi": "准时",
+          "reading": "chuẩn thời",
+          "hint": "đúng giờ"
+        },
+        {
+          "hanzi": "到",
+          "reading": "đáo"
+        }
+      ],
+      "topic": "hen-gio",
+      "stage": "cau-noi",
+      "note": "会 ở đây nghĩa là “sẽ”.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l07-den-muon",
+      "hanzi": "不好意思，我会晚到十分钟。",
+      "pinyin": "Bù hǎoyìsi, wǒ huì wǎn dào shí fēnzhōng.",
+      "sandhi": [],
+      "meaning": "Xin lỗi, tôi sẽ đến muộn mười phút.",
+      "hanviet": [
+        {
+          "hanzi": "不",
+          "reading": "bất"
+        },
+        {
+          "hanzi": "好意思",
+          "reading": "hảo ý tứ"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "会",
+          "reading": "hội"
+        },
+        {
+          "hanzi": "晚",
+          "reading": "vãn",
+          "hint": "muộn"
+        },
+        {
+          "hanzi": "到",
+          "reading": "đáo"
+        },
+        {
+          "hanzi": "十分钟",
+          "reading": "thập phân chung"
+        }
+      ],
+      "topic": "hen-gio",
+      "stage": "cau-noi",
+      "note": "Báo trước là phép lịch sự tối thiểu trong công việc.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Gặp đối tác",
+    "situation": "Bạn gặp quản lý Vương ở hội chợ. Bạn họ Nguyễn, làm quản lý kinh doanh.",
+    "roles": [
+      {
+        "id": "vuong",
+        "name": "Quản lý Vương"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l07-d1",
+        "role": "vuong",
+        "hanzi": "你好！我姓王，这是我的名片。",
+        "pinyin": "Nǐ hǎo! Wǒ xìng Wáng, zhè shì wǒ de míngpiàn.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào! Tôi họ Vương, đây là danh thiếp của tôi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l07-d2",
+        "role": "ban",
+        "hanzi": "您好，王经理！我姓阮，请多关照。",
+        "pinyin": "Nín hǎo, Wáng jīnglǐ! Wǒ xìng Ruǎn, qǐng duō guānzhào.",
+        "sandhi": [],
+        "meaning": "Xin chào quản lý Vương! Tôi họ Nguyễn, mong được giúp đỡ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l07-d3",
+        "role": "vuong",
+        "hanzi": "您做什么工作？",
+        "pinyin": "Nín zuò shénme gōngzuò?",
+        "sandhi": [],
+        "meaning": "Anh/chị làm công việc gì?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l07-d4",
+        "role": "ban",
+        "hanzi": "我是销售经理，在一家越南公司工作。",
+        "pinyin": "Wǒ shì xiāoshòu jīnglǐ, zài yī jiā Yuènán gōngsī gōngzuò.",
+        "sandhi": [
+          {
+            "index": 7,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Tôi là quản lý kinh doanh, làm ở một công ty Việt Nam.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l07-d5",
+        "role": "vuong",
+        "hanzi": "太好了！您明天有时间吗？",
+        "pinyin": "Tài hǎo le! Nín míngtiān yǒu shíjiān ma?",
+        "sandhi": [],
+        "meaning": "Tốt quá! Ngày mai anh/chị có thời gian không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l07-d6",
+        "role": "ban",
+        "hanzi": "有。下午三点方便吗？",
+        "pinyin": "Yǒu. Xiàwǔ sān diǎn fāngbiàn ma?",
+        "sandhi": [],
+        "meaning": "Có. Ba giờ chiều có tiện không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l07-d7",
+        "role": "vuong",
+        "hanzi": "方便。在我们公司见面，好吗？",
+        "pinyin": "Fāngbiàn. Zài wǒmen gōngsī jiànmiàn, hǎo ma?",
+        "sandhi": [],
+        "meaning": "Tiện. Gặp ở công ty chúng tôi được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l07-d8",
+        "role": "ban",
+        "hanzi": "好的，明天见！",
+        "pinyin": "Hǎo de, míngtiān jiàn!",
+        "sandhi": [],
+        "meaning": "Được, hẹn mai gặp!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

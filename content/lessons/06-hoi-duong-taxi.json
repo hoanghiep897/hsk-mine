@@ -1,0 +1,658 @@
+{
+  "id": "hoi-duong-taxi",
+  "stage": "du-lich",
+  "order": 6,
+  "title": "Hỏi đường, taxi",
+  "goal": "Hỏi đường, đi taxi và nói được khi bị lạc.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Hỏi chỗ bằng 在哪里",
+      "body": "Nơi cần tìm + 在哪里 (zài nǎlǐ). Ở miền Bắc bạn sẽ nghe 在哪儿 (zài nǎr), nghĩa như nhau.",
+      "examples": [
+        {
+          "hanzi": "在哪里",
+          "pinyin": "zài nǎlǐ",
+          "sandhi": [
+            {
+              "index": 1,
+              "spoken": "ná",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "ở đâu",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Trái, phải, phía trước",
+      "body": "Ba từ cần nghe ra khi người ta chỉ đường.",
+      "examples": [
+        {
+          "hanzi": "左边",
+          "pinyin": "zuǒbian",
+          "sandhi": [],
+          "meaning": "bên trái",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "右边",
+          "pinyin": "yòubian",
+          "sandhi": [],
+          "meaning": "bên phải",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "前面",
+          "pinyin": "qiánmiàn",
+          "sandhi": [],
+          "meaning": "phía trước",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l06-tau-dien-ngam",
+      "hanzi": "请问，地铁站在哪里？",
+      "pinyin": "Qǐngwèn, dìtiězhàn zài nǎlǐ?",
+      "sandhi": [
+        {
+          "index": 6,
+          "spoken": "ná",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Xin hỏi, ga tàu điện ngầm ở đâu?",
+      "hanviet": [
+        {
+          "hanzi": "请问",
+          "reading": "thỉnh vấn",
+          "hint": "xin hỏi"
+        },
+        {
+          "hanzi": "地铁站",
+          "reading": "địa thiết trạm",
+          "hint": "trạm"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "哪里",
+          "reading": "na lý"
+        }
+      ],
+      "topic": "hoi-duong",
+      "stage": "du-lich",
+      "note": "Mở đầu bằng 请问 khi hỏi người lạ.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l06-nha-ve-sinh",
+      "hanzi": "洗手间在哪里？",
+      "pinyin": "Xǐshǒujiān zài nǎlǐ?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Xí",
+          "rule": "3-3"
+        },
+        {
+          "index": 4,
+          "spoken": "ná",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Nhà vệ sinh ở đâu?",
+      "hanviet": [
+        {
+          "hanzi": "洗手间",
+          "reading": "tẩy thủ gian",
+          "hint": "phòng rửa tay"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "哪里",
+          "reading": "na lý"
+        }
+      ],
+      "topic": "hoi-duong",
+      "stage": "du-lich",
+      "note": "Biển ở nơi công cộng thường ghi 卫生间 (wèishēngjiān).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l06-di-thang-re-trai",
+      "hanzi": "一直走，然后左转。",
+      "pinyin": "Yīzhí zǒu, ránhòu zuǒ zhuǎn.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yì",
+          "rule": "yi-123"
+        },
+        {
+          "index": 5,
+          "spoken": "zuó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Đi thẳng, rồi rẽ trái.",
+      "hanviet": [
+        {
+          "hanzi": "一直",
+          "reading": "nhất trực",
+          "hint": "trực: thẳng"
+        },
+        {
+          "hanzi": "走",
+          "reading": "tẩu"
+        },
+        {
+          "hanzi": "然后",
+          "reading": "nhiên hậu",
+          "hint": "sau đó"
+        },
+        {
+          "hanzi": "左转",
+          "reading": "tả chuyển",
+          "hint": "tả: trái"
+        }
+      ],
+      "topic": "hoi-duong",
+      "stage": "du-lich",
+      "note": "Rẽ phải là 右转 (yòu zhuǎn).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l06-xa-khong",
+      "hanzi": "离这里远吗？",
+      "pinyin": "Lí zhèlǐ yuǎn ma?",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "lí",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Cách đây có xa không?",
+      "hanviet": [
+        {
+          "hanzi": "离",
+          "reading": "ly",
+          "hint": "ly biệt: rời xa"
+        },
+        {
+          "hanzi": "这里",
+          "reading": "giá lý"
+        },
+        {
+          "hanzi": "远",
+          "reading": "viễn",
+          "hint": "viễn thị: nhìn xa"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "hoi-duong",
+      "stage": "du-lich",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Biến điệu 3-3 nằm giữa hai cụm từ, có người đọc chậm sẽ không biến. Nhờ người bản xứ xác nhận."
+      }
+    },
+    {
+      "id": "l06-di-bo-bao-lau",
+      "hanzi": "走路要多久？",
+      "pinyin": "Zǒulù yào duō jiǔ?",
+      "sandhi": [],
+      "meaning": "Đi bộ mất bao lâu?",
+      "hanviet": [
+        {
+          "hanzi": "走路",
+          "reading": "tẩu lộ",
+          "hint": "lộ: đường"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu",
+          "hint": "cần"
+        },
+        {
+          "hanzi": "多久",
+          "reading": "đa cửu",
+          "hint": "vĩnh cửu: lâu dài"
+        }
+      ],
+      "topic": "hoi-duong",
+      "stage": "du-lich",
+      "note": "Đi xe thì hỏi 坐车要多久 (zuò chē yào duō jiǔ).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l06-dua-toi-den",
+      "hanzi": "请带我去这个地方。",
+      "pinyin": "Qǐng dài wǒ qù zhège dìfang.",
+      "sandhi": [],
+      "meaning": "Xin đưa tôi đến chỗ này.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh",
+          "hint": "thỉnh cầu: xin"
+        },
+        {
+          "hanzi": "带",
+          "reading": "đái"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "去",
+          "reading": "khứ"
+        },
+        {
+          "hanzi": "这个",
+          "reading": "giá cá"
+        },
+        {
+          "hanzi": "地方",
+          "reading": "địa phương",
+          "hint": "nơi chốn"
+        }
+      ],
+      "topic": "taxi",
+      "stage": "du-lich",
+      "note": "Đưa địa chỉ bằng chữ Hán trên điện thoại cho tài xế xem.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l06-di-san-bay",
+      "hanzi": "去机场多少钱？",
+      "pinyin": "Qù jīchǎng duōshao qián?",
+      "sandhi": [],
+      "meaning": "Đi sân bay bao nhiêu tiền?",
+      "hanviet": [
+        {
+          "hanzi": "去",
+          "reading": "khứ"
+        },
+        {
+          "hanzi": "机场",
+          "reading": "cơ trường",
+          "hint": "phi cơ"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu",
+          "hint": "nhiều ít"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        }
+      ],
+      "topic": "taxi",
+      "stage": "du-lich",
+      "note": "Ga tàu hỏa là 火车站 (huǒchēzhàn).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l06-bat-dong-ho",
+      "hanzi": "请打表。",
+      "pinyin": "Qǐng dǎ biǎo.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "dá",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Xin bật đồng hồ tính tiền.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh",
+          "hint": "thỉnh cầu: xin"
+        },
+        {
+          "hanzi": "打表",
+          "reading": "đả biểu"
+        }
+      ],
+      "topic": "taxi",
+      "stage": "du-lich",
+      "note": "Nói ngay khi lên xe để tránh bị hét giá.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l06-dung-o-day",
+      "hanzi": "请在这里停车。",
+      "pinyin": "Qǐng zài zhèlǐ tíngchē.",
+      "sandhi": [],
+      "meaning": "Xin dừng xe ở đây.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh",
+          "hint": "thỉnh cầu: xin"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "这里",
+          "reading": "giá lý"
+        },
+        {
+          "hanzi": "停车",
+          "reading": "đình xa",
+          "hint": "đình chỉ: dừng"
+        }
+      ],
+      "topic": "taxi",
+      "stage": "du-lich",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l06-lac-duong",
+      "hanzi": "我迷路了。",
+      "pinyin": "Wǒ mílù le.",
+      "sandhi": [],
+      "meaning": "Tôi bị lạc đường.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "迷路",
+          "reading": "mê lộ"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "su-co",
+      "stage": "du-lich",
+      "note": "Cần giúp thì nói thêm 请帮帮我 (qǐng bāngbang wǒ).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Đi taxi",
+    "situation": "Bạn bắt taxi và có sẵn địa chỉ trên điện thoại.",
+    "roles": [
+      {
+        "id": "tai-xe",
+        "name": "Tài xế"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l06-d1",
+        "role": "tai-xe",
+        "hanzi": "你好，去哪里？",
+        "pinyin": "Nǐ hǎo, qù nǎlǐ?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "ná",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, đi đâu ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l06-d2",
+        "role": "ban",
+        "hanzi": "请带我去这个地方。",
+        "pinyin": "Qǐng dài wǒ qù zhège dìfang.",
+        "sandhi": [],
+        "meaning": "Xin đưa tôi đến chỗ này.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l06-d3",
+        "role": "tai-xe",
+        "hanzi": "好的，上车吧。",
+        "pinyin": "Hǎo de, shàng chē ba.",
+        "sandhi": [],
+        "meaning": "Được, lên xe đi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l06-d4",
+        "role": "ban",
+        "hanzi": "离这里远吗？",
+        "pinyin": "Lí zhèlǐ yuǎn ma?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "lí",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Cách đây có xa không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Biến điệu 3-3 nằm giữa hai cụm từ, có người đọc chậm sẽ không biến. Nhờ người bản xứ xác nhận."
+        }
+      },
+      {
+        "id": "l06-d5",
+        "role": "tai-xe",
+        "hanzi": "不远，二十分钟。",
+        "pinyin": "Bù yuǎn, èrshí fēnzhōng.",
+        "sandhi": [],
+        "meaning": "Không xa, hai mươi phút.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l06-d6",
+        "role": "ban",
+        "hanzi": "好的，请打表。",
+        "pinyin": "Hǎo de, qǐng dǎ biǎo.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "dá",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Được, xin bật đồng hồ tính tiền.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l06-d7",
+        "role": "tai-xe",
+        "hanzi": "到了，一共三十五块。",
+        "pinyin": "Dào le, yīgòng sānshíwǔ kuài.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Đến rồi, tổng cộng ba mươi lăm tệ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l06-d8",
+        "role": "ban",
+        "hanzi": "给你。谢谢，再见！",
+        "pinyin": "Gěi nǐ. Xièxie, zàijiàn!",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Đây ạ. Cảm ơn, tạm biệt!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

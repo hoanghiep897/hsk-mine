@@ -1,0 +1,83 @@
+import { describe, expect, test } from 'vitest'
+import {
+  answerCard, ANSWERS, createCards, dueCards, formatInterval, previewIntervals, reviewCardSchema, shouldRepeatInSession,
+} from './scheduler'
+
+const NOW = new Date('2026-01-10T08:00:00.000Z')
+const DAY = 86_400_000
+const addMs = (date: Date, ms: number) => new Date(date.getTime() + ms)
+const gapDays = (due: string, from: Date) => (new Date(due).getTime() - from.getTime()) / DAY
+const newCard = () => createCards(['p1'], NOW)[0]
+
+/** Trả lời "nhớ" đúng hạn n lần. */
+function reviewOnTime(times: number) {
+  return Array.from({ length: times }).reduce<{ card: ReturnType<typeof newCard>; at: Date; gaps: number[] }>(
+    ({ card, at, gaps }) => {
+      const next = answerCard(card, 'nho', at)
+      return { card: next, at: new Date(next.due), gaps: [...gaps, gapDays(next.due, at)] }
+    },
+    { card: newCard(), at: NOW, gaps: [] },
+  )
+}
+
+test('mỗi câu tạo hai thẻ nghe và nói, tới hạn ngay', () => {
+  const cards = createCards(['p1', 'p2'], NOW)
+  expect(cards.map((card) => card.id)).toEqual(['p1:nghe', 'p1:noi', 'p2:nghe', 'p2:noi'])
+  expect(dueCards(cards, NOW)).toHaveLength(4)
+})
+
+describe('answerCard', () => {
+  test('không sửa thẻ cũ và lưu được qua JSON', () => {
+    const card = Object.freeze(newCard())
+    const next = answerCard(card, 'nho', NOW)
+    expect(card.reps).toBe(0)
+    expect(next.reps).toBe(1)
+    expect(reviewCardSchema.parse(JSON.parse(JSON.stringify(next)))).toEqual(next)
+  })
+
+  test('nhớ đúng hạn thì khoảng cách giãn dần', () => {
+    const { gaps } = reviewOnTime(6)
+    const dayGaps = gaps.filter((gap) => gap >= 1)
+    expect(dayGaps.length).toBeGreaterThan(3)
+    dayGaps.slice(1).forEach((gap, index) => expect(gap).toBeGreaterThan(dayGaps[index]))
+  })
+
+  test('quên thẻ đã thuộc thì hỏi lại sớm, tăng số lần quên và giảm độ bền', () => {
+    const { card, at } = reviewOnTime(5)
+    const forgotten = answerCard(card, 'quen', at)
+    expect(forgotten.lapses).toBe(card.lapses + 1)
+    expect(forgotten.stability).toBeLessThan(card.stability)
+    expect(gapDays(forgotten.due, at)).toBeLessThan(1)
+    expect(shouldRepeatInSession(forgotten, at)).toBe(true)
+  })
+
+  test('câu trả lời tốt hơn không bao giờ cho hạn sớm hơn', () => {
+    const { card, at } = reviewOnTime(4)
+    const dues = ANSWERS.map((answer) => answerCard(card, answer, at).due)
+    expect(dues).toEqual(dues.toSorted())
+  })
+
+  test('ôn trễ hạn vẫn ra hạn trong tương lai', () => {
+    const { card, at } = reviewOnTime(3)
+    const late = addMs(at, 60 * DAY)
+    expect(new Date(answerCard(card, 'nho', late).due).getTime()).toBeGreaterThan(late.getTime())
+  })
+})
+
+test('dueCards bỏ thẻ chưa tới hạn, xếp hạn cũ trước và nghe trước nói', () => {
+  const [nghe, noi] = createCards(['p1'], NOW)
+  const older = createCards(['p0'], addMs(NOW, -DAY))[1]
+  const future = createCards(['p9'], addMs(NOW, DAY))[0]
+  expect(dueCards([noi, future, nghe, older], NOW).map((card) => card.id)).toEqual(['p0:noi', 'p1:nghe', 'p1:noi'])
+})
+
+test('previewIntervals khớp với hạn thật', () => {
+  const card = newCard()
+  const due = new Date(answerCard(card, 'de', NOW).due).getTime() - NOW.getTime()
+  expect(previewIntervals(card, NOW).de).toBe(formatInterval(due))
+})
+
+test.each([[1000, '1 phút'], [600_000, '10 phút'], [3 * DAY, '3 ngày'], [60 * DAY, '2 tháng'], [547 * DAY, '1,5 năm']])(
+  'formatInterval(%i) = %s',
+  (ms, text) => expect(formatInterval(ms)).toBe(text),
+)

@@ -1,0 +1,74 @@
+export type MicFailure = 'denied' | 'no-mic' | 'busy' | 'insecure' | 'unsupported' | 'failed'
+export type Recording = { stop(): void; result: Promise<Blob> }
+export type StartResult = { ok: true; recording: Recording } | { ok: false; reason: MicFailure }
+
+export interface Recorder {
+  /** null nghĩa là dùng được. Kiểm tra được trước khi xin quyền. */
+  unavailableReason(): MicFailure | null
+  start(): Promise<StartResult>
+}
+
+const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus']
+const MAX_RECORDING_MS = 15_000
+
+export function micFailureOf(cause: unknown): MicFailure {
+  const name = cause instanceof Error || cause instanceof DOMException ? cause.name : ''
+  if (name === 'NotAllowedError' || name === 'SecurityError') return 'denied'
+  if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'no-mic'
+  if (name === 'NotReadableError' || name === 'AbortError') return 'busy'
+  return 'failed'
+}
+
+function record(stream: MediaStream): Recording {
+  const mimeType = MIME_TYPES.find((type) => MediaRecorder.isTypeSupported(type))
+  const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined)
+  const stop = () => {
+    if (recorder.state !== 'inactive') recorder.stop()
+  }
+  const timer = setTimeout(stop, MAX_RECORDING_MS)
+  // Tắt hẳn micro sau mỗi lần ghi, nếu không iPhone phát âm thanh rất nhỏ.
+  const release = () => {
+    clearTimeout(timer)
+    stream.getTracks().forEach((track) => track.stop())
+  }
+  const result = new Promise<Blob>((resolve, reject) => {
+    let chunks: readonly Blob[] = []
+    recorder.ondataavailable = (event) => {
+      chunks = [...chunks, event.data]
+    }
+    recorder.onstop = () => {
+      release()
+      resolve(new Blob([...chunks], { type: recorder.mimeType }))
+    }
+    recorder.onerror = () => {
+      release()
+      reject(new Error('Ghi âm bị gián đoạn'))
+    }
+  })
+  recorder.start()
+  return { stop, result }
+}
+
+export function createRecorder(): Recorder {
+  const unavailableReason = (): MicFailure | null => {
+    if (!globalThis.isSecureContext) return 'insecure'
+    const isSupported = Boolean(navigator.mediaDevices?.getUserMedia) && 'MediaRecorder' in globalThis
+    return isSupported ? null : 'unsupported'
+  }
+  return {
+    unavailableReason,
+    async start() {
+      const reason = unavailableReason()
+      if (reason) return { ok: false, reason }
+      let stream: MediaStream | null = null
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        return { ok: true, recording: record(stream) }
+      } catch (cause) {
+        stream?.getTracks().forEach((track) => track.stop())
+        console.error('Không mở được micro', cause)
+        return { ok: false, reason: micFailureOf(cause) }
+      }
+    },
+  }
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ma",
+    "sounds": [
+      {
+        "id": "tone-ma-1",
+        "hanzi": "妈",
+        "pinyin": "mā",
+        "meaning": "mẹ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-ma-2",
+        "hanzi": "麻",
+        "pinyin": "má",
+        "meaning": "cây gai; tê",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-ma-3",
+        "hanzi": "马",
+        "pinyin": "mǎ",
+        "meaning": "con ngựa",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-ma-4",
+        "hanzi": "骂",
+        "pinyin": "mà",
+        "meaning": "mắng",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ba",
+    "sounds": [
+      {
+        "id": "tone-ba-1",
+        "hanzi": "八",
+        "pinyin": "bā",
+        "meaning": "số tám",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-ba-2",
+        "hanzi": "拔",
+        "pinyin": "bá",
+        "meaning": "nhổ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-ba-3",
+        "hanzi": "把",
+        "pinyin": "bǎ",
+        "meaning": "cầm, nắm",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-ba-4",
+        "hanzi": "爸",
+        "pinyin": "bà",
+        "meaning": "bố",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "tang",
+    "sounds": [
+      {
+        "id": "tone-tang-1",
+        "hanzi": "汤",
+        "pinyin": "tāng",
+        "meaning": "canh",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-tang-2",
+        "hanzi": "糖",
+        "pinyin": "táng",
+        "meaning": "đường, kẹo",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-tang-3",
+        "hanzi": "躺",
+        "pinyin": "tǎng",
+        "meaning": "nằm",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-tang-4",
+        "hanzi": "烫",
+        "pinyin": "tàng",
+        "meaning": "nóng bỏng",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "qi",
+    "sounds": [
+      {
+        "id": "tone-qi-1",
+        "hanzi": "七",
+        "pinyin": "qī",
+        "meaning": "số bảy",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-qi-2",
+        "hanzi": "骑",
+        "pinyin": "qí",
+        "meaning": "cưỡi, đi (xe)",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-qi-3",
+        "hanzi": "起",
+        "pinyin": "qǐ",
+        "meaning": "dậy",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-qi-4",
+        "hanzi": "气",
+        "pinyin": "qì",
+        "meaning": "khí, hơi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "yi",
+    "sounds": [
+      {
+        "id": "tone-yi-1",
+        "hanzi": "衣",
+        "pinyin": "yī",
+        "meaning": "áo",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-yi-2",
+        "hanzi": "姨",
+        "pinyin": "yí",
+        "meaning": "dì",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-yi-3",
+        "hanzi": "椅",
+        "pinyin": "yǐ",
+        "meaning": "ghế",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "id": "tone-yi-4",
+        "hanzi": "意",
+        "pinyin": "yì",
+        "meaning": "ý",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  }
+]

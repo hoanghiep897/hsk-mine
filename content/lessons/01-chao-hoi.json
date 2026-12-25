@@ -1,0 +1,639 @@
+{
+  "id": "chao-hoi",
+  "stage": "nen-tang",
+  "order": 1,
+  "title": "Chào hỏi",
+  "goal": "Chào, hỏi tên và tự giới thiệu với một người mới gặp.",
+  "hasToneDrill": true,
+  "intro": [
+    {
+      "title": "Thanh 1: cao và ngang",
+      "body": "Giữ giọng cao, đều, hơi kéo dài. Gần giống thanh ngang tiếng Việt nhưng cao hơn.",
+      "examples": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "sandhi": [],
+          "meaning": "mẹ",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thanh 2: đi lên",
+      "body": "Bắt đầu ở giữa rồi vút lên, như khi hỏi lại “Hả?”. Gần với dấu sắc nhưng lên từ từ hơn.",
+      "examples": [
+        {
+          "hanzi": "麻",
+          "pinyin": "má",
+          "sandhi": [],
+          "meaning": "cây gai; tê",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thanh 3: xuống thấp",
+      "body": "Hạ giọng thật thấp. Đọc một mình thì cuối âm hơi nhấc lên, gần dấu hỏi. Trong câu thường chỉ xuống thấp, không nhấc lên.",
+      "examples": [
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "sandhi": [],
+          "meaning": "con ngựa",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thanh 4: rơi mạnh",
+      "body": "Từ cao rơi thẳng xuống, ngắn và dứt khoát như ra lệnh. Đừng đọc êm như dấu huyền.",
+      "examples": [
+        {
+          "hanzi": "骂",
+          "pinyin": "mà",
+          "sandhi": [],
+          "meaning": "mắng",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thanh nhẹ: ngắn và lướt",
+      "body": "Đọc nhẹ, ngắn, không nhấn. Pinyin không ghi dấu.",
+      "examples": [
+        {
+          "hanzi": "妈妈",
+          "pinyin": "māma",
+          "sandhi": [],
+          "meaning": "mẹ",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "名字",
+          "pinyin": "míngzi",
+          "sandhi": [],
+          "meaning": "tên",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Biến điệu 3 + 3",
+      "body": "Hai thanh 3 đứng liền nhau thì thanh 3 đầu đọc thành thanh 2. Pinyin vẫn ghi thanh gốc, app chú thích cách đọc thật ở dưới.",
+      "examples": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "ní",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "xin chào",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l01-xin-chao",
+      "hanzi": "你好！",
+      "pinyin": "Nǐ hǎo!",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ní",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Xin chào!",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo",
+          "hint": "hảo hạng: tốt"
+        }
+      ],
+      "topic": "chao-hoi",
+      "stage": "nen-tang",
+      "note": "Dùng được với hầu hết mọi người, mọi lúc.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l01-chao-lich-su",
+      "hanzi": "您好！",
+      "pinyin": "Nín hǎo!",
+      "sandhi": [],
+      "meaning": "Xin chào ạ! (lịch sự)",
+      "hanviet": [
+        {
+          "hanzi": "您",
+          "reading": "nâm"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo",
+          "hint": "hảo hạng: tốt"
+        }
+      ],
+      "topic": "chao-hoi",
+      "stage": "nen-tang",
+      "note": "您 là cách gọi kính trọng, dùng với khách hàng, sếp, người lớn tuổi.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Âm Hán Việt của 您 không thống nhất giữa các từ điển (nâm, nhẫm). Câu tiếng Trung thì chắc chắn."
+      }
+    },
+    {
+      "id": "l01-chao-buoi-sang",
+      "hanzi": "早上好！",
+      "pinyin": "Zǎoshang hǎo!",
+      "sandhi": [],
+      "meaning": "Chào buổi sáng!",
+      "hanviet": [
+        {
+          "hanzi": "早上",
+          "reading": "tảo thượng",
+          "hint": "tảo: sớm"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo",
+          "hint": "hảo hạng: tốt"
+        }
+      ],
+      "topic": "chao-hoi",
+      "stage": "nen-tang",
+      "note": "Bạn bè, đồng nghiệp hay nói gọn là 早 (zǎo).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l01-ban-khoe-khong",
+      "hanzi": "你好吗？",
+      "pinyin": "Nǐ hǎo ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ní",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Bạn khỏe không?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo",
+          "hint": "hảo hạng: tốt"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "chao-hoi",
+      "stage": "nen-tang",
+      "note": "吗 đặt cuối câu để biến thành câu hỏi có/không. Người Trung ít dùng câu này hằng ngày, nhưng ai cũng hiểu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l01-toi-khoe-con-ban",
+      "hanzi": "我很好，你呢？",
+      "pinyin": "Wǒ hěn hǎo, nǐ ne?",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "hén",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi khỏe, còn bạn?",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo",
+          "hint": "hảo hạng: tốt"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "呢",
+          "reading": "ni"
+        }
+      ],
+      "topic": "chao-hoi",
+      "stage": "nen-tang",
+      "note": "呢 dùng để hỏi ngược lại cùng một chuyện.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau có hai cách đọc: wǒ hén hǎo hoặc wó hén hǎo khi nói nhanh. Nhờ người bản xứ chọn cách tự nhiên cho người mới học."
+      }
+    },
+    {
+      "id": "l01-ban-ten-gi",
+      "hanzi": "你叫什么名字？",
+      "pinyin": "Nǐ jiào shénme míngzi?",
+      "sandhi": [],
+      "meaning": "Bạn tên là gì?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "叫",
+          "reading": "khiếu"
+        },
+        {
+          "hanzi": "什么",
+          "reading": "thập ma"
+        },
+        {
+          "hanzi": "名字",
+          "reading": "danh tự",
+          "hint": "danh: tên"
+        }
+      ],
+      "topic": "gioi-thieu",
+      "stage": "nen-tang",
+      "note": "什么 nghĩa là “cái gì”, dùng được trong rất nhiều câu hỏi.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l01-toi-ten-la",
+      "hanzi": "我叫阿明。",
+      "pinyin": "Wǒ jiào Ā Míng.",
+      "sandhi": [],
+      "meaning": "Tôi tên là Minh.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "叫",
+          "reading": "khiếu"
+        },
+        {
+          "hanzi": "阿明",
+          "reading": "A Minh"
+        }
+      ],
+      "topic": "gioi-thieu",
+      "stage": "nen-tang",
+      "note": "Thay 阿明 bằng tên của bạn. Thêm 阿 trước tên là cách gọi thân mật.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Tự giới thiệu bằng 阿 + tên nghe thân mật, thiên về miền Nam. Nhờ người bản xứ xác nhận có hợp làm câu mẫu không."
+      }
+    },
+    {
+      "id": "l01-toi-la-nguoi-viet",
+      "hanzi": "我是越南人。",
+      "pinyin": "Wǒ shì Yuènán rén.",
+      "sandhi": [],
+      "meaning": "Tôi là người Việt Nam.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "越南",
+          "reading": "Việt Nam"
+        },
+        {
+          "hanzi": "人",
+          "reading": "nhân",
+          "hint": "nhân loại: loài người"
+        }
+      ],
+      "topic": "gioi-thieu",
+      "stage": "nen-tang",
+      "note": "Tên nước + 人 (rén) = người nước đó.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l01-rat-vui-duoc-gap",
+      "hanzi": "很高兴认识你。",
+      "pinyin": "Hěn gāoxìng rènshi nǐ.",
+      "sandhi": [],
+      "meaning": "Rất vui được làm quen với bạn.",
+      "hanviet": [
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "高兴",
+          "reading": "cao hứng",
+          "hint": "vui"
+        },
+        {
+          "hanzi": "认识",
+          "reading": "nhận thức",
+          "hint": "biết, quen"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        }
+      ],
+      "topic": "gioi-thieu",
+      "stage": "nen-tang",
+      "note": "Hợp cả khi gặp đối tác. Muốn kính trọng hơn thì đổi 你 thành 您.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l01-tam-biet",
+      "hanzi": "再见！",
+      "pinyin": "Zàijiàn!",
+      "sandhi": [],
+      "meaning": "Tạm biệt!",
+      "hanviet": [
+        {
+          "hanzi": "再见",
+          "reading": "tái kiến",
+          "hint": "tái: lại, kiến: gặp"
+        }
+      ],
+      "topic": "chao-hoi",
+      "stage": "nen-tang",
+      "note": "Nghĩa đen là “gặp lại”. Hai thanh 4 liền nhau, đọc dứt khoát cả hai.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Làm quen",
+    "situation": "Bạn gặp Tiểu Lan lần đầu ở một buổi gặp mặt. Bạn là Minh.",
+    "roles": [
+      {
+        "id": "lan",
+        "name": "Tiểu Lan"
+      },
+      {
+        "id": "minh",
+        "name": "Bạn (Minh)"
+      }
+    ],
+    "learnerRole": "minh",
+    "lines": [
+      {
+        "id": "l01-d1",
+        "role": "lan",
+        "hanzi": "你好！你叫什么名字？",
+        "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào! Bạn tên là gì?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l01-d2",
+        "role": "minh",
+        "hanzi": "你好！我叫阿明。",
+        "pinyin": "Nǐ hǎo! Wǒ jiào Ā Míng.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào! Tôi tên là Minh.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Cùng câu hỏi về cách dùng 阿 + tên như ở câu l01-toi-ten-la."
+        }
+      },
+      {
+        "id": "l01-d3",
+        "role": "lan",
+        "hanzi": "我叫小兰。很高兴认识你。",
+        "pinyin": "Wǒ jiào Xiǎo Lán. Hěn gāoxìng rènshi nǐ.",
+        "sandhi": [],
+        "meaning": "Tôi tên là Tiểu Lan. Rất vui được làm quen với bạn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l01-d4",
+        "role": "minh",
+        "hanzi": "很高兴认识你。",
+        "pinyin": "Hěn gāoxìng rènshi nǐ.",
+        "sandhi": [],
+        "meaning": "Rất vui được làm quen với bạn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l01-d5",
+        "role": "lan",
+        "hanzi": "你是中国人吗？",
+        "pinyin": "Nǐ shì Zhōngguó rén ma?",
+        "sandhi": [],
+        "meaning": "Bạn là người Trung Quốc à?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l01-d6",
+        "role": "minh",
+        "hanzi": "不是，我是越南人。",
+        "pinyin": "Bù shì, wǒ shì Yuènán rén.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Không, tôi là người Việt Nam.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l01-d7",
+        "role": "lan",
+        "hanzi": "再见，阿明！",
+        "pinyin": "Zàijiàn, Ā Míng!",
+        "sandhi": [],
+        "meaning": "Tạm biệt Minh!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l01-d8",
+        "role": "minh",
+        "hanzi": "再见！",
+        "pinyin": "Zàijiàn!",
+        "sandhi": [],
+        "meaning": "Tạm biệt!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

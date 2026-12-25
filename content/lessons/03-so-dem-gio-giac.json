@@ -1,0 +1,726 @@
+{
+  "id": "so-dem-gio-giac",
+  "stage": "nen-tang",
+  "order": 3,
+  "title": "Số đếm, giờ giấc, giá tiền",
+  "goal": "Nghe và nói được số, giờ, ngày và giá tiền.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Số 1 đến 5",
+      "body": "Nghe từng số và nhắc lại.",
+      "examples": [
+        {
+          "hanzi": "一",
+          "pinyin": "yī",
+          "sandhi": [],
+          "meaning": "1",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "二",
+          "pinyin": "èr",
+          "sandhi": [],
+          "meaning": "2",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "三",
+          "pinyin": "sān",
+          "sandhi": [],
+          "meaning": "3",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "四",
+          "pinyin": "sì",
+          "sandhi": [],
+          "meaning": "4",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "五",
+          "pinyin": "wǔ",
+          "sandhi": [],
+          "meaning": "5",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Số 6 đến 10",
+      "body": "Chú ý 四 (sì, 4) và 十 (shí, 10): một âm lưỡi thẳng, một âm cong lưỡi.",
+      "examples": [
+        {
+          "hanzi": "六",
+          "pinyin": "liù",
+          "sandhi": [],
+          "meaning": "6",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "七",
+          "pinyin": "qī",
+          "sandhi": [],
+          "meaning": "7",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "八",
+          "pinyin": "bā",
+          "sandhi": [],
+          "meaning": "8",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "九",
+          "pinyin": "jiǔ",
+          "sandhi": [],
+          "meaning": "9",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "十",
+          "pinyin": "shí",
+          "sandhi": [],
+          "meaning": "10",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ghép số lớn",
+      "body": "Ghép giống tiếng Việt: mười một, hai mươi lăm.",
+      "examples": [
+        {
+          "hanzi": "十一",
+          "pinyin": "shíyī",
+          "sandhi": [],
+          "meaning": "11",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "二十五",
+          "pinyin": "èrshíwǔ",
+          "sandhi": [],
+          "meaning": "25",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "一百",
+          "pinyin": "yībǎi",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "100",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Khi nào dùng 两",
+      "body": "Đếm số thì dùng 二. Hai cái, hai người, hai giờ thì dùng 两 (liǎng).",
+      "examples": [
+        {
+          "hanzi": "两个",
+          "pinyin": "liǎng gè",
+          "sandhi": [],
+          "meaning": "hai cái",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "两点",
+          "pinyin": "liǎng diǎn",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "liáng",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "2 giờ",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l03-may-gio",
+      "hanzi": "现在几点？",
+      "pinyin": "Xiànzài jǐ diǎn?",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "jí",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Bây giờ mấy giờ?",
+      "hanviet": [
+        {
+          "hanzi": "现在",
+          "reading": "hiện tại"
+        },
+        {
+          "hanzi": "几",
+          "reading": "kỷ"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm"
+        }
+      ],
+      "topic": "gio-giac",
+      "stage": "nen-tang",
+      "note": "几 là “mấy”, dùng khi đoán con số nhỏ.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-ba-ruoi",
+      "hanzi": "现在三点半。",
+      "pinyin": "Xiànzài sān diǎn bàn.",
+      "sandhi": [],
+      "meaning": "Bây giờ ba giờ rưỡi.",
+      "hanviet": [
+        {
+          "hanzi": "现在",
+          "reading": "hiện tại"
+        },
+        {
+          "hanzi": "三",
+          "reading": "tam"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm"
+        },
+        {
+          "hanzi": "半",
+          "reading": "bán",
+          "hint": "bán: một nửa"
+        }
+      ],
+      "topic": "gio-giac",
+      "stage": "nen-tang",
+      "note": "Số + 点 là giờ. Thêm 半 là “rưỡi”.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-gap-luc-tam-gio",
+      "hanzi": "我们八点见。",
+      "pinyin": "Wǒmen bā diǎn jiàn.",
+      "sandhi": [],
+      "meaning": "Tám giờ chúng ta gặp nhau.",
+      "hanviet": [
+        {
+          "hanzi": "我们",
+          "reading": "ngã môn"
+        },
+        {
+          "hanzi": "八",
+          "reading": "bát"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm"
+        },
+        {
+          "hanzi": "见",
+          "reading": "kiến",
+          "hint": "chứng kiến: thấy"
+        }
+      ],
+      "topic": "gio-giac",
+      "stage": "nen-tang",
+      "note": "们 (men) thêm sau để chỉ số nhiều.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-ngay-may",
+      "hanzi": "今天几号？",
+      "pinyin": "Jīntiān jǐ hào?",
+      "sandhi": [],
+      "meaning": "Hôm nay ngày mấy?",
+      "hanviet": [
+        {
+          "hanzi": "今天",
+          "reading": "kim thiên"
+        },
+        {
+          "hanzi": "几",
+          "reading": "kỷ"
+        },
+        {
+          "hanzi": "号",
+          "reading": "hiệu",
+          "hint": "số hiệu"
+        }
+      ],
+      "topic": "ngay-thang",
+      "stage": "nen-tang",
+      "note": "Trả lời bằng số + 号, ví dụ 五号 là ngày 5.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-thu-sau",
+      "hanzi": "今天星期五。",
+      "pinyin": "Jīntiān xīngqīwǔ.",
+      "sandhi": [],
+      "meaning": "Hôm nay thứ Sáu.",
+      "hanviet": [
+        {
+          "hanzi": "今天",
+          "reading": "kim thiên"
+        },
+        {
+          "hanzi": "星期五",
+          "reading": "tinh kỳ ngũ"
+        }
+      ],
+      "topic": "ngay-thang",
+      "stage": "nen-tang",
+      "note": "Tiếng Trung tính thứ Hai là 1 (星期一), nên thứ Sáu là 5. Chủ nhật là 星期天 (xīngqītiān).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-chin-gio-sang-mai",
+      "hanzi": "明天上午九点。",
+      "pinyin": "Míngtiān shàngwǔ jiǔ diǎn.",
+      "sandhi": [
+        {
+          "index": 4,
+          "spoken": "jiú",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Chín giờ sáng mai.",
+      "hanviet": [
+        {
+          "hanzi": "明天",
+          "reading": "minh thiên"
+        },
+        {
+          "hanzi": "上午",
+          "reading": "thượng ngọ",
+          "hint": "ngọ: giữa trưa"
+        },
+        {
+          "hanzi": "九",
+          "reading": "cửu"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm"
+        }
+      ],
+      "topic": "gio-giac",
+      "stage": "nen-tang",
+      "note": "Nói từ lớn đến nhỏ: ngày, buổi, rồi giờ.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l03-bao-nhieu-tien",
+      "hanzi": "多少钱？",
+      "pinyin": "Duōshao qián?",
+      "sandhi": [],
+      "meaning": "Bao nhiêu tiền?",
+      "hanviet": [
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu",
+          "hint": "nhiều ít"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        }
+      ],
+      "topic": "gia-tien",
+      "stage": "nen-tang",
+      "note": "Chỉ vào món đồ rồi hỏi câu này là đủ.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-hai-muoi-lam-te",
+      "hanzi": "二十五块。",
+      "pinyin": "Èrshíwǔ kuài.",
+      "sandhi": [],
+      "meaning": "Hai mươi lăm tệ.",
+      "hanviet": [
+        {
+          "hanzi": "二十五",
+          "reading": "nhị thập ngũ"
+        },
+        {
+          "hanzi": "块",
+          "reading": "khối"
+        }
+      ],
+      "topic": "gia-tien",
+      "stage": "nen-tang",
+      "note": "块 là cách nói hằng ngày của 元 (yuán), đơn vị tiền Trung Quốc.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-tong-cong",
+      "hanzi": "一共一百块。",
+      "pinyin": "Yīgòng yībǎi kuài.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yí",
+          "rule": "yi-4"
+        },
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Tổng cộng một trăm tệ.",
+      "hanviet": [
+        {
+          "hanzi": "一共",
+          "reading": "nhất cộng",
+          "hint": "cộng lại"
+        },
+        {
+          "hanzi": "一百",
+          "reading": "nhất bách"
+        },
+        {
+          "hanzi": "块",
+          "reading": "khối"
+        }
+      ],
+      "topic": "gia-tien",
+      "stage": "nen-tang",
+      "note": "Hai chữ 一 đọc khác nhau: yí trước thanh 4, yì trước thanh 3.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l03-so-dien-thoai",
+      "hanzi": "你的电话号码是多少？",
+      "pinyin": "Nǐ de diànhuà hàomǎ shì duōshao?",
+      "sandhi": [],
+      "meaning": "Số điện thoại của bạn là gì?",
+      "hanviet": [
+        {
+          "hanzi": "你的",
+          "reading": "nhĩ đích"
+        },
+        {
+          "hanzi": "电话",
+          "reading": "điện thoại"
+        },
+        {
+          "hanzi": "号码",
+          "reading": "hiệu mã",
+          "hint": "số hiệu"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu",
+          "hint": "nhiều ít"
+        }
+      ],
+      "topic": "so-dem",
+      "stage": "nen-tang",
+      "note": "Số điện thoại đọc từng số. Số 1 thường đọc là yāo để khỏi nhầm với 7 (qī).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Hẹn đi chơi",
+    "situation": "Tiểu Lan rủ bạn đi chơi cuối tuần. Bạn là Minh.",
+    "roles": [
+      {
+        "id": "lan",
+        "name": "Tiểu Lan"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn (Minh)"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l03-d1",
+        "role": "lan",
+        "hanzi": "阿明，今天星期几？",
+        "pinyin": "Ā Míng, jīntiān xīngqījǐ?",
+        "sandhi": [],
+        "meaning": "Minh ơi, hôm nay thứ mấy?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l03-d2",
+        "role": "ban",
+        "hanzi": "今天星期五。",
+        "pinyin": "Jīntiān xīngqīwǔ.",
+        "sandhi": [],
+        "meaning": "Hôm nay thứ Sáu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l03-d3",
+        "role": "lan",
+        "hanzi": "明天你有时间吗？",
+        "pinyin": "Míngtiān nǐ yǒu shíjiān ma?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Ngày mai bạn có thời gian không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l03-d4",
+        "role": "ban",
+        "hanzi": "有。几点见？",
+        "pinyin": "Yǒu. Jǐ diǎn jiàn?",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "Jí",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Có. Mấy giờ gặp?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l03-d5",
+        "role": "lan",
+        "hanzi": "上午九点，好吗？",
+        "pinyin": "Shàngwǔ jiǔ diǎn, hǎo ma?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chín giờ sáng được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l03-d6",
+        "role": "ban",
+        "hanzi": "好，九点见。",
+        "pinyin": "Hǎo, jiǔ diǎn jiàn.",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Được, chín giờ gặp.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l03-d7",
+        "role": "lan",
+        "hanzi": "明天见！",
+        "pinyin": "Míngtiān jiàn!",
+        "sandhi": [],
+        "meaning": "Mai gặp nhé!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l03-d8",
+        "role": "ban",
+        "hanzi": "明天见！",
+        "pinyin": "Míngtiān jiàn!",
+        "sandhi": [],
+        "meaning": "Mai gặp nhé!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

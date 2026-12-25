@@ -1,0 +1,62 @@
+[
+  {
+    "id": "nen-tang",
+    "title": "Nền tảng",
+    "summary": "Thanh điệu, chào hỏi, số và giờ",
+    "lessons": [
+      {
+        "id": "chao-hoi",
+        "title": "Chào hỏi"
+      },
+      {
+        "id": "cam-on-xin-loi",
+        "title": "Cảm ơn, xin lỗi"
+      },
+      {
+        "id": "so-dem-gio-giac",
+        "title": "Số đếm, giờ giấc, giá tiền"
+      }
+    ]
+  },
+  {
+    "id": "du-lich",
+    "title": "Du lịch",
+    "summary": "Ăn uống, mua sắm, đi lại",
+    "lessons": [
+      {
+        "id": "goi-mon",
+        "title": "Gọi món"
+      },
+      {
+        "id": "mua-sam",
+        "title": "Mua sắm, trả giá"
+      },
+      {
+        "id": "hoi-duong-taxi",
+        "title": "Hỏi đường, taxi"
+      }
+    ]
+  },
+  {
+    "id": "cau-noi",
+    "title": "Cầu nối",
+    "summary": "Giới thiệu công việc, hẹn giờ",
+    "lessons": [
+      {
+        "id": "gioi-thieu-cong-viec",
+        "title": "Giới thiệu công việc, hẹn giờ"
+      }
+    ]
+  },
+  {
+    "id": "cong-viec",
+    "title": "Công việc",
+    "summary": "Họp, báo tiến độ, hỏi lại",
+    "lessons": [
+      {
+        "id": "bao-tien-do",
+        "title": "Báo tiến độ, hỏi lại cho rõ"
+      }
+    ]
+  }
+]

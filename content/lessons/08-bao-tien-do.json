@@ -1,0 +1,716 @@
+{
+  "id": "bao-tien-do",
+  "stage": "cong-viec",
+  "order": 8,
+  "title": "Báo tiến độ, hỏi lại cho rõ",
+  "goal": "Báo việc đến đâu, nêu vấn đề và xác nhận lại điều vừa nghe trong cuộc họp.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Đã xong hay chưa",
+      "body": "已经…了 (yǐjīng … le) là “đã …”. 还没 (hái méi) là “chưa”.",
+      "examples": [
+        {
+          "hanzi": "已经完成了",
+          "pinyin": "yǐjīng wánchéng le",
+          "sandhi": [],
+          "meaning": "đã hoàn thành",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "还没完成",
+          "pinyin": "hái méi wánchéng",
+          "sandhi": [],
+          "meaning": "chưa hoàn thành",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hỏi lại là việc nên làm",
+      "body": "Nghe chưa rõ thì hỏi lại ngay, rồi nhắc lại giờ và việc để xác nhận. Mở đầu bằng 不好意思 cho mềm.",
+      "examples": [
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "sandhi": [],
+          "meaning": "xin lỗi, ngại quá",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "对吗",
+          "pinyin": "duì ma",
+          "sandhi": [],
+          "meaning": "đúng không",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l08-thuan-loi",
+      "hanzi": "项目进展很顺利。",
+      "pinyin": "Xiàngmù jìnzhǎn hěn shùnlì.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "zhán",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Dự án tiến triển rất thuận lợi.",
+      "hanviet": [
+        {
+          "hanzi": "项目",
+          "reading": "hạng mục",
+          "hint": "dự án"
+        },
+        {
+          "hanzi": "进展",
+          "reading": "tiến triển"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "顺利",
+          "reading": "thuận lợi"
+        }
+      ],
+      "topic": "tien-do",
+      "stage": "cong-viec",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Biến điệu 3-3 nằm giữa hai cụm từ, có người đọc chậm sẽ không biến. Nhờ người bản xứ xác nhận."
+      }
+    },
+    {
+      "id": "l08-tam-muoi-phan-tram",
+      "hanzi": "已经完成了百分之八十。",
+      "pinyin": "Yǐjīng wánchéng le bǎi fēn zhī bāshí.",
+      "sandhi": [],
+      "meaning": "Đã hoàn thành tám mươi phần trăm.",
+      "hanviet": [
+        {
+          "hanzi": "已经",
+          "reading": "dĩ kinh"
+        },
+        {
+          "hanzi": "完成",
+          "reading": "hoàn thành"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "百分之",
+          "reading": "bách phân chi",
+          "hint": "phần trăm"
+        },
+        {
+          "hanzi": "八十",
+          "reading": "bát thập"
+        }
+      ],
+      "topic": "tien-do",
+      "stage": "cong-viec",
+      "note": "Phần trăm nói ngược tiếng Việt: 百分之 trước, con số sau.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l08-can-hai-ngay",
+      "hanzi": "还没完成，还需要两天。",
+      "pinyin": "Hái méi wánchéng, hái xūyào liǎng tiān.",
+      "sandhi": [],
+      "meaning": "Chưa xong, còn cần hai ngày nữa.",
+      "hanviet": [
+        {
+          "hanzi": "还",
+          "reading": "hoàn"
+        },
+        {
+          "hanzi": "没",
+          "reading": "một",
+          "hint": "không có"
+        },
+        {
+          "hanzi": "完成",
+          "reading": "hoàn thành"
+        },
+        {
+          "hanzi": "还",
+          "reading": "hoàn"
+        },
+        {
+          "hanzi": "需要",
+          "reading": "nhu yếu",
+          "hint": "nhu cầu: cần"
+        },
+        {
+          "hanzi": "两天",
+          "reading": "lưỡng thiên"
+        }
+      ],
+      "topic": "tien-do",
+      "stage": "cong-viec",
+      "note": "Báo chậm thì nên kèm luôn thời gian cần thêm.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l08-gap-van-de",
+      "hanzi": "我们遇到了一个问题。",
+      "pinyin": "Wǒmen yùdào le yī gè wèntí.",
+      "sandhi": [
+        {
+          "index": 5,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Chúng tôi gặp một vấn đề.",
+      "hanviet": [
+        {
+          "hanzi": "我们",
+          "reading": "ngã môn"
+        },
+        {
+          "hanzi": "遇到",
+          "reading": "ngộ đáo",
+          "hint": "hội ngộ: gặp"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        },
+        {
+          "hanzi": "问题",
+          "reading": "vấn đề"
+        }
+      ],
+      "topic": "tien-do",
+      "stage": "cong-viec",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l08-nghe-chua-ro",
+      "hanzi": "不好意思，我没听清楚。",
+      "pinyin": "Bù hǎoyìsi, wǒ méi tīng qīngchu.",
+      "sandhi": [],
+      "meaning": "Xin lỗi, tôi nghe chưa rõ.",
+      "hanviet": [
+        {
+          "hanzi": "不",
+          "reading": "bất"
+        },
+        {
+          "hanzi": "好意思",
+          "reading": "hảo ý tứ"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "没",
+          "reading": "một",
+          "hint": "không có"
+        },
+        {
+          "hanzi": "听",
+          "reading": "thính",
+          "hint": "thính giác: nghe"
+        },
+        {
+          "hanzi": "清楚",
+          "reading": "thanh sở",
+          "hint": "rõ ràng"
+        }
+      ],
+      "topic": "hoi-lai",
+      "stage": "cong-viec",
+      "note": "Khác với 听不懂: câu này là không nghe rõ, không phải không hiểu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l08-y-la-mai-hop",
+      "hanzi": "您的意思是明天开会吗？",
+      "pinyin": "Nín de yìsi shì míngtiān kāihuì ma?",
+      "sandhi": [],
+      "meaning": "Ý ông/bà là ngày mai họp phải không?",
+      "hanviet": [
+        {
+          "hanzi": "您的",
+          "reading": "nâm đích"
+        },
+        {
+          "hanzi": "意思",
+          "reading": "ý tứ",
+          "hint": "ý nghĩa"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "明天",
+          "reading": "minh thiên"
+        },
+        {
+          "hanzi": "开会",
+          "reading": "khai hội",
+          "hint": "họp"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "hoi-lai",
+      "stage": "cong-viec",
+      "note": "您的意思是…吗 là khuôn để hỏi lại bất cứ điều gì.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Âm Hán Việt của 您 không thống nhất giữa các từ điển (nâm, nhẫm). Câu tiếng Trung thì chắc chắn."
+      }
+    },
+    {
+      "id": "l08-xac-nhan",
+      "hanzi": "我确认一下。",
+      "pinyin": "Wǒ quèrèn yīxià.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Để tôi xác nhận lại.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "确认",
+          "reading": "xác nhận"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ"
+        }
+      ],
+      "topic": "hoi-lai",
+      "stage": "cong-viec",
+      "note": "Dùng trước khi nhắc lại nội dung, hoặc khi cần kiểm tra rồi mới trả lời.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l08-gui-email",
+      "hanzi": "请发邮件给我。",
+      "pinyin": "Qǐng fā yóujiàn gěi wǒ.",
+      "sandhi": [
+        {
+          "index": 4,
+          "spoken": "géi",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Vui lòng gửi email cho tôi.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh",
+          "hint": "thỉnh cầu: xin"
+        },
+        {
+          "hanzi": "发",
+          "reading": "phát"
+        },
+        {
+          "hanzi": "邮件",
+          "reading": "bưu kiện"
+        },
+        {
+          "hanzi": "给",
+          "reading": "cấp",
+          "hint": "cung cấp: đưa"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        }
+      ],
+      "topic": "trao-doi",
+      "stage": "cong-viec",
+      "note": "Nghe chưa chắc thì xin gửi bằng văn bản.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l08-ban-them",
+      "hanzi": "我觉得可以再讨论一下。",
+      "pinyin": "Wǒ juéde kěyǐ zài tǎolùn yīxià.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 8,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Tôi nghĩ có thể bàn thêm một chút.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "觉得",
+          "reading": "giác đắc",
+          "hint": "cảm giác"
+        },
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ",
+          "hint": "có thể"
+        },
+        {
+          "hanzi": "再",
+          "reading": "tái",
+          "hint": "tái: lại"
+        },
+        {
+          "hanzi": "讨论",
+          "reading": "thảo luận"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ"
+        }
+      ],
+      "topic": "trao-doi",
+      "stage": "cong-viec",
+      "note": "Cách nói chưa đồng ý mà không làm mất lòng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l08-thu-hai-tra-loi",
+      "hanzi": "下周一给您答复。",
+      "pinyin": "Xià zhōuyī gěi nín dáfù.",
+      "sandhi": [],
+      "meaning": "Thứ Hai tuần sau tôi sẽ trả lời ông/bà.",
+      "hanviet": [
+        {
+          "hanzi": "下",
+          "reading": "hạ"
+        },
+        {
+          "hanzi": "周一",
+          "reading": "chu nhất",
+          "hint": "chu: tuần"
+        },
+        {
+          "hanzi": "给",
+          "reading": "cấp",
+          "hint": "cung cấp: đưa"
+        },
+        {
+          "hanzi": "您",
+          "reading": "nâm"
+        },
+        {
+          "hanzi": "答复",
+          "reading": "đáp phúc",
+          "hint": "phúc đáp"
+        }
+      ],
+      "topic": "trao-doi",
+      "stage": "cong-viec",
+      "note": "周一 là thứ Hai, 一 ở đây giữ thanh 1.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Âm Hán Việt của 您 không thống nhất giữa các từ điển (nâm, nhẫm). Câu tiếng Trung thì chắc chắn."
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Họp tiến độ",
+    "situation": "Quản lý Vương hỏi bạn về dự án đang làm.",
+    "roles": [
+      {
+        "id": "vuong",
+        "name": "Quản lý Vương"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l08-d1",
+        "role": "vuong",
+        "hanzi": "项目进展怎么样？",
+        "pinyin": "Xiàngmù jìnzhǎn zěnmeyàng?",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "zhán",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Dự án tiến triển thế nào rồi?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Biến điệu 3-3 nằm giữa hai cụm từ, có người đọc chậm sẽ không biến. Nhờ người bản xứ xác nhận."
+        }
+      },
+      {
+        "id": "l08-d2",
+        "role": "ban",
+        "hanzi": "进展很顺利，已经完成了百分之八十。",
+        "pinyin": "Jìnzhǎn hěn shùnlì, yǐjīng wánchéng le bǎi fēn zhī bāshí.",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "zhán",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tiến triển rất thuận lợi, đã hoàn thành tám mươi phần trăm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Biến điệu 3-3 nằm giữa hai cụm từ, có người đọc chậm sẽ không biến. Nhờ người bản xứ xác nhận."
+        }
+      },
+      {
+        "id": "l08-d3",
+        "role": "vuong",
+        "hanzi": "什么时候可以完成？",
+        "pinyin": "Shénme shíhou kěyǐ wánchéng?",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Khi nào thì xong?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l08-d4",
+        "role": "ban",
+        "hanzi": "还需要两天。",
+        "pinyin": "Hái xūyào liǎng tiān.",
+        "sandhi": [],
+        "meaning": "Còn cần hai ngày nữa.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l08-d5",
+        "role": "vuong",
+        "hanzi": "好。周五上午开会，请准备一下报告。",
+        "pinyin": "Hǎo. Zhōuwǔ shàngwǔ kāihuì, qǐng zhǔnbèi yīxià bàogào.",
+        "sandhi": [
+          {
+            "index": 7,
+            "spoken": "qíng",
+            "rule": "3-3"
+          },
+          {
+            "index": 10,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Được. Sáng thứ Sáu họp, hãy chuẩn bị báo cáo.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l08-d6",
+        "role": "ban",
+        "hanzi": "不好意思，我没听清楚。是周五上午吗？",
+        "pinyin": "Bù hǎoyìsi, wǒ méi tīng qīngchu. Shì zhōuwǔ shàngwǔ ma?",
+        "sandhi": [],
+        "meaning": "Xin lỗi, tôi nghe chưa rõ. Là sáng thứ Sáu phải không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l08-d7",
+        "role": "vuong",
+        "hanzi": "对，周五上午九点。",
+        "pinyin": "Duì, zhōuwǔ shàngwǔ jiǔ diǎn.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Đúng, chín giờ sáng thứ Sáu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l08-d8",
+        "role": "ban",
+        "hanzi": "好的，我确认一下：周五上午九点开会。",
+        "pinyin": "Hǎo de, wǒ quèrèn yīxià: zhōuwǔ shàngwǔ jiǔ diǎn kāihuì.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 11,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Vâng, tôi xác nhận lại: chín giờ sáng thứ Sáu họp.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      }
+    ]
+  }
+}

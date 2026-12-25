@@ -1,0 +1,222 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { findLesson, lessons, stages, toneSets } from '../core/content/loadContent'
+import { toneOf } from '../core/content/pinyin'
+import { DEFAULT_SETTINGS, serializeBackup, type Snapshot } from '../core/progress/backup'
+import { dayKey } from '../core/progress/progress'
+import { createCards } from '../core/srs/scheduler'
+import type { AudioProvider } from '../platform/audio/types'
+import type { ProgressStore } from '../platform/storage/progressStore'
+import { App } from './App'
+import { LearnerProvider } from './learner'
+import { ServicesContext, type Services } from './services'
+
+const EMPTY: Snapshot = { cards: [], lessons: [], days: [], settings: DEFAULT_SETTINGS }
+const lesson = findLesson('chao-hoi')!
+
+beforeEach(() => {
+  vi.stubGlobal('scrollTo', () => undefined)
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }))
+  Element.prototype.scrollIntoView = () => undefined
+  URL.createObjectURL = () => 'blob:x'
+  URL.revokeObjectURL = () => undefined
+})
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+function createStore() {
+  const ok = () => vi.fn().mockResolvedValue(undefined)
+  return {
+    load: vi.fn(), saveCard: ok(), addCards: ok(), saveLesson: ok(), addDay: ok(), saveSettings: ok(), replaceAll: ok(),
+  } satisfies Record<keyof ProgressStore, unknown>
+}
+
+function open(path: string, { services = {}, initial = EMPTY }: { services?: Partial<Services>; initial?: Snapshot } = {}) {
+  location.hash = `#${path}`
+  const play = vi.fn<AudioProvider['play']>().mockResolvedValue({ status: 'ended' })
+  const playUrl = vi.fn<AudioProvider['playUrl']>().mockResolvedValue({ status: 'ended' })
+  const store = createStore()
+  const all: Services = {
+    audio: { play, playUrl, stop: vi.fn() },
+    speech: { voiceStatus: () => Promise.resolve({ status: 'ready', name: 'Tingting' }) },
+    recorder: { unavailableReason: () => null, start: () => Promise.resolve({ ok: false, reason: 'denied' }) },
+    recognizer: { isSupported: () => false, listen: vi.fn() },
+    ...services,
+  }
+  render(
+    <ServicesContext value={all}>
+      <LearnerProvider initial={initial} store={store}>
+        <App />
+      </LearnerProvider>
+    </ServicesContext>,
+  )
+  return { user: userEvent.setup(), play, playUrl, store }
+}
+
+const button = (name: string | RegExp) => screen.getByRole('button', { name })
+
+test('học hết câu mới thì tạo 20 thẻ và lưu tiến độ', async () => {
+  const { user, store } = open('/bai/chao-hoi/hoc')
+  for (let step = 0; step < lesson.intro.length + lesson.phrases.length - 1; step++) await user.click(button('Tiếp'))
+  await user.click(button('Học xong'))
+  expect(screen.getByText('Xong 10 câu')).toBeTruthy()
+  expect(store.addCards.mock.calls[0][0]).toHaveLength(20)
+  expect(store.saveLesson).toHaveBeenCalledWith({ lessonId: 'chao-hoi', done: ['hoc'] })
+})
+
+test('luyện nghe không để lộ chữ trước khi trả lời', async () => {
+  const { user, play } = open('/bai/chao-hoi/nghe')
+  const played = play.mock.calls[0][0].hanzi
+  const target = lesson.phrases.find((phrase) => phrase.hanzi === played)!
+  expect(screen.queryByText(played)).toBeNull()
+  expect(document.querySelector('[lang="zh-Latn-pinyin"]')).toBeNull()
+  await user.click(button(target.meaning))
+  expect(screen.getByText(played)).toBeTruthy()
+  expect(screen.getByText('Đúng')).toBeTruthy()
+})
+
+test('không có giọng zh-CN thì hướng dẫn cài', async () => {
+  const failed = { status: 'failed', reason: 'no-voice' } as const
+  const audio: AudioProvider = { play: () => Promise.resolve(failed), playUrl: () => Promise.resolve(failed), stop: () => undefined }
+  open('/bai/chao-hoi/nghe', { services: { audio } })
+  expect(await screen.findByText('Máy chưa có giọng tiếng Trung')).toBeTruthy()
+})
+
+test('từ chối micro thì báo rõ và vẫn học tiếp được', async () => {
+  const { user } = open('/bai/chao-hoi/noi')
+  await user.click(button('Bấm để ghi âm'))
+  expect(await screen.findByText('App chưa được dùng micro')).toBeTruthy()
+  await user.click(button('Câu tiếp'))
+  expect(screen.getByText('2/10')).toBeTruthy()
+})
+
+test('ghi âm rồi phát mẫu trước, giọng mình sau', async () => {
+  const recorder: Services['recorder'] = {
+    unavailableReason: () => null,
+    start: () => Promise.resolve({ ok: true, recording: { stop: () => undefined, result: Promise.resolve(new Blob(['x'])) } }),
+  }
+  const { user, play, playUrl } = open('/bai/chao-hoi/noi', { services: { recorder } })
+  await user.click(button('Bấm để ghi âm'))
+  await user.click(await screen.findByRole('button', { name: 'Mẫu rồi tôi' }))
+  await waitFor(() => expect(playUrl).toHaveBeenCalledWith('blob:x'))
+  expect(play.mock.invocationCallOrder[0]).toBeLessThan(playUrl.mock.invocationCallOrder[0])
+})
+
+test('kết quả nhận giọng nói ghi rõ không phải điểm phát âm', async () => {
+  const recognizer: Services['recognizer'] = {
+    isSupported: () => true,
+    listen: () => ({ stop: () => undefined, result: Promise.resolve({ ok: true, alternatives: ['你好'] }) }),
+  }
+  const { user } = open('/bai/chao-hoi/noi', { services: { recognizer } })
+  await user.click(button('Thử xem máy có nghe ra không'))
+  expect(await screen.findByText('Máy nghe ra đúng câu')).toBeTruthy()
+  expect(screen.getByText(/không phải điểm phát âm/)).toBeTruthy()
+})
+
+test('ôn tập: trả lời Quên thì thẻ quay lại trong cùng lượt', async () => {
+  const cards = createCards([lesson.phrases[0].id], new Date(Date.now() - 1000)).slice(0, 1)
+  const { user, store } = open('/on-tap', { initial: { ...EMPTY, cards } })
+  await user.click(button('Xem đáp án'))
+  await user.click(button(/^Quên/))
+  expect(screen.getByText('2/2')).toBeTruthy()
+  await user.click(button('Xem đáp án'))
+  await user.click(button(/^Dễ/))
+  expect(screen.getByText('Xong 2 lượt ôn')).toBeTruthy()
+  expect(store.saveCard).toHaveBeenCalledTimes(2)
+})
+
+test('hội thoại: app nói trước, đến lượt mình thì chỉ hiện nghĩa cho tới khi xem gợi ý', async () => {
+  const { user, play } = open('/bai/chao-hoi/hoi-thoai')
+  await user.click(button('Bắt đầu'))
+  await waitFor(() => expect(play).toHaveBeenCalledWith(lesson.dialogue.lines[0], 'normal'))
+  await user.click(button('Tiếp'))
+  expect(screen.queryByText(lesson.dialogue.lines[1].hanzi)).toBeNull()
+  await user.click(button('Xem gợi ý'))
+  expect(screen.getByText(lesson.dialogue.lines[1].hanzi)).toBeTruthy()
+})
+
+test('nhập sao lưu phải xác nhận rồi mới thay dữ liệu', async () => {
+  const data: Snapshot = { ...EMPTY, days: ['2026-01-01'] }
+  const { user, store } = open('/cai-dat')
+  const file = new File([serializeBackup(data, new Date())], 'x.json', { type: 'application/json' })
+  await user.upload(screen.getByLabelText('Nhập file sao lưu'), file)
+  expect(await screen.findByText('Thay toàn bộ tiến độ hiện tại?')).toBeTruthy()
+  expect(store.replaceAll).not.toHaveBeenCalled()
+  await user.click(button('Thay'))
+  expect(await screen.findByText('Đã nhập xong tiến độ.')).toBeTruthy()
+  expect(store.replaceAll).toHaveBeenCalledWith(data)
+})
+
+test('mọi bài trong lộ trình đều đã có nội dung, theo đúng thứ tự', () => {
+  const planned = stages.flatMap((stage) => stage.lessons.map((item) => item.id))
+  expect(lessons.map((item) => item.id)).toEqual(planned)
+})
+
+test.each(lessons.map((item) => [item.title, item] as const))('bài "%s": học và hội thoại đi được từ đầu đến cuối', async (_title, item) => {
+  const study = open(`/bai/${item.id}/hoc`)
+  for (let step = 1; step < item.intro.length + item.phrases.length; step++) await study.user.click(button('Tiếp'))
+  await study.user.click(button('Học xong'))
+  expect(study.store.addCards.mock.calls[0][0]).toHaveLength(item.phrases.length * 2)
+  cleanup()
+
+  const talk = open(`/bai/${item.id}/hoi-thoai`)
+  await talk.user.click(button('Bắt đầu'))
+  for (const line of item.dialogue.lines) {
+    await talk.user.click(button(line.role === item.dialogue.learnerRole ? 'Tôi nói xong' : 'Tiếp'))
+  }
+  expect(talk.store.saveLesson).toHaveBeenCalledWith({ lessonId: item.id, done: ['hoi-thoai'] })
+})
+
+test('trang chủ hiện bài hôm nay, thẻ cần ôn, chuỗi ngày và dẫn tới phần kế tiếp', async () => {
+  const cards = createCards([lesson.phrases[0].id], new Date(Date.now() - 1000))
+  const initial: Snapshot = { ...EMPTY, cards, days: [dayKey(new Date())], lessons: [{ lessonId: 'chao-hoi', done: ['hoc'] }] }
+  const { user } = open('/', { initial })
+  expect(screen.getByText('2 thẻ cần ôn')).toBeTruthy()
+  expect(screen.getByText('1 ngày liền')).toBeTruthy()
+  await user.click(screen.getByRole('link', { name: /Học tiếp: Luyện thanh/ }))
+  expect(screen.getByText('Nghe và chọn thanh')).toBeTruthy()
+})
+
+test('trang bài liệt kê đủ 5 phần và đánh dấu phần đã xong', () => {
+  open('/bai/chao-hoi', { initial: { ...EMPTY, lessons: [{ lessonId: 'chao-hoi', done: ['nghe'] }] } })
+  expect(screen.getAllByRole('listitem').filter((item) => item.querySelector('a[href*="/bai/chao-hoi/"]'))).toHaveLength(5)
+  expect(screen.getAllByText('Xong')).toHaveLength(1)
+})
+
+test('luyện thanh trong bài: đủ 10 câu thì ghi nhận phần đã xong', async () => {
+  const { user, play, store } = open('/bai/chao-hoi/thanh')
+  for (let question = 0; question < 10; question++) {
+    const sound = play.mock.calls.at(-1)![0]
+    const tone = toneOf(toneSets.flatMap((set) => set.sounds).find((item) => item.hanzi === sound.hanzi)!.pinyin)
+    await user.click(button(`Thanh ${tone}`))
+    await user.click(button('Tiếp'))
+  }
+  expect(screen.getByText('Đúng 10/10')).toBeTruthy()
+  expect(store.saveLesson).toHaveBeenCalledWith({ lessonId: 'chao-hoi', done: ['thanh'] })
+})
+
+test('luyện cặp âm dễ nhầm: có mẹo và nghe so sánh sau khi trả lời', async () => {
+  const { user, play } = open('/luyen-thanh')
+  await user.click(button(/^z \/ zh/))
+  expect(screen.queryByText(/đầu lưỡi thẳng/)).toBeNull()
+  await user.click(document.querySelector<HTMLElement>('main .mt-auto button')!)
+  expect(screen.getByText(/đầu lưỡi thẳng/)).toBeTruthy()
+  const before = play.mock.calls.length
+  await user.click(screen.getAllByRole('button', { name: /^zh?[ǎì]o?$/ }).at(-1)!)
+  expect(play.mock.calls.length).toBe(before + 1)
+})
+
+test('tắt chữ Hán thì bài học không hiện chữ Hán', async () => {
+  const { user } = open('/bai/chao-hoi/noi', { initial: { ...EMPTY, settings: { ...DEFAULT_SETTINGS, showHanzi: false } } })
+  expect(screen.queryByText(lesson.phrases[0].hanzi)).toBeNull()
+  await user.click(button('Nghe chậm'))
+})
+
+test('bài không tồn tại thì báo rõ', () => {
+  open('/bai/khong-co')
+  expect(screen.getByText('Không tìm thấy bài này')).toBeTruthy()
+})

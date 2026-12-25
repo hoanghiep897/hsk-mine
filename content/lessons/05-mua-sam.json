@@ -1,0 +1,642 @@
+{
+  "id": "mua-sam",
+  "stage": "du-lich",
+  "order": 5,
+  "title": "Mua sắm, trả giá",
+  "goal": "Hỏi giá, trả giá, xin thử và từ chối khi không mua.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Chê bằng 太…了",
+      "body": "太 (tài) + tính từ + 了 (le) nghĩa là “… quá”. Đây là câu mở đầu khi trả giá.",
+      "examples": [
+        {
+          "hanzi": "太贵了",
+          "pinyin": "tài guì le",
+          "sandhi": [],
+          "meaning": "đắt quá",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "太大了",
+          "pinyin": "tài dà le",
+          "sandhi": [],
+          "meaning": "to quá",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Tính từ + 一点",
+      "body": "Thêm 一点 (yīdiǎn) sau tính từ để xin “hơn một chút”.",
+      "examples": [
+        {
+          "hanzi": "便宜一点",
+          "pinyin": "piányi yīdiǎn",
+          "sandhi": [
+            {
+              "index": 2,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "rẻ hơn một chút",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "小一点",
+          "pinyin": "xiǎo yīdiǎn",
+          "sandhi": [
+            {
+              "index": 1,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "nhỏ hơn một chút",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l05-cai-nay-bao-nhieu",
+      "hanzi": "这个多少钱？",
+      "pinyin": "Zhège duōshao qián?",
+      "sandhi": [],
+      "meaning": "Cái này bao nhiêu tiền?",
+      "hanviet": [
+        {
+          "hanzi": "这个",
+          "reading": "giá cá"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu",
+          "hint": "nhiều ít"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        }
+      ],
+      "topic": "gia-tien",
+      "stage": "du-lich",
+      "note": "Cái kia là 那个 (nàge).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-dat-qua",
+      "hanzi": "太贵了！",
+      "pinyin": "Tài guì le!",
+      "sandhi": [],
+      "meaning": "Đắt quá!",
+      "hanviet": [
+        {
+          "hanzi": "太",
+          "reading": "thái",
+          "hint": "thái quá"
+        },
+        {
+          "hanzi": "贵",
+          "reading": "quý",
+          "hint": "quý giá"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "tra-gia",
+      "stage": "du-lich",
+      "note": "Chỉ nên trả giá ở chợ và quầy nhỏ. Siêu thị, trung tâm thương mại bán đúng giá.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-re-hon",
+      "hanzi": "便宜一点吧。",
+      "pinyin": "Piányi yīdiǎn ba.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Rẻ hơn một chút đi.",
+      "hanviet": [
+        {
+          "hanzi": "便宜",
+          "reading": "tiện nghi"
+        },
+        {
+          "hanzi": "一点",
+          "reading": "nhất điểm",
+          "hint": "một chút"
+        },
+        {
+          "hanzi": "吧",
+          "reading": "ba"
+        }
+      ],
+      "topic": "tra-gia",
+      "stage": "du-lich",
+      "note": "吧 cuối câu làm lời đề nghị nhẹ nhàng hơn. Chữ 便 ở đây đọc pián, không phải biàn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-nam-muoi-duoc-khong",
+      "hanzi": "五十块，可以吗？",
+      "pinyin": "Wǔshí kuài, kěyǐ ma?",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Năm mươi tệ được không?",
+      "hanviet": [
+        {
+          "hanzi": "五十",
+          "reading": "ngũ thập"
+        },
+        {
+          "hanzi": "块",
+          "reading": "khối"
+        },
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ",
+          "hint": "có thể"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "tra-gia",
+      "stage": "du-lich",
+      "note": "Nói giá mình muốn, rồi thêm 可以吗.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-xem-thoi",
+      "hanzi": "我看看。",
+      "pinyin": "Wǒ kànkan.",
+      "sandhi": [],
+      "meaning": "Tôi xem một chút.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "看看",
+          "reading": "khán khán",
+          "hint": "khán giả: người xem"
+        }
+      ],
+      "topic": "mua-sam",
+      "stage": "du-lich",
+      "note": "Dùng khi người bán mời mà bạn chưa định mua.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-to-hon",
+      "hanzi": "有大一点的吗？",
+      "pinyin": "Yǒu dà yīdiǎn de ma?",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Có cái to hơn không?",
+      "hanviet": [
+        {
+          "hanzi": "有",
+          "reading": "hữu",
+          "hint": "sở hữu: có"
+        },
+        {
+          "hanzi": "大",
+          "reading": "đại"
+        },
+        {
+          "hanzi": "一点",
+          "reading": "nhất điểm",
+          "hint": "một chút"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "mua-sam",
+      "stage": "du-lich",
+      "note": "Đổi 大 thành 小 (xiǎo) để hỏi cái nhỏ hơn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-mau-khac",
+      "hanzi": "有别的颜色吗？",
+      "pinyin": "Yǒu biéde yánsè ma?",
+      "sandhi": [],
+      "meaning": "Có màu khác không?",
+      "hanviet": [
+        {
+          "hanzi": "有",
+          "reading": "hữu",
+          "hint": "sở hữu: có"
+        },
+        {
+          "hanzi": "别的",
+          "reading": "biệt đích",
+          "hint": "khác biệt"
+        },
+        {
+          "hanzi": "颜色",
+          "reading": "nhan sắc"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "mua-sam",
+      "stage": "du-lich",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-thu-mot-chut",
+      "hanzi": "可以试一下吗？",
+      "pinyin": "Kěyǐ shì yīxià ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Thử một chút được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ",
+          "hint": "có thể"
+        },
+        {
+          "hanzi": "试",
+          "reading": "thí",
+          "hint": "thí nghiệm: thử"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "mua-sam",
+      "stage": "du-lich",
+      "note": "Dùng cho quần áo, giày dép và cả đồ điện tử.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l05-mua-hai-cai",
+      "hanzi": "我买两个。",
+      "pinyin": "Wǒ mǎi liǎng gè.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "mái",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi mua hai cái.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã",
+          "hint": "bản ngã: cái tôi"
+        },
+        {
+          "hanzi": "买",
+          "reading": "mãi"
+        },
+        {
+          "hanzi": "两个",
+          "reading": "lưỡng cá"
+        }
+      ],
+      "topic": "mua-sam",
+      "stage": "du-lich",
+      "note": "买 (mǎi) là mua, 卖 (mài) là bán. Chỉ khác nhau ở thanh.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l05-khong-lay",
+      "hanzi": "不要了，谢谢。",
+      "pinyin": "Bù yào le, xièxie.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Bú",
+          "rule": "bu-4"
+        }
+      ],
+      "meaning": "Tôi không lấy nữa, cảm ơn.",
+      "hanviet": [
+        {
+          "hanzi": "不要",
+          "reading": "bất yếu"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "谢谢",
+          "reading": "tạ tạ",
+          "hint": "cảm tạ"
+        }
+      ],
+      "topic": "mua-sam",
+      "stage": "du-lich",
+      "note": "Từ chối lịch sự mà dứt khoát.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Trả giá ở chợ",
+    "situation": "Bạn thích một món quà lưu niệm ở chợ đêm.",
+    "roles": [
+      {
+        "id": "nguoi-ban",
+        "name": "Người bán"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l05-d1",
+        "role": "nguoi-ban",
+        "hanzi": "你好，想买什么？",
+        "pinyin": "Nǐ hǎo, xiǎng mǎi shénme?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "xiáng",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, bạn muốn mua gì?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l05-d2",
+        "role": "ban",
+        "hanzi": "我看看。这个多少钱？",
+        "pinyin": "Wǒ kànkan. Zhège duōshao qián?",
+        "sandhi": [],
+        "meaning": "Tôi xem một chút. Cái này bao nhiêu tiền?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l05-d3",
+        "role": "nguoi-ban",
+        "hanzi": "八十块。",
+        "pinyin": "Bāshí kuài.",
+        "sandhi": [],
+        "meaning": "Tám mươi tệ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l05-d4",
+        "role": "ban",
+        "hanzi": "太贵了！便宜一点吧。",
+        "pinyin": "Tài guì le! Piányi yīdiǎn ba.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Đắt quá! Rẻ hơn một chút đi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l05-d5",
+        "role": "nguoi-ban",
+        "hanzi": "七十块，怎么样？",
+        "pinyin": "Qīshí kuài, zěnmeyàng?",
+        "sandhi": [],
+        "meaning": "Bảy mươi tệ thì sao?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l05-d6",
+        "role": "ban",
+        "hanzi": "六十块，可以吗？",
+        "pinyin": "Liùshí kuài, kěyǐ ma?",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Sáu mươi tệ được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l05-d7",
+        "role": "nguoi-ban",
+        "hanzi": "好吧，给你。",
+        "pinyin": "Hǎo ba, gěi nǐ.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Thôi được, của bạn đây.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l05-d8",
+        "role": "ban",
+        "hanzi": "谢谢！",
+        "pinyin": "Xièxie!",
+        "sandhi": [],
+        "meaning": "Cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --page: #eef3fb;
+  --surface: #ffffff;
+  --sunken: #dfe8f6;
+  --line: #c3d0e6;
+  --ink: #101a33;
+  --muted: #4c5a78;
+  --brand: #1d3fa6;
+  --on-brand: #ffffff;
+  --good: #1b6b43;
+  --good-bg: #d8f0e2;
+  --bad: #a3301b;
+  --bad-bg: #fbe2dc;
+  --tone-1: #b8361e;
+  --tone-2: #8f5300;
+  --tone-3: #1b7048;
+  --tone-4: #7629a5;
+  --tone-5: #56627c;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page: #0b1120;
+  --surface: #151e34;
+  --sunken: #1f2b48;
+  --line: #34446a;
+  --ink: #edf2fc;
+  --muted: #a9b6d1;
+  --brand: #93b1ff;
+  --on-brand: #0b1533;
+  --good: #7fdcaa;
+  --good-bg: #123626;
+  --bad: #ff9c87;
+  --bad-bg: #43190f;
+  --tone-1: #ff9079;
+  --tone-2: #f3b54f;
+  --tone-3: #68d39c;
+  --tone-4: #d3a0f8;
+  --tone-5: #a3afc8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Alegreya Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+  --color-tone-5: var(--tone-5);
+}
+
+@layer base {
+  html {
+    /* Alegreya Sans có chữ nhỏ hơn font thường ở cùng cỡ. */
+    font-size: 112.5%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@keyframes draw-tone {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tone-draw path {
+  stroke-dasharray: 1;
+  animation: draw-tone 420ms ease-out both;
+  animation-delay: calc(var(--i) * 170ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tone-draw path {
+    animation: none;
+  }
+}
