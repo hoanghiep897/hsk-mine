@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Player } from '../../app/usePlayer'
 import { Button } from '../../ui/Button'
+import { useSystemBack } from '../../ui/navigation'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import type { Entry } from './findPhrases'
 
@@ -8,6 +9,8 @@ import type { Entry } from './findPhrases'
 export function ShowCard({ entry, player, onClose }: { entry: Entry; player: Player; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => dialog.current?.showModal(), [])
+  // Máy đang ở tay người khác, vuốt back chỉ đóng thẻ chứ không rời Sổ câu.
+  useSystemBack(onClose)
   return (
     <dialog
       ref={dialog}
@@ -21,7 +24,7 @@ export function ShowCard({ entry, player, onClose }: { entry: Entry; player: Pla
           {entry.hanzi}
         </p>
         <PlayFailureNotice failure={player.failure} />
-        <div className="mt-3 flex gap-3">
+        <div className="mt-3 flex flex-wrap gap-3">
           <Button variant="secondary" icon="play" className="flex-1 px-3! whitespace-nowrap" onClick={() => void player.play(entry.id, entry)}>
             Phát to
           </Button>

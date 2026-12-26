@@ -21,13 +21,13 @@ export function SpeakStep({ step, player, onNext, onSkipAll }: Props) {
 
   return (
     <>
-      <p className="mb-4 text-xl font-bold">{mode === 'theo' ? 'Nói to theo mẫu' : 'Tự nhớ rồi nói'}</p>
+      <p className="mb-4 short:mb-2 text-xl font-bold">{mode === 'theo' ? 'Nói to theo mẫu' : 'Tự nhớ rồi nói'}</p>
       {isShown ? (
         <UtteranceView item={phrase} size="md" isPlaying={isClipPlaying(player, phrase.id)} />
       ) : (
         <p className="text-4xl leading-tight font-bold">{phrase.meaning}</p>
       )}
-      <div className="mt-auto space-y-3 pt-5">
+      <div className="mt-auto space-y-3 pt-5 short:pt-3">
         {isShown ? (
           <ListenButtons player={player} name={phrase.id} clip={phrase} />
         ) : (

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, NavLink } from 'react-router'
-import { Button, ButtonLink } from './Button'
+import { Link, NavLink, useLocation } from 'react-router'
+import { Button } from './Button'
 import { Icon, type IconName } from './icons'
+import { onPlainClick, useLeave, useSystemBack } from './navigation'
 
 const NAV: readonly { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Học', icon: 'home' },
@@ -12,8 +13,17 @@ const NAV: readonly { to: string; label: string; icon: IconName }[] = [
 
 const COLUMN = 'mx-auto w-full max-w-lg px-5'
 
+/** Từ Học sang mục khác rồi bấm back thì về Học, dù đã xem qua mấy mục. Bấm mục đang mở thì cuộn lên đầu. */
+function useOpenTab(): (to: string) => void {
+  const { pathname } = useLocation()
+  const { leaveTo } = useLeave()
+  return (to) => (pathname === to ? scrollTo({ top: 0, behavior: 'smooth' }) : leaveTo(to))
+}
+
 /** Màn hình chính, có thanh điều hướng ở dưới. */
 export function TabPage({ children }: { children: ReactNode }) {
+  const openTab = useOpenTab()
+  const isHome = useLocation().pathname === '/'
   return (
     <div className="flex min-h-dvh flex-col">
       <main className={`${COLUMN} flex-1 pt-[max(1.5rem,env(safe-area-inset-top))] pb-8`}>{children}</main>
@@ -23,6 +33,7 @@ export function TabPage({ children }: { children: ReactNode }) {
             <li key={to} className="flex-1">
               <NavLink
                 to={to}
+                onClick={isHome && to !== '/' ? undefined : onPlainClick(() => openTab(to))}
                 className={({ isActive }) =>
                   `flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm font-medium ${isActive ? 'text-brand' : 'text-muted'}`
                 }
@@ -40,7 +51,10 @@ export function TabPage({ children }: { children: ReactNode }) {
 
 type ExerciseProps = {
   title: string
+  /** Nơi về khi mở thẳng vào bài. Bình thường thì đóng là lùi về trang trước. */
   closeTo: string
+  /** Bài nằm trong một trang có danh sách: đóng thì về danh sách đó. */
+  onClose?: () => void
   /** Bước hiện tại, tính từ 0. */
   step: number
   total: number
@@ -51,15 +65,21 @@ type ExerciseProps = {
   tone?: 'good' | 'bad'
   /** Có thì bấm Đóng sẽ hỏi lại trước khi thoát. */
   confirmExit?: string
+  /** Lời hỏi khi vuốt back lúc lượt chưa xong. null thì không hỏi, vì thoát ra cũng không mất gì. */
+  midwayMessage?: string | null
+  /** Báo khi hộp hỏi hiện ra hoặc đóng lại, để màn có đồng hồ tạm dừng. */
+  onAsking?: (isAsking: boolean) => void
   /** Ẩn số bước, chỉ để thanh tiến độ, cho đỡ thấy dài. */
   isCountHidden?: boolean
 }
+
+const LOSE_ROUND = 'Lượt này chưa xong. Thoát ra thì lần sau làm lại từ đầu.'
 
 const FOOTER_TONES = { good: 'border-good bg-good-bg', bad: 'border-bad bg-bad-bg' } as const
 
 const CLOSE_LOOK = '-ml-3 grid size-14 place-items-center rounded-2xl text-muted'
 
-function LeaveDialog({ message, closeTo, onStay }: { message: string; closeTo: string; onStay: () => void }) {
+function LeaveDialog({ message, onLeave, onStay }: { message: string; onLeave: () => void; onStay: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => dialog.current?.showModal(), [])
   return (
@@ -72,28 +92,37 @@ function LeaveDialog({ message, closeTo, onStay }: { message: string; closeTo: s
       <p className="mt-2 mb-5">{message}</p>
       <div className="flex flex-col gap-2">
         <Button onClick={onStay}>Học tiếp</Button>
-        <ButtonLink to={closeTo} variant="quiet">
+        <Button variant="quiet" onClick={onLeave}>
           Thoát
-        </ButtonLink>
+        </Button>
       </div>
     </dialog>
   )
 }
 
 /** Màn hình luyện tập: không có thanh điều hướng, nút chính ghim ở đáy. */
-export function ExercisePage({ title, closeTo, step, total, children, footer, tone, confirmExit, isCountHidden = false }: ExerciseProps) {
+export function ExercisePage({ title, closeTo, onClose, step, total, children, footer, tone, confirmExit, midwayMessage = LOSE_ROUND, onAsking, isCountHidden = false }: ExerciseProps) {
   const [isLeaving, setIsLeaving] = useState(false)
+  const { goBack } = useLeave()
+  const askToLeave = () => setIsLeaving(true)
+  const intercept = confirmExit ? askToLeave : onClose
+  // Vuốt back rất dễ chạm nhầm nên hỏi cả khi nút Đóng không hỏi.
+  const question = confirmExit ?? (step > 0 && step < total ? midwayMessage : null)
+  // Đang hỏi mà back lần nữa thì đóng hộp hỏi, đúng thói quen trên Android.
+  useSystemBack(question ? () => setIsLeaving(!isLeaving) : onClose)
+  useEffect(() => onAsking?.(isLeaving), [onAsking, isLeaving])
+  const leave = onClose ?? (() => goBack(closeTo))
   const progress = total === 0 ? 0 : Math.min(step, total) / total
   return (
     <div className="flex min-h-dvh flex-col">
       <header className={`${COLUMN} pt-[max(0.5rem,env(safe-area-inset-top))]`}>
         <div className="flex min-h-14 items-center gap-2">
-          {confirmExit ? (
-            <button type="button" aria-label="Đóng" onClick={() => setIsLeaving(true)} className={CLOSE_LOOK}>
+          {intercept ? (
+            <button type="button" aria-label="Đóng" onClick={intercept} className={CLOSE_LOOK}>
               <Icon name="close" />
             </button>
           ) : (
-            <Link to={closeTo} aria-label="Đóng" className={CLOSE_LOOK}>
+            <Link to={closeTo} onClick={onPlainClick(leave)} aria-label="Đóng" className={CLOSE_LOOK}>
               <Icon name="close" />
             </Link>
           )}
@@ -111,12 +140,12 @@ export function ExercisePage({ title, closeTo, step, total, children, footer, to
           />
         </div>
       </header>
-      <main className={`${COLUMN} flex flex-1 flex-col overflow-x-clip py-6`}>{children}</main>
+      <main className={`${COLUMN} flex flex-1 flex-col overflow-x-clip py-6 short:py-3`}>{children}</main>
       {footer && <footer data-enter className={`sticky bottom-0 border-t has-[[data-footer-slot]:empty]:hidden ${tone ? FOOTER_TONES[tone] : 'border-line bg-page'}`}>
         <div className={`${COLUMN} pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]`}>{footer}</div>
       </footer>}
-      {isLeaving && confirmExit && (
-        <LeaveDialog message={confirmExit} closeTo={closeTo} onStay={() => setIsLeaving(false)} />
+      {isLeaving && question && (
+        <LeaveDialog message={question} onLeave={leave} onStay={() => setIsLeaving(false)} />
       )}
     </div>
   )

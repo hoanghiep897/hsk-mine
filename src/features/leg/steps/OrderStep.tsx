@@ -6,7 +6,7 @@ import { UtteranceView } from '../../shared/PhraseDetails'
 import { StepFooter, VerdictFooter } from '../StepFooter'
 import type { StepProps } from '../types'
 
-const TILE = 'min-h-12 rounded-xl border-2 border-line bg-surface px-4 py-2 text-xl font-bold transition-transform active:scale-95'
+const TILE = 'min-h-12 short:min-h-11 rounded-xl border-2 border-line bg-surface px-4 short:px-3 py-2 short:py-1 text-xl font-bold transition-transform active:scale-95'
 
 /** Nghe rồi xếp các từ theo đúng thứ tự vừa nghe. */
 export function OrderStep({ step, player, onResult, onNext }: StepProps<'xep'>) {
@@ -29,7 +29,7 @@ export function OrderStep({ step, player, onResult, onNext }: StepProps<'xep'>) 
     <>
       <p className="text-xl font-bold">Nghe rồi xếp lại câu</p>
       {!isChecked && <p className="mt-1 text-muted">{phrase.meaning}</p>}
-      <div className="mt-3">
+      <div className="mt-3 short:mt-1">
         <BigListenButton player={player} name={phrase.id} clip={phrase} isCompact />
       </div>
       {isChecked ? (
@@ -41,7 +41,7 @@ export function OrderStep({ step, player, onResult, onNext }: StepProps<'xep'>) 
           <div
             aria-label="Câu của bạn"
             role="group"
-            className="mt-4 flex min-h-32 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed border-line p-3"
+            className="mt-4 short:mt-2 flex min-h-32 short:min-h-16 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed border-line p-3 short:p-2"
           >
             {picked.map((index) => (
               <button key={index} type="button" className={`${TILE} step-in`} onClick={() => setPicked(picked.filter((item) => item !== index))}>
@@ -50,7 +50,7 @@ export function OrderStep({ step, player, onResult, onNext }: StepProps<'xep'>) 
             ))}
             {picked.length === 0 && <p className="m-auto text-base text-muted">Chạm các từ bên dưới</p>}
           </div>
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
+          <div className="mt-5 short:mt-3 flex flex-wrap justify-center gap-2">
             {tiles.map((tile, index) => (
               <button
                 key={index}

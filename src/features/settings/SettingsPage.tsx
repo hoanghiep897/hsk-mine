@@ -1,4 +1,5 @@
 import { useLearner } from '../../app/learner'
+import { useServices } from '../../app/services'
 import { usePlayer } from '../../app/usePlayer'
 import type { Settings } from '../../core/progress/backup'
 import { Button } from '../../ui/Button'
@@ -50,6 +51,7 @@ function InstallSection() {
 
 export function SettingsPage() {
   const { settings, updateSettings, saveError } = useLearner()
+  const { haptics } = useServices()
   return (
     <TabPage>
       <h1 className="text-4xl font-bold">Cài đặt</h1>
@@ -81,6 +83,13 @@ export function SettingsPage() {
               isOn={settings.sounds}
               onToggle={() => updateSettings({ sounds: !settings.sounds })}
             />
+            {haptics.isSupported() && (
+              <Switch
+                label="Rung khi trả lời"
+                isOn={settings.vibration}
+                onToggle={() => updateSettings({ vibration: !settings.vibration })}
+              />
+            )}
           </div>
         </fieldset>
         <VoiceSection />

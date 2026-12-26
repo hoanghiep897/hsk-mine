@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useLearner } from '../../app/learner'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import { numberQuestions, sayNumber, type NumberKind, type NumberQuestion, type SpokenNumber } from '../../core/practice/numbers'
+import { BackLink } from '../../ui/BackLink'
 import { Button } from '../../ui/Button'
 import { Icon } from '../../ui/icons'
 import { TabPage } from '../../ui/Shell'
@@ -53,7 +53,7 @@ function CountingTable() {
 
 export function NumbersPage() {
   const { finishTask } = useLearner()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const [state, setState] = useState<State>({ step: 'chon' })
   const start = (kind: NumberKind) => {
     scrollTo(0, 0)
@@ -68,6 +68,7 @@ export function NumbersPage() {
         kind={kind}
         title={titleOf(kind)}
         questions={questions}
+        onClose={() => setState({ step: 'chon' })}
         onDone={(missed) => {
           playEffect('xong')
           finishTask('choi')
@@ -98,10 +99,7 @@ export function NumbersPage() {
   }
   return (
     <TabPage>
-      <Link to="/luyen-tap" className="-ml-2 inline-flex min-h-12 items-center gap-1 text-muted">
-        <Icon name="back" className="size-5" />
-        Luyện tập
-      </Link>
+      <BackLink to="/luyen-tap">Luyện tập</BackLink>
       <h1 className="text-4xl font-bold">Nghe số, giá, giờ</h1>
       <p className="mt-2 text-xl">Số được đọc ngẫu nhiên, nên lượt nào cũng mới.</p>
       <ul className="mt-5 space-y-3">

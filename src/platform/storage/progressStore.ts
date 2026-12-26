@@ -38,47 +38,71 @@ function open(name: string): Promise<IDBPDatabase<Schema>> {
   })
 }
 
+/** iPhone cắt kết nối khi app nằm nền lâu. Lúc đó mọi lần đọc ghi đều hỏng cho tới khi mở lại kho. */
+const LOST_CONNECTION: readonly string[] = ['UnknownError', 'InvalidStateError', 'AbortError']
+const isConnectionLost = (cause: unknown) => cause instanceof DOMException && LOST_CONNECTION.includes(cause.name)
+
+type Work<T> = (db: IDBPDatabase<Schema>) => Promise<T>
+
+/** Chạy một việc với kho; mất kết nối thì mở lại rồi thử đúng một lần nữa. Việc nào cũng phải chạy lại được mà không sai. */
+async function createConnection(name: string): Promise<<T>(work: Work<T>) => Promise<T>> {
+  let current = Promise.resolve(await open(name))
+  return async (work) => {
+    const used = current
+    try {
+      return await work(await used)
+    } catch (cause) {
+      if (!isConnectionLost(cause)) throw cause
+      console.warn('Mất kết nối tới kho dữ liệu, đang mở lại', cause)
+      // Nhiều việc cùng hỏng một lúc thì chỉ mở lại một lần.
+      if (current === used) current = open(name)
+      return work(await current)
+    }
+  }
+}
+
 export async function createProgressStore(name = 'nghe-noi'): Promise<ProgressStore> {
-  const db = await open(name)
+  const run = await createConnection(name)
   return {
     async load() {
-      const [cards, lessons, days, settings] = await Promise.all([
-        db.getAll('cards'),
-        db.getAll('lessons'),
-        db.getAllKeys('days'),
-        db.get('settings', SETTINGS_KEY),
-      ])
+      const [cards, lessons, days, settings] = await run((db) =>
+        Promise.all([db.getAll('cards'), db.getAll('lessons'), db.getAllKeys('days'), db.get('settings', SETTINGS_KEY)]),
+      )
       const parsed = settingsSchema.safeParse(settings)
       return { cards, lessons, days, settings: parsed.success ? parsed.data : DEFAULT_SETTINGS }
     },
     async saveCard(card) {
-      await db.put('cards', card)
+      await run((db) => db.put('cards', card))
     },
     async addCards(cards) {
-      const tx = db.transaction('cards', 'readwrite')
-      const existing = new Set(await tx.store.getAllKeys())
-      await Promise.all(cards.filter((card) => !existing.has(card.id)).map((card) => tx.store.add(card)))
-      await tx.done
+      await run(async (db) => {
+        const tx = db.transaction('cards', 'readwrite')
+        const existing = new Set(await tx.store.getAllKeys())
+        await Promise.all(cards.filter((card) => !existing.has(card.id)).map((card) => tx.store.add(card)))
+        await tx.done
+      })
     },
     async saveLesson(progress) {
-      await db.put('lessons', progress)
+      await run((db) => db.put('lessons', progress))
     },
     async addDay(day) {
-      await db.put('days', { day })
+      await run((db) => db.put('days', { day }))
     },
     async saveSettings(settings) {
-      await db.put('settings', settings, SETTINGS_KEY)
+      await run((db) => db.put('settings', settings, SETTINGS_KEY))
     },
     async replaceAll({ cards, lessons, days, settings }) {
-      const tx = db.transaction(ALL_STORES, 'readwrite')
-      await Promise.all([
-        ...ALL_STORES.map((store) => tx.objectStore(store).clear()),
-        ...cards.map((card) => tx.objectStore('cards').put(card)),
-        ...lessons.map((lesson) => tx.objectStore('lessons').put(lesson)),
-        ...days.map((day) => tx.objectStore('days').put({ day })),
-        tx.objectStore('settings').put(settings, SETTINGS_KEY),
-      ])
-      await tx.done
+      await run(async (db) => {
+        const tx = db.transaction(ALL_STORES, 'readwrite')
+        await Promise.all([
+          ...ALL_STORES.map((store) => tx.objectStore(store).clear()),
+          ...cards.map((card) => tx.objectStore('cards').put(card)),
+          ...lessons.map((lesson) => tx.objectStore('lessons').put(lesson)),
+          ...days.map((day) => tx.objectStore('days').put({ day })),
+          tx.objectStore('settings').put(settings, SETTINGS_KEY),
+        ])
+        await tx.done
+      })
     },
   }
 }

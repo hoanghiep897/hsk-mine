@@ -3,6 +3,7 @@ import { useLearner } from '../../app/learner'
 import { parseBackup, type Snapshot } from '../../core/progress/backup'
 import { Button } from '../../ui/Button'
 import { Notice } from '../../ui/Notice'
+import { useInstallWay } from '../shared/InstallGuide'
 import { useBackupExport } from '../shared/useBackupExport'
 
 const MAX_BACKUP_BYTES = 20_000_000
@@ -12,6 +13,7 @@ type Pending = { data: Snapshot; exportedAt: string }
 export function BackupSection() {
   const { cards, days, restore } = useLearner()
   const exportBackup = useBackupExport()
+  const isInSafari = useInstallWay() === 'iphone'
   const [message, setMessage] = useState<Message | null>(null)
   const [pending, setPending] = useState<Pending | null>(null)
 
@@ -54,8 +56,8 @@ export function BackupSection() {
     <section className="space-y-3">
       <h2 className="text-xl font-bold">Sao lưu</h2>
       <p>
-        Tiến độ chỉ nằm trên máy này. Safari có thể xóa dữ liệu của trang web sau 7 ngày không mở, nên hãy cài app và
-        thỉnh thoảng xuất file.
+        Tiến độ chỉ nằm trên máy này. {isInSafari && 'Safari có thể xóa dữ liệu của trang web sau 7 ngày không mở, nên hãy cài app. '}
+        Thỉnh thoảng hãy xuất một file để phòng mất máy hoặc đổi máy.
       </p>
       <Button variant="secondary" className="w-full" onClick={() => void exportFile()}>
         Xuất file sao lưu

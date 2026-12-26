@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import type { DrillSound } from '../../core/content/schema'
 import type { Question } from '../../core/practice/quiz'
 import { Button } from '../../ui/Button'
@@ -17,18 +17,20 @@ type Props = {
   mode: ToneQuizMode
   title: string
   closeTo: string
+  onClose?: () => void
   questions: readonly Question<DrillSound>[]
   tipOf?: (sound: DrillSound) => string | undefined
-  onDone: (correct: number) => void
+  /** Nhận các âm đã nghe nhầm, mỗi câu sai một mục. */
+  onDone: (missed: readonly DrillSound[]) => void
 }
 
-export function ToneQuiz({ mode, title, closeTo, questions, tipOf, onDone }: Props) {
+export function ToneQuiz({ mode, title, closeTo, onClose, questions, tipOf, onDone }: Props) {
   const player = usePlayer()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const { play } = player
   const [index, setIndex] = useState(0)
   const [chosen, setChosen] = useState<DrillSound | null>(null)
-  const [correct, setCorrect] = useState(0)
+  const [missed, setMissed] = useState<readonly DrillSound[]>([])
   const { target, options } = questions[index]
   const isAnswered = chosen !== null
   const tip = tipOf?.(target)
@@ -38,10 +40,10 @@ export function ToneQuiz({ mode, title, closeTo, questions, tipOf, onDone }: Pro
   const choose = (option: DrillSound) => {
     setChosen(option)
     playEffect(option === target ? 'dung' : 'sai')
-    if (option === target) setCorrect(correct + 1)
+    if (option !== target) setMissed([...missed, target])
   }
   const next = () => {
-    if (index === questions.length - 1) return onDone(correct)
+    if (index === questions.length - 1) return onDone(missed)
     setChosen(null)
     setIndex(index + 1)
     scrollTo(0, 0)
@@ -51,6 +53,7 @@ export function ToneQuiz({ mode, title, closeTo, questions, tipOf, onDone }: Pro
     <ExercisePage
       title={title}
       closeTo={closeTo}
+      onClose={onClose}
       step={index}
       total={questions.length}
       footer={
@@ -70,7 +73,8 @@ export function ToneQuiz({ mode, title, closeTo, questions, tipOf, onDone }: Pro
             <p className="text-xl">{target.meaning}</p>
           </div>
         )}
-        {options.map((option) => (
+        {/* Trả lời rồi thì bỏ các đáp án thừa, nhường chỗ cho phần nghe so sánh. */}
+        {options.filter((option) => !isAnswered || option === target || option === chosen).map((option) => (
           <OptionButton key={option.id} state={optionState(option, target, chosen)} onChoose={() => choose(option)}>
             {mode === 'thanh' ? <ToneOption sound={option} /> : <span className="text-2xl font-bold">{option.pinyin}</span>}
           </OptionButton>

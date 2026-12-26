@@ -11,7 +11,7 @@ export function ListenButtons({ player, name, clip, variant = 'secondary' }: Pro
     player.playing === id ? player.stop() : void player.play(id, clip, speed)
 
   return (
-    <div className="flex gap-3">
+    <div className="flex flex-wrap gap-3">
       <Button
         variant={variant}
         data-listen

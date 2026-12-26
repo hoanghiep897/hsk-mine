@@ -36,3 +36,8 @@ export function findPhrases(query: string): readonly EntryGroup[] {
   const found = exact.length > 0 ? exact : filterGroups(all, (entry) => hasEveryWord(query, entry.meaning))
   return [...found, ...lessonsNamed(query, found)]
 }
+
+const ENTRIES = new Map([...LESSON_GROUPS, BUILT_GROUP].flatMap(({ entries }) => entries.map((entry) => [entry.id, entry] as const)))
+
+/** Các câu đã ghim, giữ nguyên thứ tự. Bỏ qua câu đã bị gỡ khỏi bài. */
+export const pinnedEntries = (ids: readonly string[]): Entry[] => ids.flatMap((id) => ENTRIES.get(id) ?? [])

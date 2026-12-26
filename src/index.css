@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* Máy nhỏ, hoặc trình duyệt còn thanh địa chỉ: thu gọn để câu hỏi và mọi đáp án nằm trong một màn hình. */
+@custom-variant short (@media (max-height: 640px));
 
 :root {
   --page: #eef3fb;
@@ -49,7 +51,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Alegreya Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  /* system-ui đứng trước font Trung: lúc font chính chưa tải xong, font Trung hiện dấu tiếng Việt bị lệch. */
+  --font-sans: 'Alegreya Sans', system-ui, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);
@@ -77,11 +80,43 @@
     font-size: 112.5%;
     -webkit-text-size-adjust: 100%;
   }
+  @media (max-height: 640px) {
+    html {
+      font-size: 100%;
+    }
+  }
   body {
     background: var(--page);
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
+    /* Xoay ngang: tránh tai thỏ ở hai bên. */
+    padding-right: env(safe-area-inset-right);
+    padding-left: env(safe-area-inset-left);
+  }
+  /* Khi chạy như app, nội dung cuộn lên không được chui dưới đồng hồ và tai thỏ. */
+  body::before {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    height: env(safe-area-inset-top);
+    background: var(--page);
+    content: '';
+  }
+  /* Kéo quá đầu trang không tải lại app, để không mất bài đang làm. */
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+  /* Bấm nhanh không phóng to, giữ lâu không bôi đen chữ trên nút. */
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
   :focus-visible {
     outline: 3px solid var(--brand);
@@ -125,6 +160,10 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: talk 260ms ease-in-out infinite alternate;
+}
+/* Ảnh thu nhỏ đứng yên, đỡ tốn pin vì chẳng ai thấy chúng cử động. */
+.still :is(.blink, .bob) {
+  animation: none;
 }
 @keyframes blink {
   0%,

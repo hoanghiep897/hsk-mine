@@ -3,7 +3,9 @@ import { createAudioProvider } from '../platform/audio/audioProvider'
 import { createFilePlayer } from '../platform/audio/filePlayer'
 import { createSpeechEngine } from '../platform/audio/speechEngine'
 import type { AudioProvider, SpeechEngine } from '../platform/audio/types'
+import { deviceKind, type DeviceKind } from '../platform/device'
 import { createFileSaver, type FileSaver } from '../platform/files/fileSaver'
+import { createHaptics, type Haptics } from '../platform/haptics/haptics'
 import { createInstaller, type Installer } from '../platform/install/installer'
 import { createRecognizer, type Recognizer } from '../platform/recognition/recognizer'
 import { createScreenAwake, type ScreenAwake } from '../platform/screen/wakeLock'
@@ -17,7 +19,9 @@ export type Services = {
   recorder: Recorder
   recognizer: Recognizer
   effects: SoundEffects
+  haptics: Haptics
   screen: ScreenAwake
+  device: DeviceKind
   install: Installer
   files: FileSaver
 }
@@ -30,7 +34,9 @@ export function createWebServices(): Services {
     recorder: createRecorder(),
     recognizer: createRecognizer(),
     effects: createSoundEffects(),
+    haptics: createHaptics(),
     screen: createScreenAwake(),
+    device: deviceKind(),
     install: createInstaller(),
     files: createFileSaver(),
   }

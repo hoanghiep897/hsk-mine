@@ -14,6 +14,11 @@ export function createFilePlayer(): FilePlayer {
   element.addEventListener('ended', () => finish({ status: 'ended' }))
   element.addEventListener('error', () => finish({ status: 'failed', reason: 'failed' }))
 
+  // Cuộc gọi hay app khác chiếm loa thì máy tự tạm dừng, không bao giờ báo 'ended'.
+  element.addEventListener('pause', () => {
+    if (element.paused && !element.ended) finish({ status: 'stopped' })
+  })
+
   return {
     play(url, playbackRate) {
       return new Promise((resolve) => {

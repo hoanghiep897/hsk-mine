@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLearner } from '../../app/learner'
 import { usePlayer, type Player } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import { findPhrase } from '../../core/content/loadContent'
 import type { Phrase } from '../../core/content/schema'
 import { whenLabel } from '../../core/progress/whenLabel'
@@ -136,6 +136,7 @@ function Session({ start, onDone }: SessionProps) {
       step={answered}
       total={answered + queue.length}
       isCountHidden
+      midwayMessage="Các thẻ đã trả lời vẫn được tính. Thẻ còn lại để lần sau ôn tiếp."
       footer={
         isRevealed ? (
           <AnswerButtons card={card} onAnswer={submit} />
@@ -169,7 +170,7 @@ const startOf = (queue: readonly ReviewCard[]): Progress => ({ queue, answered: 
 
 export function ReviewPage() {
   const { cards, finishTask, undoAnswer } = useLearner()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   // Bỏ thẻ của câu đã bị gỡ khỏi bài.
   const known = cards.filter((card) => findPhrase(card.phraseId))
   // Chốt danh sách lúc bắt đầu lượt, để câu trả lời không làm xáo hàng đợi.
@@ -204,7 +205,7 @@ export function ReviewPage() {
         left > 0 ? (
           <Button onClick={() => open(startOf(reviewRound(known, new Date())))}>Ôn tiếp</Button>
         ) : (
-          <ButtonLink to="/">Về trang chủ</ButtonLink>
+          <ButtonLink isExit to="/">Về trang chủ</ButtonLink>
         )
       }
     >

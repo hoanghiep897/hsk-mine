@@ -37,13 +37,16 @@ export function openApp(path: string, initial: Snapshot = EMPTY, overrides: Part
   }
   const keepOn = vi.fn(() => () => undefined)
   const effects = { play: vi.fn() }
+  const haptics = { isSupported: () => true, play: vi.fn() }
   const services: Services = {
     audio: { play, playUrl: vi.fn<AudioProvider['playUrl']>().mockResolvedValue({ status: 'ended' }), stop: vi.fn() },
     speech: { voiceStatus: () => Promise.resolve({ status: 'ready', name: 'Tingting' }) },
     recorder: { unavailableReason: () => null, start: () => Promise.resolve({ ok: false, reason: 'denied' }) },
     recognizer: { isSupported: () => false, listen: vi.fn() },
     effects,
+    haptics,
     screen: { keepOn },
+    device: 'android',
     install: { way: () => 'khac', subscribe: () => () => undefined, install: () => Promise.resolve() },
     files: { save: () => Promise.resolve(true) },
     ...overrides,
@@ -55,5 +58,5 @@ export function openApp(path: string, initial: Snapshot = EMPTY, overrides: Part
       </LearnerProvider>
     </ServicesContext>,
   )
-  return { user: userEvent.setup(), play, store, effects, keepOn }
+  return { user: userEvent.setup(), play, store, effects, haptics, keepOn }
 }

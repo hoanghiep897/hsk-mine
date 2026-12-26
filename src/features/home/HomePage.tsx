@@ -17,7 +17,7 @@ import { learnedPhrases, TOTAL_PHRASES } from '../shared/learned'
 import { useMilestones } from '../shared/useMilestones'
 import { useStepsLeft } from '../leg/drafts'
 import { BackupReminder } from './BackupReminder'
-import { InstallCard } from './InstallCard'
+import { BringProgressCard, InstallCard, OtherAppNotice } from './InstallCard'
 import { LONG_BREAK_DAYS, WelcomeBack } from './WelcomeBack'
 import { TodayCard } from './TodayCard'
 import { lessonPath, pathPartPath, pathPartTitle } from '../shared/lessonParts'
@@ -131,7 +131,7 @@ function EpisodeRow({ lesson }: { lesson: Lesson }) {
         to={lessonPath(lesson.id)}
         className="flex items-center gap-4 rounded-2xl bg-surface p-2.5 pr-4 transition-transform active:scale-[0.98]"
       >
-        <Scene place={episode.place} partner={episode.partner} className="h-20 w-28! max-[360px]:w-20! shrink-0 rounded-xl" />
+        <Scene place={episode.place} partner={episode.partner} className="still h-20 w-28! max-[360px]:w-20! shrink-0 rounded-xl" />
         <span className="min-w-0 flex-1">
           <span className="block text-base text-muted">Tập {lesson.order}</span>
           <span className="block text-lg leading-tight font-bold">{episode.title}</span>
@@ -226,6 +226,7 @@ export function HomePage() {
           <MissingVoiceNotice status={voice.status} />
         </div>
       )}
+      <OtherAppNotice />
       {away >= LONG_BREAK_DAYS && due > 0 && <WelcomeBack daysAway={away} dueCount={due} />}
       {today ? (
         <ContinueCard lesson={today} />
@@ -235,6 +236,7 @@ export function HomePage() {
       <TodayCard />
       <Week />
       <InstallCard />
+      <BringProgressCard />
       <BackupReminder />
       <AlbumCard />
       <div className="mt-4">

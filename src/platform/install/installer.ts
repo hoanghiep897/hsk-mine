@@ -1,7 +1,7 @@
-import { isAndroid, isAppleMobile } from '../device'
+import { isAndroid, isAppleMobile, isInsideOtherApp } from '../device'
 
-/** nut: trình duyệt cho cài bằng một nút bấm. iphone, android, khac: người dùng tự làm theo hướng dẫn. */
-export type InstallWay = 'da-cai' | 'nut' | 'iphone' | 'android' | 'khac'
+/** trong-app: đang mở trong Zalo, Facebook…, phải chuyển sang trình duyệt trước. nut: trình duyệt cho cài bằng một nút bấm. iphone, android, khac: người dùng tự làm theo hướng dẫn. */
+export type InstallWay = 'da-cai' | 'trong-app' | 'nut' | 'iphone' | 'android' | 'khac'
 
 export interface Installer {
   way(): InstallWay
@@ -39,6 +39,7 @@ export function createInstaller(): Installer {
   return {
     way() {
       if (isInstalled) return 'da-cai'
+      if (isInsideOtherApp()) return 'trong-app'
       if (offer) return 'nut'
       if (isAppleMobile()) return 'iphone'
       return isAndroid() ? 'android' : 'khac'

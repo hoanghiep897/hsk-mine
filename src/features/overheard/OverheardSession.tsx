@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import type { Overheard } from '../../core/content/schema'
 import { overheardQuestions } from '../../core/practice/overheard'
 import { Button } from '../../ui/Button'
@@ -10,7 +10,7 @@ import { PlayFailureNotice } from '../shared/audioMessages'
 import { OptionButton, optionState } from '../shared/OptionButton'
 import { useConversation } from '../shared/useConversation'
 
-type Props = { item: Overheard; closeTo: string; onDone: (correct: number) => void }
+type Props = { item: Overheard; closeTo: string; onClose: () => void; onDone: (correct: number) => void }
 
 function Speakers({ item, speaking, isCompact }: { item: Overheard; speaking: string | null; isCompact: boolean }) {
   return (
@@ -28,9 +28,9 @@ function Speakers({ item, speaking, isCompact }: { item: Overheard; speaking: st
 }
 
 /** Nghe cả đoạn không có chữ, rồi trả lời từng câu hỏi. Được nghe lại bao nhiêu lần cũng được. */
-export function OverheardSession({ item, closeTo, onDone }: Props) {
+export function OverheardSession({ item, closeTo, onClose, onDone }: Props) {
   const player = usePlayer()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const { current, isPlaying, playAll, halt } = useConversation(player, item.lines)
   const [questions] = useState(() => overheardQuestions(item))
   /** null là đang nghe lần đầu, chưa hỏi. */
@@ -63,6 +63,7 @@ export function OverheardSession({ item, closeTo, onDone }: Props) {
     <ExercisePage
       title="Nghe lén"
       closeTo={closeTo}
+      onClose={onClose}
       step={index === null ? 0 : index + 1}
       total={questions.length + 1}
       isCountHidden

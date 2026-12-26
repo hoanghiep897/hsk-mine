@@ -48,15 +48,15 @@ export function GuessStep({ step, player, onNext }: Omit<StepProps<'doan'>, 'onR
 
   return (
     <>
-      <p className="mb-3 font-bold text-sun-ink">Câu mới</p>
+      <p className="mb-3 short:mb-1 font-bold text-sun-ink">Câu mới</p>
       <Pinyin pinyin={phrase.pinyin} sandhi={phrase.sandhi} size="md" isNoteHidden isPlaying={isClipPlaying(player, phrase.id)} />
-      <p className="mt-3 text-muted">
+      <p className="mt-3 short:mt-1 text-muted">
         Âm Hán Việt: <span className="font-medium text-ink">{phrase.hanviet.map((part) => part.reading).join(' · ')}</span>
       </p>
-      <div className="mt-4">
+      <div className="mt-4 short:mt-2">
         <ListenButtons player={player} name={phrase.id} clip={phrase} />
       </div>
-      <div className="mt-auto space-y-2.5 pt-5">
+      <div className="mt-auto space-y-2.5 short:space-y-2 pt-5 short:pt-3">
         <p className="text-xl font-bold">Đoán xem nghĩa là gì? <span className="text-base font-normal text-muted">Sai không sao.</span></p>
         {options.map((option) => (
           <OptionButton key={option.id} state="open" onChoose={() => choose(option)}>

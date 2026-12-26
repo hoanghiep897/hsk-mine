@@ -133,12 +133,35 @@ describe('ProgressStore', () => {
     expect(data.days).toEqual(['2026-01-01'])
     expect(data.settings).toEqual(DEFAULT_SETTINGS)
   })
+  test.each(['UnknownError', 'InvalidStateError'])('máy cắt kết nối lúc app nằm nền (%s) thì nối lại và vẫn lưu được', async (name) => {
+    const store = await createProgressStore(`mat-noi-${name}`)
+    await store.addDay('2026-01-01')
+    const transaction = vi.spyOn(IDBDatabase.prototype, 'transaction')
+    const lose = () => {
+      throw new DOMException('Connection to Indexed Database server lost', name)
+    }
+    transaction.mockImplementationOnce(lose).mockImplementationOnce(lose)
+    await Promise.all([store.addDay('2026-01-02'), store.addCards(createCards(['p'], now))])
+    transaction.mockRestore()
+    const data = await store.load()
+    expect(data.days).toEqual(['2026-01-01', '2026-01-02'])
+    expect(data.cards).toHaveLength(2)
+  })
+  test('hết bộ nhớ thì báo lỗi, không thử lại vô ích', async () => {
+    const store = await createProgressStore('day')
+    const transaction = vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(() => {
+      throw new DOMException('đầy', 'QuotaExceededError')
+    })
+    await expect(store.addDay('2026-01-01')).rejects.toThrow('đầy')
+    expect(transaction).toHaveBeenCalledTimes(1)
+    transaction.mockRestore()
+  })
   test('replaceAll thay hết dữ liệu cũ', async () => {
     const store = await createProgressStore('t2')
     await store.addCards(createCards(['cu'], now))
     const next = {
       cards: createCards(['moi'], now), lessons: [{ lessonId: 'x', done: ['hoc' as const] }], days: ['2026-01-02'],
-      settings: { theme: 'dark' as const, showHanzi: false, sounds: false, bestSprint: 7, savedDays: 3, isInstallHidden: true, heard: ['chao-hoi'], today: { day: '2026-01-05', done: ['chang' as const] } },
+      settings: { theme: 'dark' as const, showHanzi: false, sounds: false, vibration: false, bestSprint: 7, savedDays: 3, isInstallHidden: true, pinned: ['x'], heard: ['chao-hoi'], today: { day: '2026-01-05', done: ['chang' as const] } },
     }
     await store.replaceAll(next)
     expect(await store.load()).toEqual(next)
@@ -189,6 +212,12 @@ describe('đọc bằng giọng máy', () => {
     void engine.speak('一', 'normal')
     void engine.speak('二', 'normal')
     expect(synth.speak).toHaveBeenCalledTimes(2)
+  })
+  test('trang chưa được chạm lần nào thì báo blocked ngay, không gọi giọng đọc', async () => {
+    vi.stubGlobal('navigator', { userActivation: { hasBeenActive: false } })
+    const { synth, engine } = setup(() => undefined)
+    expect(await engine.speak('你好', 'normal')).toEqual({ status: 'failed', reason: 'blocked' })
+    expect(synth.speak).not.toHaveBeenCalled()
   })
   test('trình duyệt chặn tự phát thì báo blocked', async () => {
     const { engine } = setup((utterance) => queueMicrotask(() => utterance.onerror?.({ error: 'not-allowed' })))

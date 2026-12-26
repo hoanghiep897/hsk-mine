@@ -12,7 +12,8 @@ Chỉ luyện nghe và nói. Không dạy viết chữ Hán. Không chấm đi�
 - **Ôn tập:** thư viện `ts-fsrs` thay vì tự viết SM-2, vì đã được kiểm chứng.
 - **Dữ liệu:** JSON trong `content/`, kiểm tra bằng zod và `npm run validate`.
 - **Đóng gói sau này:** mọi thứ phụ thuộc thiết bị nằm trong `src/platform/`, tạo ở `src/app/services.ts`.
-  Bản Capacitor chỉ thay phần đó.
+  Bản Capacitor chỉ thay phần đó. Các phần cần thay khi làm app: ghi âm, nhận giọng nói,
+  đọc bằng giọng máy, rung, lưu file, giữ sáng màn hình, cách cài (luôn là `da-cai`); nút back của Android cần nối vào `history.back()`.
 
 ## Quy ước
 - Mỗi câu có 2 thẻ: nghe rồi nhớ nghĩa; thấy tiếng Việt rồi nói tiếng Trung. Thẻ được tạo khi học xong một chặng, hẹn ôn
@@ -42,7 +43,13 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
 - Sao thưởng dựa trên số lần chọn sai, không phải điểm phát âm.
 - Đóng vai dở cũng được giữ 7 ngày, mở lại thì có nút "Nói tiếp từ câu…".
 - Hội thoại có hai cách: chọn câu trả lời, hoặc tự nói không gợi ý. Đóng xong một lần thì có thể đổi vai với người kia.
-- Mục Sổ câu: gập theo chủ đề; tìm câu, gõ không dấu, sai thứ tự từ, hoặc gõ tên bài cũng được. Khi tìm thì có cả câu ghép từ khung.
+- Back khi đang mở hộp hỏi hoặc thẻ "Đưa họ xem" thì chỉ đóng hộp hay thẻ đó.
+- Trang vừa mở, chưa ai chạm thì điện thoại không cho phát tiếng: app nhắc bấm Nghe ngay, không chờ hết giờ.
+- Cuộc gọi cắt ngang giọng đọc, file mp3 hay âm báo: quay lại app thì phát tiếp được, không kẹt.
+- Luyện thanh xong có các âm đã nhầm để nghe lại.
+- iPhone cắt kết nối IndexedDB khi app nằm nền lâu: kho lưu tự mở lại và ghi lại, nên mọi thao tác ghi phải chạy lại được.
+- Đồng hồ 60 giây dừng khi rời app hoặc khi hộp hỏi đang mở. Quay lại app sau hơn một giờ thì tìm bản mới.
+- Mục Sổ câu: ghim câu hay dùng lên đầu; gập theo chủ đề; tìm câu, gõ không dấu, sai thứ tự từ, hoặc gõ tên bài cũng được. Khi tìm thì có cả câu ghép từ khung.
   Chạm một câu thì nghe được bản chậm, và "Đưa họ xem" hiện chữ Hán thật to cho người đối diện đọc.
 - Thử thách 60 giây và Bạn nói gì đây: chơi xong thì hiện các câu đã chọn sai để nghe lại.
 - Hình vẽ bằng SVG trong mã, âm báo tạo bằng WebAudio, nên không cần tải thêm file và chạy được offline.
@@ -64,10 +71,23 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
 ## Giữ thói quen mỗi ngày
 - Thẻ "Hôm nay" có tối đa ba việc: học một chặng, ôn thẻ, chơi một trò (app chọn sẵn, đổi theo ngày).
   Chỉ hiện việc làm được. Đủ việc rồi thì gợi ý chặng kế tiếp và hai trò khác cho người còn thời gian.
+- App ưu tiên điện thoại. Nút hoặc cử chỉ back của máy: đang giữa chặng hay hội thoại thì hỏi trước khi thoát, đang trong
+  một lượt nghe thì về danh sách, còn lại thì về trang trước. Đóng bài là lùi lại chứ không mở trang mới
+  (`src/ui/navigation.tsx`), nên back không mở lại bài vừa đóng, và trang trước giữ nguyên chỗ đang cuộn.
+- Vuốt back giữa một lượt chơi hay lượt ôn cũng hỏi trước, vì rất dễ chạm nhầm. Nút Đóng thì thoát luôn.
+- Màn hình thấp (dưới 640px, ví dụ máy nhỏ còn thanh địa chỉ) dùng bản thu gọn, biến thể `short:` trong `src/index.css`.
+  Mốc cần giữ: ở 360x560, câu hỏi và mọi đáp án nằm gọn trong một màn hình.
+- Thiếu giọng Trung hoặc bị chặn micro: chỉ hiện cách sửa của loại máy đang dùng; trong bài thì thu gọn một dòng.
+- Mở từ link trong Zalo, Facebook, TikTok thì trang chủ nhắc chuyển sang trình duyệt.
+- Trả lời thì máy rung nhẹ (Android), tắt riêng được trong Cài đặt. iPhone không cho trang web rung.
+- Chuyển app hoặc có cuộc gọi: thôi ghi âm và tắt micro; giọng đọc bị ngắt thì đọc tiếp hoặc về trạng thái dừng.
 - Nghỉ từ 5 ngày trở lên mà có thẻ tới hạn thì trang chủ mời ôn trước. Mốc "ngày liền" kế tiếp đếm từ chuỗi hiện tại,
   mốc đã đạt thì giữ mãi.
 - Từ ngày học thứ hai, trang chủ mời thêm app vào màn hình chính (chỉ trên điện thoại, hoặc khi trình duyệt cho cài bằng nút).
   Cách cài luôn có trong Cài đặt.
+- iPhone: app ở màn hình chính có kho dữ liệu riêng, không thấy tiến độ học trong Safari
+  ([WebKit 181849](https://bugs.webkit.org/show_bug.cgi?id=181849)). Vì vậy iPhone được mời cài ngay từ đầu. Đã có
+  tiến độ thì hướng dẫn xuất file trước, app mới cài còn trống thì nhắc nhập file.
 - iPhone xuất file sao lưu bằng bảng chia sẻ, vì app trên màn hình chính không tải file xuống như thường được.
 - Cứ 7 ngày học chưa sao lưu thì trang chủ nhắc xuất file, bấm "Để sau" thì 3 ngày học nữa nhắc lại.
 - Danh sách tập gập theo từng phần, chỉ mở sẵn phần đang học. Đủ rồi thì app bảo nghỉ.

@@ -39,10 +39,10 @@ export function ListenStep({ step, player, onResult, onNext }: StepProps<'nghe'>
   return (
     <>
       <p className="text-xl font-bold">{step.isWarmUp ? 'Nhớ câu cũ này không?' : 'Bạn vừa nghe thấy gì?'}</p>
-      <div className="my-5">
+      <div className="my-5 short:my-3">
         <BigListenButton player={player} name={phrase.id} clip={phrase} />
       </div>
-      <div className="mt-auto space-y-3">
+      <div className="mt-auto space-y-3 short:space-y-2">
         {options.map((option) => (
           <OptionButton key={option.id} state="open" onChoose={() => choose(option)}>
             {option.meaning}

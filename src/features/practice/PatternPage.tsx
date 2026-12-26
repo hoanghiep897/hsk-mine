@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLearner } from '../../app/learner'
 import { usePlayer, type Player } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import { findPhrase, patterns } from '../../core/content/loadContent'
 import { patternQuestions, type PatternQuestion } from '../../core/practice/patterns'
 import { Button, ButtonLink } from '../../ui/Button'
@@ -122,7 +122,7 @@ type Result = { fluent: number; total: number }
 
 export function PatternPage() {
   const { cards, finishTask } = useLearner()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const [learnedIds] = useState(() => new Set(learnedPhrases(cards).map((phrase) => phrase.id)))
   const [questions, setQuestions] = useState<readonly PatternQuestion[] | null>(null)
   const [result, setResult] = useState<Result | null>(null)
@@ -149,7 +149,7 @@ export function PatternPage() {
     <GameScreen
       title={result ? `Nói được ${result.fluent}/${result.total} câu mới` : TITLE}
       mood={result ? 'mung' : isReady ? 'vui' : 'nghi'}
-      actions={isReady ? <Button onClick={start}>{result ? 'Thêm lượt nữa' : 'Bắt đầu'}</Button> : <ButtonLink to="/">Vào học</ButtonLink>}
+      actions={isReady ? <Button onClick={start}>{result ? 'Thêm lượt nữa' : 'Bắt đầu'}</Button> : <ButtonLink isExit to="/">Vào học</ButtonLink>}
     >
       <p>
         {result

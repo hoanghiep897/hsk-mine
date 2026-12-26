@@ -74,7 +74,7 @@ export function NonstopPage() {
       <TabPage>
         <h1 className="text-3xl font-bold">Chưa có câu nào để nghe</h1>
         <p className="my-4 text-xl">Học xong một chặng, các câu của chặng đó sẽ vào đây.</p>
-        <ButtonLink to="/">Vào học</ButtonLink>
+        <ButtonLink isExit to="/">Vào học</ButtonLink>
       </TabPage>
     )
   }
@@ -84,6 +84,7 @@ export function NonstopPage() {
       closeTo={isForgottenOnly ? '/so-cau' : '/luyen-tap'}
       step={index}
       total={phrases.length}
+      midwayMessage={null}
       footer={
         <div className="flex gap-3">
           <Button className="flex-1" icon={isRunning ? 'stop' : 'play'} onClick={() => (isRunning ? pause() : void start(index))}>

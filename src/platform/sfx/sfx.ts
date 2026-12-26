@@ -49,7 +49,8 @@ export function createSoundEffects(): SoundEffects {
       try {
         state.context ??= new AudioContext()
         const { context } = state
-        if (context.state === 'suspended') void context.resume().catch((cause: unknown) => console.warn('Không bật được âm báo', cause))
+        // iPhone dùng trạng thái riêng 'interrupted' sau cuộc gọi, nên không chỉ xét 'suspended'.
+        if (context.state !== 'running') void context.resume().catch((cause: unknown) => console.warn('Không bật được âm báo', cause))
         TUNES[effect].forEach((note) => playNote(context, note))
       } catch (cause) {
         console.warn('Không phát được âm báo', cause)

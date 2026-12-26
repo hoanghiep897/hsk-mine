@@ -1,5 +1,5 @@
-import { useLayoutEffect, useState } from 'react'
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
+import { useState } from 'react'
+import { createHashRouter, Navigate, Route, RouterProvider, Routes, ScrollRestoration } from 'react-router'
 import { AlbumPage } from '../features/album/AlbumPage'
 import { DialoguePage } from '../features/dialogue/DialoguePage'
 import { HomePage } from '../features/home/HomePage'
@@ -22,51 +22,60 @@ import { LessonRoute } from '../features/shared/LessonRoute'
 import { MilestoneToast } from '../features/shared/MilestoneToast'
 import { SpeakingPage } from '../features/speaking/SpeakingPage'
 import { LessonTonesPage, TonesPage } from '../features/tones/TonesPage'
+import { createTrail, TrailContext, TrailRecorder } from '../ui/navigation'
+import { ErrorScreen } from './ErrorScreen'
 import { useShortcuts } from './useShortcuts'
 
-/** Trang mới luôn mở từ đầu trang, không giữ vị trí cuộn của trang trước. */
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  // Có ngoặc nhọn vì Chrome mới trả về Promise từ scrollTo, mà effect chỉ được trả về hàm dọn dẹp.
-  useLayoutEffect(() => {
-    scrollTo(0, 0)
-  }, [pathname])
-  return null
+function Screens() {
+  return (
+    <>
+      <TrailRecorder />
+      {/* Trang mới mở từ đầu trang; lùi lại thì về đúng chỗ đang cuộn. */}
+      <ScrollRestoration getKey={scrollKey} />
+      <MilestoneToast />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/album" element={<AlbumPage />} />
+        <Route path="/luyen-tap" element={<PracticePage />} />
+        <Route path="/nghe-lien-tuc" element={<NonstopPage />} />
+        <Route path="/nghe-len" element={<OverheardPage />} />
+        <Route path="/nghe-so" element={<NumbersPage />} />
+        <Route path="/ghep-cau" element={<PatternPage />} />
+        <Route path="/tinh-huong" element={<SituationPage />} />
+        <Route path="/thu-thach" element={<SprintPage />} />
+        <Route path="/so-cau" element={<PhrasebookPage />} />
+        <Route path="/luyen-thanh" element={<TonesPage />} />
+        <Route path="/on-tap" element={<ReviewPage />} />
+        <Route path="/cai-dat" element={<SettingsPage />} />
+        <Route path="/bai/:lessonId" element={<LessonRoute page={LessonPage} />} />
+        <Route path="/bai/:lessonId/chang/:leg" element={<LessonRoute page={LegPage} />} />
+        <Route path="/bai/:lessonId/hoc" element={<LessonRoute page={StudyPage} />} />
+        <Route path="/bai/:lessonId/thanh" element={<LessonRoute page={LessonTonesPage} />} />
+        <Route path="/bai/:lessonId/nghe" element={<LessonRoute page={ListeningPage} />} />
+        <Route path="/bai/:lessonId/noi" element={<LessonRoute page={SpeakingPage} />} />
+        <Route path="/bai/:lessonId/hoi-thoai" element={<LessonRoute page={DialoguePage} />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
+  )
 }
 
-/** HashRouter chạy được trong Capacitor và khi mở offline mà không cần cấu hình máy chủ. */
+/** Địa chỉ dạng # chạy được trong Capacitor và khi mở offline mà không cần cấu hình máy chủ. */
+const createRouter = () => createHashRouter([{ path: '*', element: <Screens />, errorElement: <ErrorScreen /> }])
+
+/** Mở từ lối tắt thì mọi trang đều mang khóa 'default', phải thêm địa chỉ để không dùng nhầm vị trí cuộn của trang khác. */
+const scrollKey = ({ key, pathname }: { key: string; pathname: string }) => (key === 'default' ? pathname : key)
+
 export function App() {
   const [drafts] = useState(createLegDrafts)
+  const [trail] = useState(createTrail)
+  const [router] = useState(createRouter)
   useShortcuts()
   return (
     <LegDraftsContext value={drafts}>
-      <HashRouter>
-        <ScrollToTop />
-        <MilestoneToast />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/album" element={<AlbumPage />} />
-          <Route path="/luyen-tap" element={<PracticePage />} />
-          <Route path="/nghe-lien-tuc" element={<NonstopPage />} />
-          <Route path="/nghe-len" element={<OverheardPage />} />
-          <Route path="/nghe-so" element={<NumbersPage />} />
-          <Route path="/ghep-cau" element={<PatternPage />} />
-          <Route path="/tinh-huong" element={<SituationPage />} />
-          <Route path="/thu-thach" element={<SprintPage />} />
-          <Route path="/so-cau" element={<PhrasebookPage />} />
-          <Route path="/luyen-thanh" element={<TonesPage />} />
-          <Route path="/on-tap" element={<ReviewPage />} />
-          <Route path="/cai-dat" element={<SettingsPage />} />
-          <Route path="/bai/:lessonId" element={<LessonRoute page={LessonPage} />} />
-          <Route path="/bai/:lessonId/chang/:leg" element={<LessonRoute page={LegPage} />} />
-          <Route path="/bai/:lessonId/hoc" element={<LessonRoute page={StudyPage} />} />
-          <Route path="/bai/:lessonId/thanh" element={<LessonRoute page={LessonTonesPage} />} />
-          <Route path="/bai/:lessonId/nghe" element={<LessonRoute page={ListeningPage} />} />
-          <Route path="/bai/:lessonId/noi" element={<LessonRoute page={SpeakingPage} />} />
-          <Route path="/bai/:lessonId/hoi-thoai" element={<LessonRoute page={DialoguePage} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </HashRouter>
+      <TrailContext value={trail}>
+        <RouterProvider router={router} />
+      </TrailContext>
     </LegDraftsContext>
   )
 }

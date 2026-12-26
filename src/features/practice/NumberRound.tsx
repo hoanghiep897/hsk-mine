@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import type { NumberKind, NumberQuestion, SpokenNumber } from '../../core/practice/numbers'
 import { Button } from '../../ui/Button'
 import { Pinyin } from '../../ui/Pinyin'
@@ -18,7 +18,7 @@ const PROMPTS: Readonly<Record<NumberKind, string>> = {
   gio: 'Mấy giờ?',
 }
 
-type Props = { kind: NumberKind; title: string; questions: readonly NumberQuestion[]; onDone: (missed: readonly SpokenNumber[]) => void }
+type Props = { kind: NumberKind; title: string; questions: readonly NumberQuestion[]; onClose: () => void; onDone: (missed: readonly SpokenNumber[]) => void }
 
 function Answer({ target, isPlaying }: { target: SpokenNumber; isPlaying: boolean }) {
   return (
@@ -34,9 +34,9 @@ function Answer({ target, isPlaying }: { target: SpokenNumber; isPlaying: boolea
   )
 }
 
-export function NumberRound({ kind, title, questions, onDone }: Props) {
+export function NumberRound({ kind, title, questions, onClose, onDone }: Props) {
   const player = usePlayer()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const { play } = player
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
@@ -68,6 +68,7 @@ export function NumberRound({ kind, title, questions, onDone }: Props) {
       <ExercisePage
         title={title}
         closeTo="/luyen-tap"
+        onClose={onClose}
         step={index + 1}
         total={questions.length}
         isCountHidden
@@ -92,6 +93,7 @@ export function NumberRound({ kind, title, questions, onDone }: Props) {
     <ExercisePage
       title={title}
       closeTo="/luyen-tap"
+      onClose={onClose}
       step={index}
       total={questions.length}
       footer={

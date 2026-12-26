@@ -3,16 +3,14 @@ import { useServices } from '../../app/services'
 import type { Player } from '../../app/usePlayer'
 import { compareHeard, type Comparison } from '../../core/speech/compare'
 import type { Clip } from '../../platform/audio/types'
+import type { DeviceKind } from '../../platform/device'
 import type { ListenFailure, Listening } from '../../platform/recognition/recognizer'
 import type { MicFailure, Recording } from '../../platform/recorder/recorder'
 import { Button } from '../../ui/Button'
 import { Notice } from '../../ui/Notice'
 
 const MIC_MESSAGES: Readonly<Record<MicFailure, { title: string; body: string }>> = {
-  denied: {
-    title: 'App chưa được dùng micro',
-    body: 'Bấm biểu tượng cạnh thanh địa chỉ, cho phép Micro rồi tải lại trang. Trên iPhone: Cài đặt, Safari, Micro.',
-  },
+  denied: { title: 'App chưa được dùng micro', body: 'Bấm biểu tượng cạnh thanh địa chỉ, cho phép Micro rồi tải lại trang.' },
   'no-mic': { title: 'Không tìm thấy micro', body: 'Cắm hoặc bật micro rồi thử lại.' },
   busy: { title: 'Micro đang bận', body: 'Tắt cuộc gọi hoặc ứng dụng khác đang dùng micro rồi thử lại.' },
   insecure: { title: 'Cần mở app qua HTTPS', body: 'Trình duyệt chỉ cho ghi âm khi địa chỉ bắt đầu bằng https://.' },
@@ -22,6 +20,13 @@ const MIC_MESSAGES: Readonly<Record<MicFailure, { title: string; body: string }>
   },
   failed: { title: 'Không ghi âm được', body: 'Thử lại một lần nữa. Nếu vẫn lỗi, hãy tải lại trang.' },
 }
+/** Trên điện thoại, chỗ bật lại micro nằm trong cài đặt của máy. */
+const ALLOW_MIC: Partial<Record<DeviceKind, string>> = {
+  iphone: 'Vào Cài đặt của iPhone, tìm Safari, chọn Micro, Cho phép. Rồi đóng hẳn app và mở lại.',
+  android:
+    'Trong Chrome: bấm biểu tượng bên trái địa chỉ trang, chọn Quyền, bật Micro rồi tải lại. Đã cài app: giữ biểu tượng app, chọn Thông tin ứng dụng, Quyền, Micro.',
+}
+
 const LISTEN_MESSAGES: Readonly<Record<ListenFailure, string>> = {
   unsupported: 'Trình duyệt này không nhận được giọng nói tiếng Trung.',
   insecure: 'Cần mở app qua HTTPS để dùng phần này.',
@@ -43,10 +48,17 @@ function recordLabel(phase: Phase, hasRecording: boolean): string {
   return hasRecording ? 'Ghi lại' : 'Bấm để ghi âm'
 }
 
-function HeardResult({ result }: { result: Comparison }) {
+/** Phần mới hiện ra nằm dưới nút bấm, có thể bị thanh dưới cùng che mất. */
+function useScrollIntoView(trigger: unknown) {
   const box = useRef<HTMLDivElement>(null)
-  // Kết quả nằm dưới nút bấm nên có thể bị thanh dưới cùng che mất.
-  useEffect(() => box.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), [result])
+  useEffect(() => {
+    if (trigger) box.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [trigger])
+  return box
+}
+
+function HeardResult({ result }: { result: Comparison }) {
+  const box = useScrollIntoView(result)
   return (
     <div ref={box} role="status" className="scroll-mb-28 rounded-2xl bg-surface p-4">
       <p className="font-bold">{result.isExact ? 'Máy nghe ra đúng câu' : 'Máy nghe ra câu khác'}</p>
@@ -83,12 +95,15 @@ type Props = {
 
 /** Ghi âm, nghe lại, so với mẫu. Đặt key theo câu để mỗi câu bắt đầu mới. */
 export function RecordPanel({ player, name, clip, isBrief = false }: Props) {
-  const { recorder, recognizer } = useServices()
+  const { recorder, recognizer, device } = useServices()
   const [phase, setPhase] = useState<Phase>('idle')
   const [ownUrl, setOwnUrl] = useState<string | null>(null)
   const [micFailure, setMicFailure] = useState<MicFailure | null>(() => recorder.unavailableReason())
+  const [isTooShort, setIsTooShort] = useState(false)
   const [heard, setHeard] = useState<Comparison | null>(null)
   const [listenFailure, setListenFailure] = useState<ListenFailure | null>(null)
+  const failureBox = useScrollIntoView(phase === 'idle' && micFailure)
+  const ownButtons = useScrollIntoView(ownUrl)
   const active = useRef<Recording | Listening | null>(null)
   const isMounted = useRef(true)
 
@@ -103,6 +118,7 @@ export function RecordPanel({ player, name, clip, isBrief = false }: Props) {
 
   const startRecording = async () => {
     player.stop()
+    setIsTooShort(false)
     setPhase('opening')
     const started = await recorder.start()
     if (!started.ok) {
@@ -121,6 +137,8 @@ export function RecordPanel({ player, name, clip, isBrief = false }: Props) {
     try {
       const blob = await started.recording.result
       if (!isMounted.current) return
+      // Chạm đúp thì vừa ghi đã dừng, chưa có tiếng nào.
+      if (blob.size === 0) return setIsTooShort(true)
       const url = URL.createObjectURL(blob)
       setOwnUrl(url)
       if (isBrief) void playCompare(url)
@@ -170,13 +188,16 @@ export function RecordPanel({ player, name, clip, isBrief = false }: Props) {
         {recordLabel(phase, ownUrl !== null)}
       </Button>
       {micFailure && (
-        <Notice title={MIC_MESSAGES[micFailure].title} tone="bad">
-          <p>{MIC_MESSAGES[micFailure].body}</p>
-          <p>{PRACTICE_ANYWAY}</p>
-        </Notice>
+        <div ref={failureBox} className="scroll-mb-28">
+          <Notice title={MIC_MESSAGES[micFailure].title} tone="bad">
+            <p>{(micFailure === 'denied' && ALLOW_MIC[device]) || MIC_MESSAGES[micFailure].body}</p>
+            <p>{PRACTICE_ANYWAY}</p>
+          </Notice>
+        </div>
       )}
+      {isTooShort && <Notice title="Ghi ngắn quá"><p>Bấm một lần, nói cả câu, rồi bấm lần nữa để dừng.</p></Notice>}
       {ownUrl && (
-        <div className="flex gap-3">
+        <div ref={ownButtons} className="flex scroll-mb-28 flex-wrap gap-3">
           <Button
             variant="secondary"
             icon="play"

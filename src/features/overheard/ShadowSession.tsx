@@ -68,6 +68,7 @@ export function ShadowSession({ item, closeTo, onBack }: { item: Overheard; clos
     <ExercisePage
       title="Nói đuổi"
       closeTo={closeTo}
+      onClose={onBack}
       step={isDone ? lines.length : index}
       total={lines.length}
       footer={

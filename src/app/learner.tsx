@@ -44,6 +44,9 @@ function useTheme(theme: Settings['theme']) {
     const apply = () => {
       const isDark = theme === 'dark' || (theme === 'auto' && media.matches)
       document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+      // Thanh trạng thái của điện thoại phải cùng màu với nền, kể cả khi chọn sáng/tối khác với máy.
+      const page = getComputedStyle(document.documentElement).getPropertyValue('--page').trim()
+      if (page) document.querySelectorAll('meta[name=theme-color]').forEach((meta) => meta.setAttribute('content', page))
     }
     apply()
     media.addEventListener('change', apply)

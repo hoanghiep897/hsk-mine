@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useLearner } from '../../app/learner'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import { findLesson, lessons, overheard } from '../../core/content/loadContent'
 import type { Overheard } from '../../core/content/schema'
 import { isOverheardOpen } from '../../core/practice/overheard'
+import { BackLink } from '../../ui/BackLink'
 import { Button } from '../../ui/Button'
 import { Avatar } from '../../ui/Character'
 import { Icon } from '../../ui/icons'
@@ -29,6 +29,7 @@ function Transcript({ item, correct, onSpeak, onBack }: TranscriptProps) {
     <ExercisePage
       title="Nghe lén"
       closeTo="/luyen-tap"
+      onClose={onBack}
       step={1}
       total={1}
       isCountHidden
@@ -103,7 +104,7 @@ function EpisodeRow({ item, isOpen, isHeard, onStart }: EpisodeRowProps) {
 
 export function OverheardPage() {
   const { cards, settings, finishTask, updateSettings } = useLearner()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const [state, setState] = useState<State>({ step: 'chon' })
   const goTo = (next: State) => {
     setState(next)
@@ -114,6 +115,7 @@ export function OverheardPage() {
       <OverheardSession
         item={state.item}
         closeTo="/luyen-tap"
+        onClose={() => goTo({ step: 'chon' })}
         onDone={(correct) => {
           playEffect('xong')
           finishTask('choi')
@@ -136,10 +138,7 @@ export function OverheardPage() {
   const locked = overheard.filter((item) => !open.includes(item)).slice(0, 1)
   return (
     <TabPage>
-      <Link to="/luyen-tap" className="-ml-2 inline-flex min-h-12 items-center gap-1 text-muted">
-        <Icon name="back" className="size-5" />
-        Luyện tập
-      </Link>
+      <BackLink to="/luyen-tap">Luyện tập</BackLink>
       <h1 className="text-4xl font-bold">Nghe lén</h1>
       <p className="mt-2 text-xl">Hai người nói chuyện, không có chữ. Bạn đoán xem họ nói gì.</p>
       <ul className="mt-5 space-y-3">

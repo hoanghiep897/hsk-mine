@@ -111,7 +111,7 @@ test('thoát ra rồi quay lại thì học tiếp từ chỗ cũ', async () => 
   for (let step = 0; step < 3; step++) await answerStep(user, play)
   expect(has('Mẹo nhỏ')).toBe(true)
   await user.click(button('Đóng'))
-  await user.click(screen.getByRole('link', { name: 'Thoát' }))
+  await user.click(button('Thoát'))
   await user.click(screen.getByRole('link', { name: /Lời chào đầu tiên/ }))
   expect(has('Mẹo nhỏ')).toBe(true)
 })

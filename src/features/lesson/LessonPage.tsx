@@ -3,6 +3,7 @@ import { useLearner } from '../../app/learner'
 import { findEpisode } from '../../core/content/loadContent'
 import type { Episode, Lesson } from '../../core/content/schema'
 import { doneParts, extraParts, nextPathPart, PATH_PARTS, type PathPart } from '../../core/progress/progress'
+import { BackLink } from '../../ui/BackLink'
 import { Avatar } from '../../ui/Character'
 import { Icon } from '../../ui/icons'
 import { Scene } from '../../ui/Scene'
@@ -50,10 +51,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
   const stateOf = (part: PathPart): NodeState => (done.includes(part) ? 'xong' : part === next ? 'tiep' : 'sau')
   return (
     <TabPage>
-      <Link to="/" className="-ml-2 inline-flex min-h-12 items-center gap-1 text-muted">
-        <Icon name="back" className="size-5" />
-        Trang chủ
-      </Link>
+      <BackLink to="/">Trang chủ</BackLink>
       <Scene place={episode.place} partner={episode.partner} className="aspect-[400/220] rounded-3xl" />
       <p className="mt-4 text-muted">
         Tập {lesson.order}: {lesson.title}

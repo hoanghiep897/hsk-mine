@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { isAppleMobile } from './device'
+import { deviceKind, isAppleMobile } from './device'
 import { createFileSaver } from './files/fileSaver'
 import { createInstaller } from './install/installer'
 
@@ -22,8 +22,13 @@ test('nhận ra iPhone và iPad, không nhầm với máy Mac', () => {
   expect(isAppleMobile({ userAgent: MAC, maxTouchPoints: 0 })).toBe(false)
 })
 
+test('nhận ra loại máy để đưa đúng hướng dẫn', () => {
+  const kinds = [IPHONE, ANDROID, MAC, 'Mozilla/5.0 (Windows NT 10.0)', 'Mozilla/5.0 (X11; Linux)']
+  expect(kinds.map((userAgent) => deviceKind({ userAgent, maxTouchPoints: 0 }))).toEqual(['iphone', 'android', 'mac', 'windows', 'khac'])
+})
+
 describe('cài app', () => {
-  test.each([[IPHONE, 'iphone'], [ANDROID, 'android'], [MAC, 'khac']])('%s: %s', (userAgent, way) => {
+  test.each([[IPHONE, 'iphone'], [ANDROID, 'android'], [MAC, 'khac'], [`${IPHONE} Zalo iOS/600`, 'trong-app'], [`${ANDROID} [FB_IAB/FB4A;FBAV/500]`, 'trong-app']])('%s: %s', (userAgent, way) => {
     useDevice(userAgent)
     expect(createInstaller().way()).toBe(way)
   })

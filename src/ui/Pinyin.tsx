@@ -52,7 +52,7 @@ function groupWords(syllables: readonly Syllable[]): { syllable: Syllable; index
 /** Âm tiết giữa từ bắt đầu bằng nguyên âm thì chính tả pinyin cần dấu ' phía trước. */
 const VOWEL_START = /^[aeo]/
 
-const FONT_SIZES = { lg: 'text-5xl max-[360px]:text-4xl', md: 'text-3xl', sm: 'text-2xl' } as const
+const FONT_SIZES = { lg: 'text-5xl max-[360px]:text-4xl short:text-4xl', md: 'text-3xl', sm: 'text-2xl' } as const
 export type PinyinSize = keyof typeof FONT_SIZES
 
 type Props = {

@@ -2,7 +2,7 @@ import { useContext, useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 import { useLearner } from '../../app/learner'
 import { usePlayer, type Player } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import { findEpisode, toneSets } from '../../core/content/loadContent'
 import { LEG_COUNT, type Episode, type Lesson } from '../../core/content/schema'
 import { buildLeg, legPhrases, retryStep, type Step } from '../../core/practice/leg'
@@ -59,7 +59,7 @@ const missedPhrase = (step: Step) => (step.kind === 'nghe' || step.kind === 'xep
 function LegSession({ lesson, legIndex }: { lesson: Lesson; legIndex: number }) {
   const { cards, finishLeg } = useLearner()
   const player = usePlayer()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const episode = findEpisode(lesson.id)
   const leg = episode.legs[legIndex]
   const drafts = useContext(LegDraftsContext)
@@ -145,7 +145,7 @@ export function LegPage({ lesson }: { lesson: Lesson }) {
     <TabPage>
       <h1 className="text-3xl font-bold">Không có chặng này</h1>
       <p className="my-4">Địa chỉ có thể bị sai.</p>
-      <ButtonLink to={lessonPath(lesson.id)}>Về tập truyện</ButtonLink>
+      <ButtonLink isExit to={lessonPath(lesson.id)}>Về tập truyện</ButtonLink>
     </TabPage>
   )
 }

@@ -6,6 +6,8 @@ import { defineConfig } from 'vitest/config'
 /** Cho phép mở qua đường hầm HTTPS của cloudflared khi thử trên điện thoại. */
 const TUNNEL_HOSTS = ['.trycloudflare.com']
 
+const SHORTCUT_ICONS = [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
+
 export default defineConfig({
   // Đường dẫn tương đối để chạy được cả trong Capacitor.
   base: './',
@@ -42,10 +44,16 @@ export default defineConfig({
         lang: 'vi',
         display: 'standalone',
         orientation: 'portrait',
+        // Giữ biểu tượng app trên Android thì hiện các lối tắt này.
+        shortcuts: [
+          { name: 'Ôn thẻ', url: './#/on-tap', icons: SHORTCUT_ICONS },
+          { name: 'Sổ câu', url: './#/so-cau', icons: SHORTCUT_ICONS },
+          { name: 'Nghe liên tục', url: './#/nghe-lien-tuc', icons: SHORTCUT_ICONS },
+        ],
         start_url: './',
         scope: './',
         background_color: '#eef3fb',
-        theme_color: '#1d3fa6',
+        theme_color: '#eef3fb',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

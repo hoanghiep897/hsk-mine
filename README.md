@@ -43,7 +43,8 @@ Mở địa chỉ `https://....trycloudflare.com` được in ra trên điện t
 Chạy `npm run build` rồi đưa thư mục `dist` lên một dịch vụ web tĩnh có HTTPS, ví dụ Cloudflare Pages hoặc Netlify.
 Sau đó thêm app vào màn hình chính:
 
-- iPhone: Safari, nút Chia sẻ, "Thêm vào MH chính".
+- Cần iOS 16.4 trở lên, hoặc Chrome bản mới trên Android.
+- iPhone: Safari, nút Chia sẻ, "Thêm vào MH chính". Nên cài trước khi học, vì app không tự thấy tiến độ trong Safari.
 - Android: Chrome, menu ba chấm, "Thêm vào màn hình chính".
 
 Phần nội dung chạy offline sau lần mở đầu tiên. Phần "Thử xem máy có nghe ra không" thường cần mạng.

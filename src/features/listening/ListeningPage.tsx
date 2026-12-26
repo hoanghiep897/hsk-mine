@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLearner } from '../../app/learner'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import type { Lesson, Phrase } from '../../core/content/schema'
 import { buildQuestions } from '../../core/practice/quiz'
 import { Button } from '../../ui/Button'
@@ -39,7 +39,7 @@ function MissedList({ missed }: { missed: readonly Phrase[] }) {
 export function ListeningPage({ lesson }: { lesson: Lesson }) {
   const { finishPart } = useLearner()
   const player = usePlayer()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const { play } = player
   const [questions] = useState(() => buildQuestions(lesson.phrases, OPTION_COUNT))
   const [index, setIndex] = useState(0)

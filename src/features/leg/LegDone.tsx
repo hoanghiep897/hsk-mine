@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import { useLearner } from '../../app/learner'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import type { Episode, Lesson, Phrase } from '../../core/content/schema'
 import { currentStreak, nextPathPart } from '../../core/progress/progress'
 import { ButtonLink } from '../../ui/Button'
@@ -32,7 +32,7 @@ type Props = { lesson: Lesson; episode: Episode; legIndex: number; phrases: read
 export function LegDone({ lesson, episode, legIndex, phrases, missCount }: Props) {
   const { lessons, days } = useLearner()
   const player = usePlayer()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const next = nextPathPart(lesson.id, lessons)
   const streak = currentStreak(days, new Date())
   const stars = starsOf(missCount)
@@ -47,10 +47,10 @@ export function LegDone({ lesson, episode, legIndex, phrases, missCount }: Props
       isCountHidden
       footer={
         <div className="space-y-1">
-          <ButtonLink to={next ? pathPartPath(lesson.id, next) : lessonPath(lesson.id)} className="w-full">
+          <ButtonLink isExit to={next ? pathPartPath(lesson.id, next) : lessonPath(lesson.id)} className="w-full">
             {next ? `Tiếp: ${pathPartTitle(episode, next)}` : 'Về tập truyện'}
           </ButtonLink>
-          <ButtonLink to="/" variant="quiet" className="w-full">
+          <ButtonLink isExit to="/" variant="quiet" className="w-full">
             Nghỉ ở đây
           </ButtonLink>
         </div>

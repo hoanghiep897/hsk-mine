@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Player } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import type { DialogueLine, Lesson, Utterance } from '../../core/content/schema'
 import { replyOptions } from '../../core/practice/reply'
 import { Button } from '../../ui/Button'
@@ -23,7 +23,7 @@ type Props = {
 }
 
 export function LearnerTurn({ lesson, line, mode, character, player, isRevealed, onReveal }: Props) {
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const [options] = useState(() => replyOptions(lesson, line))
   const [wrong, setWrong] = useState<readonly Utterance[]>([])
 

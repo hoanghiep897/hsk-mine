@@ -47,7 +47,9 @@ function open(path: string, { services = {}, initial = EMPTY }: { services?: Par
     recorder: { unavailableReason: () => null, start: () => Promise.resolve({ ok: false, reason: 'denied' }) },
     recognizer: { isSupported: () => false, listen: vi.fn() },
     effects: { play: vi.fn() },
+    haptics: { isSupported: () => false, play: vi.fn() },
     screen: { keepOn: () => () => undefined },
+    device: 'android',
     install: { way: () => 'khac', subscribe: () => () => undefined, install: () => Promise.resolve() },
     files: { save: () => Promise.resolve(true) },
     ...services,
@@ -109,6 +111,18 @@ test('ghi âm rồi phát mẫu trước, giọng mình sau', async () => {
   await user.click(await screen.findByRole('button', { name: 'Mẫu rồi tôi' }))
   await waitFor(() => expect(playUrl).toHaveBeenCalledWith('blob:x'))
   expect(play.mock.invocationCallOrder[0]).toBeLessThan(playUrl.mock.invocationCallOrder[0])
+})
+
+test('chạm đúp nút ghi âm thì chỉ cách ghi, không đưa bản ghi rỗng ra nghe', async () => {
+  const recorder: Services['recorder'] = {
+    unavailableReason: () => null,
+    start: () => Promise.resolve({ ok: true, recording: { stop: () => undefined, result: Promise.resolve(new Blob([])) } }),
+  }
+  const { user } = open('/bai/chao-hoi/noi', { services: { recorder } })
+  await user.click(button('Bấm để ghi âm'))
+  expect(await screen.findByText('Ghi ngắn quá')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Giọng tôi' })).toBeNull()
+  expect(button('Bấm để ghi âm')).toBeTruthy()
 })
 
 test('kết quả nhận giọng nói ghi rõ không phải điểm phát âm', async () => {
@@ -270,6 +284,24 @@ test('luyện cặp âm dễ nhầm: có mẹo và nghe so sánh sau khi trả l
   const before = play.mock.calls.length
   await user.click(screen.getAllByRole('button', { name: /^zh?[ǎì]o?$/ }).at(-1)!)
   expect(play.mock.calls.length).toBe(before + 1)
+})
+
+test('nghe nhầm thanh thì cuối lượt có âm đó để nghe lại, và luyện lại được ngay', async () => {
+  const { user, play } = open('/luyen-thanh')
+  await user.click(button(/^Bốn thanh/))
+  const target = play.mock.calls.at(-1)![0]
+  const pinyin = toneSets.flatMap((set) => set.sounds).find((item) => item.hanzi === target.hanzi)!.pinyin
+  for (let question = 0; question < 10; question++) {
+    const sound = play.mock.calls.at(-1)![0]
+    const tone = toneOf(toneSets.flatMap((set) => set.sounds).find((item) => item.hanzi === sound.hanzi)!.pinyin)
+    await user.click(button(`Thanh ${question === 0 ? (tone % 4) + 1 : tone}`))
+    await user.click(button('Tiếp'))
+  }
+  expect(screen.getByText(/đúng 9\/10/)).toBeTruthy()
+  await user.click(button(pinyin))
+  expect(play.mock.calls.at(-1)![0].hanzi).toBe(target.hanzi)
+  await user.click(button('Luyện lại'))
+  expect(button('Nghe rồi chọn đáp án')).toBeTruthy()
 })
 
 test('tắt chữ Hán thì bài học không hiện chữ Hán', async () => {

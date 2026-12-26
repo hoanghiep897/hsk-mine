@@ -13,7 +13,7 @@ export function LessonRoute({ page: Page }: { page: ComponentType<{ lesson: Less
     <TabPage>
       <h1 className="text-3xl font-bold">Không tìm thấy bài này</h1>
       <p className="my-4">Bài có thể chưa ra mắt hoặc địa chỉ bị sai.</p>
-      <ButtonLink to="/">Về trang chủ</ButtonLink>
+      <ButtonLink isExit to="/">Về trang chủ</ButtonLink>
     </TabPage>
   )
 }

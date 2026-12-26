@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
 import { Link, type LinkProps } from 'react-router'
 import { Icon, type IconName } from './icons'
+import { onPlainClick, useLeave } from './navigation'
 
 type Variant = 'primary' | 'secondary' | 'quiet'
 
@@ -30,9 +31,17 @@ export function Button({
   )
 }
 
-export function ButtonLink({ variant = 'primary', icon, className = '', children, ...rest }: Look & LinkProps) {
+type ButtonLinkProps = Look & Omit<LinkProps, 'to'> & {
+  to: string
+  /** Rời bài đang học: không để lại bài đó trong lịch sử, nên nút back không mở lại nó. */
+  isExit?: boolean
+}
+
+export function ButtonLink({ variant = 'primary', icon, className = '', isExit = false, children, ...rest }: ButtonLinkProps) {
+  const { leaveTo } = useLeave()
+  const exit = isExit ? { onClick: onPlainClick(() => leaveTo(rest.to)) } : {}
   return (
-    <Link data-variant={variant} className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest}>
+    <Link data-variant={variant} className={`${BASE} ${VARIANTS[variant]} ${className}`} {...exit} {...rest}>
       {icon && <Icon name={icon} />}
       {children}
     </Link>

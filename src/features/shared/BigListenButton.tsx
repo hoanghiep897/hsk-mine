@@ -20,7 +20,7 @@ export function BigListenButton({ player, name, clip, isCompact = false }: Props
         type="button"
         data-listen
         onClick={() => void player.play(name, clip)}
-        className={`relative grid place-items-center rounded-full bg-brand text-on-brand transition-transform active:scale-95 ${isCompact ? 'size-14' : 'size-20'}`}
+        className={`relative grid place-items-center rounded-full bg-brand text-on-brand transition-transform active:scale-95 ${isCompact ? 'size-14' : 'size-20 short:size-16'}`}
         aria-label="Nghe lại"
       >
         <Icon name="play" className={isCompact ? 'size-7' : 'size-10'} />

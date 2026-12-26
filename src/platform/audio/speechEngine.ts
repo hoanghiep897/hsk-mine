@@ -39,7 +39,13 @@ function toFailure(code: SpeechSynthesisErrorCode): PlayResult {
   return { status: 'failed', reason: reasons[code] ?? 'failed' }
 }
 
-export function createSpeechEngine(synth: SpeechSynthesis | undefined = globalThis.speechSynthesis): SpeechEngine {
+/** Trang vừa mở, chưa ai chạm vào. iPhone lặng lẽ không đọc lúc này, chẳng báo lỗi, nên phải tự nhận ra. */
+const isUntouched = () => globalThis.navigator?.userActivation?.hasBeenActive === false
+
+export function createSpeechEngine(
+  synth: SpeechSynthesis | undefined = globalThis.speechSynthesis,
+  page: Pick<Document, 'visibilityState' | 'addEventListener'> | undefined = globalThis.document,
+): SpeechEngine {
   let finishCurrent: ((result: PlayResult) => void) | null = null
   let turn = 0
   let hasStarted = false
@@ -107,11 +113,22 @@ export function createSpeechEngine(synth: SpeechSynthesis | undefined = globalTh
       target.speak(utterance)
     })
 
+  /**
+   * Chuyển sang app khác hay có cuộc gọi thì điện thoại ngắt giọng đọc mà không báo. Quay lại thì đọc tiếp nếu còn được,
+   * không thì coi như đã dừng, để màn hình không kẹt ở trạng thái đang đọc.
+   */
+  page?.addEventListener('visibilitychange', () => {
+    if (page.visibilityState !== 'visible' || !synth || !finishCurrent) return
+    if (synth.paused) synth.resume()
+    else if (hasStarted && !synth.speaking) finishCurrent({ status: 'stopped' })
+  })
+
   return {
     stop,
     async speak(text, speed) {
       stop()
       if (!synth) return { status: 'failed', reason: 'unsupported' }
+      if (isUntouched()) return { status: 'failed', reason: 'blocked' }
       const myTurn = turn
       // Có sẵn giọng thì gọi speak ngay trong lượt bấm, iOS yêu cầu như vậy.
       const voice = findVoiceNow() ?? (await waitForVoice())

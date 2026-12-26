@@ -15,7 +15,7 @@ export function GameScreen({ title, mood, children, actions }: Props) {
         <div className="mt-2 w-full space-y-2 text-xl">{children}</div>
         <div data-enter className="mt-7 flex w-full flex-col gap-2">
           {actions}
-          <ButtonLink to="/luyen-tap" variant="quiet">
+          <ButtonLink isExit to="/luyen-tap" variant="quiet">
             Quay lại
           </ButtonLink>
         </div>

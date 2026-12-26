@@ -4,6 +4,7 @@ import { findEpisode, lessons } from '../../core/content/loadContent'
 import type { Lesson } from '../../core/content/schema'
 import { visibleMilestones, type Milestone, type MilestoneKind } from '../../core/progress/milestones'
 import { isLessonDone } from '../../core/progress/progress'
+import { BackLink } from '../../ui/BackLink'
 import { Icon, type IconName } from '../../ui/icons'
 import { Scene } from '../../ui/Scene'
 import { TabPage } from '../../ui/Shell'
@@ -24,7 +25,7 @@ function Postcard({ lesson }: { lesson: Lesson }) {
           partner={episode.partner}
           minhMood={isDone ? 'mung' : 'vui'}
           partnerMood={isDone ? 'mung' : 'vui'}
-          className={`aspect-[400/220] rounded-lg ${isDone ? '' : 'opacity-35 grayscale'}`}
+          className={`still aspect-[400/220] rounded-lg ${isDone ? '' : 'opacity-35 grayscale'}`}
         />
         <span className="mt-2 block leading-tight font-bold">{episode.title}</span>
         <span className="block text-base text-muted">{isDone ? `Tập ${lesson.order}` : 'Chưa xong'}</span>
@@ -62,10 +63,7 @@ export function AlbumPage() {
   const items = useMilestones()
   return (
     <TabPage>
-      <Link to="/" className="-ml-2 inline-flex min-h-12 items-center gap-1 text-muted">
-        <Icon name="back" className="size-5" />
-        Trang chủ
-      </Link>
+      <BackLink to="/">Trang chủ</BackLink>
       <h1 className="text-4xl font-bold">Album của Minh</h1>
       <p className="mt-2 text-xl">Xong mỗi tập, tấm bưu thiếp của tập đó hiện màu.</p>
       <ul className="mt-5 grid grid-cols-2 gap-3">

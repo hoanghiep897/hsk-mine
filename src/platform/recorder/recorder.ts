@@ -19,16 +19,24 @@ export function micFailureOf(cause: unknown): MicFailure {
   return 'failed'
 }
 
-function record(stream: MediaStream): Recording {
+type Page = Pick<Document, 'visibilityState' | 'addEventListener' | 'removeEventListener'>
+
+function record(stream: MediaStream, page: Page | undefined = globalThis.document): Recording {
   const mimeType = MIME_TYPES.find((type) => MediaRecorder.isTypeSupported(type))
   const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined)
   const stop = () => {
     if (recorder.state !== 'inactive') recorder.stop()
   }
   const timer = setTimeout(stop, MAX_RECORDING_MS)
+  // Rời app thì thôi ghi: không thu lén, và iPhone cũng tắt tiếng micro lúc đó.
+  const stopWhenHidden = () => {
+    if (page?.visibilityState === 'hidden') stop()
+  }
+  page?.addEventListener('visibilitychange', stopWhenHidden)
   // Tắt hẳn micro sau mỗi lần ghi, nếu không iPhone phát âm thanh rất nhỏ.
   const release = () => {
     clearTimeout(timer)
+    page?.removeEventListener('visibilitychange', stopWhenHidden)
     stream.getTracks().forEach((track) => track.stop())
   }
   const result = new Promise<Blob>((resolve, reject) => {

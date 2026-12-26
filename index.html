@@ -8,10 +8,60 @@
     <meta name="description" content="Học nghe và nói tiếng Trung giao tiếp cho người Việt mới bắt đầu." />
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <style>
+      /* Màn chờ trước khi app tải xong. Màu lấy theo src/index.css. */
+      body {
+        margin: 0;
+      }
+      .splash {
+        display: grid;
+        place-content: center;
+        gap: 0.5rem;
+        min-height: 100vh;
+        padding: 1.25rem;
+        text-align: center;
+        font-family: system-ui, sans-serif;
+        background: #eef3fb;
+        color: #1d3fa6;
+      }
+      .splash b {
+        font-size: 2rem;
+      }
+      .splash span {
+        opacity: 0;
+        animation: splash-late 0.3s 10s forwards;
+      }
+      @keyframes splash-late {
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        .splash {
+          background: #0b1120;
+          color: #93b1ff;
+        }
+      }
+    </style>
     <title>Nghe Nói Tiếng Trung</title>
   </head>
   <body>
-    <div id="root"></div>
+    <p id="old-browser" hidden style="margin: 0; padding: 1rem 1.25rem; background: #fbdcd6; color: #231f2e; font: 1rem/1.4 system-ui, sans-serif">
+      <b>Trình duyệt này đã cũ nên app có thể không chạy.</b> Hãy cập nhật điện thoại lên iOS 16.4 trở lên, hoặc cập nhật
+      Chrome trên Android.
+    </p>
+    <script>
+      // Viết bằng cú pháp cũ để trình duyệt cũ vẫn chạy được.
+      if (!Array.prototype.toSorted || !window.CSS || !CSS.registerProperty) {
+        document.getElementById('old-browser').hidden = false
+      }
+    </script>
+    <div id="root">
+      <div class="splash">
+        <b>Nghe Nói</b>
+        <span>Mạng đang chậm. Chờ thêm chút, hoặc đóng rồi mở lại app.</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -15,7 +15,7 @@ export function PartDone({ title, lesson, headline, children }: Props) {
       step={1}
       total={1}
       footer={
-        <ButtonLink to={lessonPath(lesson.id)} className="w-full">
+        <ButtonLink isExit to={lessonPath(lesson.id)} className="w-full">
           Xong
         </ButtonLink>
       }

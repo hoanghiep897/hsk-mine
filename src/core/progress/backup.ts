@@ -12,12 +12,16 @@ export const settingsSchema = z
     showHanzi: z.boolean(),
     // Các mục thêm sau: có giá trị mặc định để đọc được dữ liệu và file sao lưu cũ.
     sounds: z.boolean().default(true),
+    /** Rung khi trả lời, chỉ có tác dụng trên máy cho phép rung. */
+    vibration: z.boolean().default(true),
     /** Kỷ lục của Thử thách 60 giây. */
     bestSprint: z.number().int().nonnegative().default(0),
     /** Đã học bao nhiêu ngày ở lần sao lưu gần nhất. */
     savedDays: z.number().int().nonnegative().default(0),
     /** Đã đọc lời mời thêm app vào màn hình chính. */
     isInstallHidden: z.boolean().default(false),
+    /** Câu đã ghim trong Sổ câu, mới ghim nằm trước. */
+    pinned: z.array(z.string()).default([]),
     /** Các đoạn Nghe lén đã trả lời xong, ghi theo mã bài. */
     heard: z.array(z.string()).default([]),
     /** Việc đã xong trong ngày học gần nhất. */
@@ -25,7 +29,7 @@ export const settingsSchema = z
   })
   .strict()
 export type Settings = Readonly<z.infer<typeof settingsSchema>>
-export const DEFAULT_SETTINGS: Settings = { theme: 'auto', showHanzi: true, sounds: true, bestSprint: 0, savedDays: 0, isInstallHidden: false, heard: [], today: null }
+export const DEFAULT_SETTINGS: Settings = { theme: 'auto', showHanzi: true, sounds: true, vibration: true, bestSprint: 0, savedDays: 0, isInstallHidden: false, pinned: [], heard: [], today: null }
 
 const snapshotSchema = z
   .object({

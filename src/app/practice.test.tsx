@@ -257,3 +257,16 @@ test('sổ câu gập theo chủ đề, đang tìm thì mở hết', async () =>
   await user.type(screen.getByRole('searchbox'), 'xin')
   expect(document.querySelectorAll('details')).toHaveLength(0)
 })
+
+test('ghim câu thì nằm đầu sổ, kể cả câu ghép; bỏ ghim thì hết', async () => {
+  const { user, store } = openApp('/so-cau')
+  await user.type(screen.getByRole('searchbox'), 'nha ve sinh')
+  await user.click(screen.getAllByRole('button', { name: /Nhà vệ sinh/ })[0])
+  await user.click(screen.getByRole('button', { name: 'Ghim lên đầu sổ' }))
+  await user.clear(screen.getByRole('searchbox'))
+  const section = within(screen.getByRole('heading', { name: 'Câu đã ghim' }).closest('section')!)
+  expect(store.saveSettings).toHaveBeenLastCalledWith(expect.objectContaining({ pinned: [expect.any(String)] }))
+  await user.click(section.getByRole('button', { name: /Nhà vệ sinh/ }))
+  await user.click(section.getByRole('button', { name: 'Bỏ ghim' }))
+  expect(screen.queryByRole('heading', { name: 'Câu đã ghim' })).toBeNull()
+})

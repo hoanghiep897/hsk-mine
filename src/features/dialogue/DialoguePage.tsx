@@ -41,6 +41,10 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
     if (line && !isLearnerTurn) void play(line.id, line)
     if (index) current.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }, [line, isLearnerTurn, index, play])
+  // Câu mẫu hiện ra đẩy nút ghi âm xuống dưới thanh đáy.
+  useEffect(() => {
+    if (isRevealed) current.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [isRevealed])
 
   const start = (chosenMode: TurnMode, shouldSwap = false) => {
     setMode(chosenMode)
@@ -148,7 +152,7 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
           />
         ))}
       </ul>
-      <div ref={current} key={line.id} className="mt-3 scroll-mt-4">
+      <div ref={current} key={line.id} className="mt-3 scroll-mt-4 scroll-mb-28">
         {isLearnerTurn ? (
           <LearnerTurn
             lesson={lesson}

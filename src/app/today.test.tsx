@@ -127,7 +127,7 @@ const installOn = (way: InstallWay) => ({ install: { way: () => way, subscribe: 
 const twoDays = { ...EMPTY, days: [daysAgo(0), daysAgo(1)] }
 
 test('mời cài app từ ngày thứ hai, đã hiểu thì thôi', async () => {
-  openApp('/', { ...EMPTY, days: [today] }, installOn('iphone'))
+  openApp('/', { ...EMPTY, days: [today] }, installOn('android'))
   expect(has('Cho app ra màn hình chính')).toBe(false)
   cleanup()
   const { user, store } = openApp('/', twoDays, installOn('iphone'))
@@ -145,4 +145,40 @@ test('trình duyệt cho cài thẳng thì có nút Cài app, đã cài rồi th
   cleanup()
   openApp('/cai-dat', EMPTY, installOn('da-cai'))
   expect(has('Cài app vào máy')).toBe(false)
+})
+
+test('iPhone: mời cài ngay từ đầu, đã có tiến độ thì chỉ cách mang theo', async () => {
+  openApp('/', EMPTY, installOn('iphone'))
+  expect(has(/Thêm vào MH chính/)).toBe(true)
+  expect(has('Lưu tiến độ')).toBe(false)
+  cleanup()
+  const save = vi.fn().mockResolvedValue(true)
+  const { user } = openApp('/', { ...twoDays, cards: oneCard }, { ...installOn('iphone'), files: { save } })
+  await user.click(button('Lưu tiến độ'))
+  expect(save).toHaveBeenCalledTimes(1)
+})
+
+test('chỉ người đang mở bằng Safari mới thấy cảnh báo Safari xóa dữ liệu', () => {
+  openApp('/cai-dat', EMPTY, installOn('iphone'))
+  expect(has(/Safari có thể xóa/)).toBe(true)
+  cleanup()
+  openApp('/cai-dat', EMPTY, installOn('da-cai'))
+  expect(has(/Safari có thể xóa/)).toBe(false)
+})
+
+test('app vừa cài trên iPhone còn trống thì chỉ chỗ nhập tiến độ', () => {
+  openApp('/', EMPTY, { ...installOn('da-cai'), device: 'iphone' })
+  expect(screen.getByRole('link', { name: 'Nhập tiến độ' }).getAttribute('href')).toBe('#/cai-dat')
+  cleanup()
+  openApp('/', twoDays, { ...installOn('da-cai'), device: 'iphone' })
+  expect(has('Nhập tiến độ')).toBe(false)
+  cleanup()
+  openApp('/', EMPTY, { ...installOn('da-cai'), device: 'android' })
+  expect(has('Nhập tiến độ')).toBe(false)
+})
+
+test('mở từ link trong Zalo thì nhắc chuyển sang trình duyệt ngay từ đầu', () => {
+  openApp('/', EMPTY, installOn('trong-app'))
+  expect(has('Hãy mở app bằng trình duyệt')).toBe(true)
+  expect(has('Cho app ra màn hình chính')).toBe(false)
 })

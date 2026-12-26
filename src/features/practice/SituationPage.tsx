@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLearner } from '../../app/learner'
 import { usePlayer } from '../../app/usePlayer'
-import { useSoundEffect } from '../../app/useEffects'
+import { useFeedback } from '../../app/useEffects'
 import { findEpisode, lessons, situations } from '../../core/content/loadContent'
 import type { Phrase } from '../../core/content/schema'
 import { MIN_SITUATIONS, situationQuestions, type SituationQuestion } from '../../core/practice/situations'
@@ -26,7 +26,7 @@ function episodeOf(phrase: Phrase) {
 
 function Round({ questions, onDone }: { questions: readonly SituationQuestion[]; onDone: (missed: readonly Phrase[]) => void }) {
   const player = usePlayer()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const [index, setIndex] = useState(0)
   const [wrong, setWrong] = useState<readonly Phrase[]>([])
   /** Tự nói xong mới hiện các câu, nếu không người chơi chỉ nhìn rồi bấm. */
@@ -83,7 +83,7 @@ function Round({ questions, onDone }: { questions: readonly SituationQuestion[];
         place={place}
         partner={partner}
         minhMood={isAnswered ? 'vui' : 'nghi'}
-        className={`h-28 rounded-3xl ${hasSpoken ? 'max-[360px]:hidden' : ''}`}
+        className={`h-28 rounded-3xl ${hasSpoken ? 'max-[360px]:hidden short:hidden' : ''}`}
       />
       <p className="mt-3 text-2xl leading-snug font-bold">{text}</p>
       {isAnswered ? (
@@ -116,7 +116,7 @@ type Result = { correct: number; total: number; missed: readonly Phrase[] }
 
 export function SituationPage() {
   const { cards, finishTask } = useLearner()
-  const playEffect = useSoundEffect()
+  const playEffect = useFeedback()
   const [learned] = useState(() => learnedPhrases(cards))
   const [questions, setQuestions] = useState<readonly SituationQuestion[] | null>(null)
   const [result, setResult] = useState<Result | null>(null)
@@ -140,7 +140,7 @@ export function SituationPage() {
     <GameScreen
       title={result ? `Đúng ${result.correct}/${result.total}` : TITLE}
       mood={result ? 'mung' : isReady ? 'vui' : 'nghi'}
-      actions={isReady ? <Button onClick={start}>{result ? 'Chơi lại' : 'Bắt đầu'}</Button> : <ButtonLink to="/">Vào học</ButtonLink>}
+      actions={isReady ? <Button onClick={start}>{result ? 'Chơi lại' : 'Bắt đầu'}</Button> : <ButtonLink isExit to="/">Vào học</ButtonLink>}
     >
       <p>
         {result
