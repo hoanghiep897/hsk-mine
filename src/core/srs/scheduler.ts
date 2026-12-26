@@ -75,9 +75,30 @@ function fromFsrs(base: Pick<ReviewCard, 'id' | 'phraseId' | 'direction'>, card:
   }
 }
 
+/** Ngày học mới bắt đầu lúc 4 giờ sáng. */
+const DAY_START_HOUR = 4
+const morningOf = (date: Date, daysLater = 0) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + daysLater, DAY_START_HOUR)
+
 /** Vừa luyện xong thì chưa cần ôn ngay: hẹn sang sáng hôm sau. */
 export function nextMorning(now: Date): Date {
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 4)
+  return morningOf(now, 1)
+}
+
+/**
+ * Lúc thẻ thật sự được đưa ra ôn. Thẻ hẹn từ một ngày trở lên thì ôn được từ sáng ngày đó, nếu không thì hôm nay học
+ * sớm hơn hôm trước một chút là không có thẻ nào.
+ */
+function openAt(card: ReviewCard): Date {
+  const due = new Date(card.due)
+  if (card.scheduledDays < 1) return due
+  const morning = morningOf(due)
+  return morning < due ? morning : due
+}
+
+/** Lúc có thẻ kế tiếp để ôn. undefined nghĩa là chưa có thẻ nào. */
+export function nextReviewAt(cards: readonly ReviewCard[]): Date | undefined {
+  return cards.map(openAt).toSorted((a, b) => a.getTime() - b.getTime())[0]
 }
 
 export function createCards(phraseIds: readonly string[], now: Date): ReviewCard[] {
@@ -88,8 +109,18 @@ export function createCards(phraseIds: readonly string[], now: Date): ReviewCard
   )
 }
 
+/**
+ * ts-fsrs đếm ngày theo giờ UTC. Ở Việt Nam, tối hôm trước và 6 giờ sáng hôm sau trùng ngày UTC nên bị tính là ôn
+ * trong cùng một ngày. Vì vậy đưa giờ địa phương vào trước khi tính, xong thì đổi lại.
+ */
+const toLocalClock = (date: Date) => new Date(date.getTime() - date.getTimezoneOffset() * MINUTE_MS)
+const fromLocalClock = (date: Date) => new Date(date.getTime() + date.getTimezoneOffset() * MINUTE_MS)
+
 export function answerCard(card: ReviewCard, answer: Answer, now: Date): ReviewCard {
-  return fromFsrs(card, scheduler.next(toFsrs(card), now, GRADES[answer]).card)
+  const current = toFsrs(card)
+  const lastReview = current.last_review && toLocalClock(current.last_review)
+  const next = scheduler.next({ ...current, last_review: lastReview }, toLocalClock(now), GRADES[answer]).card
+  return fromFsrs(card, { ...next, due: fromLocalClock(next.due), last_review: now })
 }
 
 /** Khoảng cách tới lần ôn sau cho từng nút, để ghi lên nút. */
@@ -109,9 +140,8 @@ export function formatInterval(milliseconds: number): string {
 
 /** Thẻ tới hạn: hạn cũ trước; cùng hạn thì ôn nghe trước, nói sau. */
 export function dueCards(cards: readonly ReviewCard[], now: Date): ReviewCard[] {
-  const nowIso = now.toISOString()
   return cards
-    .filter((card) => card.due <= nowIso)
+    .filter((card) => openAt(card) <= now)
     .toSorted((a, b) => a.due.localeCompare(b.due) || a.direction.localeCompare(b.direction))
 }
 

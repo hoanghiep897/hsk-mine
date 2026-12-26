@@ -1,18 +1,45 @@
 import { useState } from 'react'
 import { useLearner } from '../../app/learner'
-import { usePlayer } from '../../app/usePlayer'
-import { lessons } from '../../core/content/loadContent'
-import { matchesSearch } from '../../core/content/search'
-import { ButtonLink } from '../../ui/Button'
+import { usePlayer, type Player } from '../../app/usePlayer'
+import { Button, ButtonLink } from '../../ui/Button'
 import { Icon } from '../../ui/icons'
 import { TabPage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { FORGOTTEN_ONLY } from '../practice/NonstopPage'
 import { forgottenPhrases, learnedPhrases, TOTAL_PHRASES } from '../shared/learned'
 import { PhraseRow } from '../shared/PhraseRow'
+import { findPhrases, type Entry } from './findPhrases'
+import { ShowCard } from './ShowCard'
 
 /** Nhiều hơn thế này thì danh sách dài quá, phần còn lại vẫn có trong lượt nghe. */
 const FORGOTTEN_SHOWN = 5
+
+/** Chạm một câu thì nghe, và mở thêm nút nghe chậm, nút đưa máy cho người khác xem. */
+function EntryList({ entries, player, className }: { entries: readonly Entry[]; player: Player; className: string }) {
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [shown, setShown] = useState<Entry | null>(null)
+  return (
+    <>
+      <ul className={`divide-y divide-line ${className}`}>
+        {entries.map((entry) => (
+          <PhraseRow key={entry.id} phrase={entry} player={player} onPress={() => setOpenId(entry.id)}>
+            {openId === entry.id && (
+              <div className="step-in flex gap-3 pb-4">
+                <Button variant="secondary" className="flex-1 px-3!" onClick={() => void player.play(`${entry.id}:cham`, entry, 'slow')}>
+                  Nghe chậm
+                </Button>
+                <Button variant="secondary" className="flex-1 px-3!" onClick={() => setShown(entry)}>
+                  Đưa họ xem
+                </Button>
+              </div>
+            )}
+          </PhraseRow>
+        ))}
+      </ul>
+      {shown && <ShowCard entry={shown} player={player} onClose={() => setShown(null)} />}
+    </>
+  )
+}
 
 /** Tra nhanh khi cần nói ngay: tìm bằng tiếng Việt không dấu cũng được. Có cả câu chưa học. */
 export function PhrasebookPage() {
@@ -21,12 +48,7 @@ export function PhrasebookPage() {
   const [query, setQuery] = useState('')
   const learnedCount = learnedPhrases(cards).length
   const forgotten = forgottenPhrases(cards)
-  const groups = lessons
-    .map((lesson) => ({
-      lesson,
-      phrases: lesson.phrases.filter((phrase) => matchesSearch(query, [phrase.meaning, phrase.pinyin, phrase.hanzi])),
-    }))
-    .filter(({ phrases }) => phrases.length > 0)
+  const groups = findPhrases(query)
   return (
     <TabPage>
       <h1 className="text-4xl font-bold">Sổ câu</h1>
@@ -50,24 +72,16 @@ export function PhrasebookPage() {
       {query === '' && forgotten.length > 0 && (
         <section className="mt-4 rounded-3xl bg-surface p-5">
           <h2 className="text-xl font-bold">Câu hay quên</h2>
-          <ul className="mt-1 divide-y divide-line">
-            {forgotten.slice(0, FORGOTTEN_SHOWN).map((phrase) => (
-              <PhraseRow key={phrase.id} phrase={phrase} player={player} />
-            ))}
-          </ul>
+          <EntryList entries={forgotten.slice(0, FORGOTTEN_SHOWN)} player={player} className="mt-1" />
           <ButtonLink to={FORGOTTEN_ONLY} variant="secondary" icon="play" className="mt-2 w-full">
             Nghe {forgotten.length} câu này liên tục
           </ButtonLink>
         </section>
       )}
-      {groups.map(({ lesson, phrases }) => (
-        <section key={lesson.id} className="mt-5">
-          <h2 className="text-xl font-bold">{lesson.title}</h2>
-          <ul className="mt-1 divide-y divide-line border-y border-line">
-            {phrases.map((phrase) => (
-              <PhraseRow key={phrase.id} phrase={phrase} player={player} />
-            ))}
-          </ul>
+      {groups.map(({ title, entries }) => (
+        <section key={title} className="mt-5">
+          <h2 className="text-xl font-bold">{title}</h2>
+          <EntryList entries={entries} player={player} className="mt-1 border-y border-line" />
         </section>
       ))}
       {groups.length === 0 && <p className="mt-6 text-xl">Không có câu nào khớp. Thử một từ ngắn hơn.</p>}

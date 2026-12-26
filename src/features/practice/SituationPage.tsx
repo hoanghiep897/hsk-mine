@@ -11,6 +11,7 @@ import { ExercisePage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { learnedPhrases } from '../shared/learned'
 import { isClipPlaying, ListenButtons } from '../shared/ListenButtons'
+import { MissedPhrases } from '../shared/MissedPhrases'
 import { OptionButton } from '../shared/OptionButton'
 import { UtteranceView } from '../shared/PhraseDetails'
 import { GameScreen, scoreRemark } from '../shared/GameScreen'
@@ -23,7 +24,7 @@ function episodeOf(phrase: Phrase) {
   return findEpisode(lesson.id)
 }
 
-function Round({ questions, onDone }: { questions: readonly SituationQuestion[]; onDone: (correct: number) => void }) {
+function Round({ questions, onDone }: { questions: readonly SituationQuestion[]; onDone: (missed: readonly Phrase[]) => void }) {
   const player = usePlayer()
   const playEffect = useSoundEffect()
   const [index, setIndex] = useState(0)
@@ -31,7 +32,7 @@ function Round({ questions, onDone }: { questions: readonly SituationQuestion[];
   /** Tự nói xong mới hiện các câu, nếu không người chơi chỉ nhìn rồi bấm. */
   const [hasSpoken, setHasSpoken] = useState(false)
   const [isAnswered, setIsAnswered] = useState(false)
-  const [correct, setCorrect] = useState(0)
+  const [missed, setMissed] = useState<readonly Phrase[]>([])
   const { text, target, options } = questions[index]
   const { place, partner } = episodeOf(target)
   const isLast = index === questions.length - 1
@@ -39,17 +40,17 @@ function Round({ questions, onDone }: { questions: readonly SituationQuestion[];
   const choose = (option: Phrase) => {
     if (option !== target) {
       playEffect('sai')
+      setMissed([...new Set([...missed, target])])
       return setWrong([...wrong, option])
     }
     playEffect('dung')
-    if (wrong.length === 0) setCorrect(correct + 1)
     setIsAnswered(true)
     scrollTo(0, 0)
     void player.play(target.id, target)
   }
   const next = () => {
     player.stop()
-    if (isLast) return onDone(correct)
+    if (isLast) return onDone(missed)
     setWrong([])
     setHasSpoken(false)
     setIsAnswered(false)
@@ -111,7 +112,7 @@ function Round({ questions, onDone }: { questions: readonly SituationQuestion[];
   )
 }
 
-type Result = { correct: number; total: number }
+type Result = { correct: number; total: number; missed: readonly Phrase[] }
 
 export function SituationPage() {
   const { cards, finishTask } = useLearner()
@@ -125,10 +126,10 @@ export function SituationPage() {
     return (
       <Round
         questions={questions}
-        onDone={(correct) => {
+        onDone={(missed) => {
           playEffect('xong')
           finishTask('choi')
-          setResult({ correct, total: questions.length })
+          setResult({ correct: questions.length - missed.length, total: questions.length, missed })
           setQuestions(null)
         }}
       />
@@ -148,6 +149,7 @@ export function SituationPage() {
             ? 'App kể một tình huống. Bạn nói ngay câu tiếng Trung hợp nhất.'
             : 'Học thêm một chặng nữa là đủ câu để chơi.'}
       </p>
+      {result && <MissedPhrases title="Nói lại" phrases={result.missed} />}
     </GameScreen>
   )
 }

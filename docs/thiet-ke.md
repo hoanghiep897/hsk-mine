@@ -17,6 +17,8 @@ Chỉ luyện nghe và nói. Không dạy viết chữ Hán. Không chấm đi�
 ## Quy ước
 - Mỗi câu có 2 thẻ: nghe rồi nhớ nghĩa; thấy tiếng Việt rồi nói tiếng Trung. Thẻ được tạo khi học xong một chặng, hẹn ôn
   từ 4 giờ sáng hôm sau. Câu nào trả lời sai trong chặng thì tới hạn ngay.
+- Thẻ hẹn từ một ngày trở lên thì ôn được từ 4 giờ sáng ngày đó, không phải đợi đúng giờ đã ôn lần trước.
+  Số ngày giữa hai lần ôn đếm theo giờ địa phương (`ts-fsrs` vốn đếm theo UTC).
 - "Bài hôm nay" là bài đầu tiên chưa xong. Không khóa bài nào.
 - Tiến độ của bản cũ (đã xong học, nghe, nói) được tính là đã xong cả 3 chặng.
 - Ngày học được tính khi xong một phần của bài, trả lời ít nhất một thẻ ôn, chơi hết một trò luyện tập,
@@ -35,11 +37,13 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
 - Trả lời sai thì gặp lại câu đó cuối chặng. Không trừ điểm, không bắt học lại từ đầu.
 - "Không tiện nói" bỏ các bước nói trong phần còn lại của chặng.
 - Chặng học dở được giữ trên máy 7 ngày (`localStorage`): tải lại trang hay tắt app thì vẫn học tiếp từ đúng bước. Trang chủ ghi còn mấy bước.
-- Ôn tập: bấm nhầm mức nhớ thì có nút "Sửa lại" ở thẻ kế tiếp. Xong lượt thì hiện các câu vừa quên để nghe lại.
+- Ôn tập: bấm nhầm mức nhớ thì có nút "Sửa lại" ở thẻ kế tiếp, hoặc ở màn kết quả nếu là thẻ cuối. Xong lượt thì hiện các câu vừa quên để nghe lại.
 - Dùng máy tính thì có phím tắt: số để chọn, Enter để đi tiếp, N để nghe. Gợi ý phím chỉ hiện khi dùng chuột.
 - Sao thưởng dựa trên số lần chọn sai, không phải điểm phát âm.
 - Hội thoại có hai cách: chọn câu trả lời, hoặc tự nói không gợi ý. Đóng xong một lần thì có thể đổi vai với người kia.
-- Mục Sổ câu: tìm câu, gõ không dấu cũng được.
+- Mục Sổ câu: tìm câu, gõ không dấu, sai thứ tự từ, hoặc gõ tên bài cũng được. Khi tìm thì có cả câu ghép từ khung.
+  Chạm một câu thì nghe được bản chậm, và "Đưa họ xem" hiện chữ Hán thật to cho người đối diện đọc.
+- Thử thách 60 giây và Bạn nói gì đây: chơi xong thì hiện các câu đã chọn sai để nghe lại.
 - Hình vẽ bằng SVG trong mã, âm báo tạo bằng WebAudio, nên không cần tải thêm file và chạy được offline.
 
 ## Mục Luyện tập

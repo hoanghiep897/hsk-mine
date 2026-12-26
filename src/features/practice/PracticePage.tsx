@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useLearner } from '../../app/learner'
-import { dueCards, REVIEW_ROUND } from '../../core/srs/scheduler'
+import { dueCards, nextReviewAt, REVIEW_ROUND } from '../../core/srs/scheduler'
+import { whenLabel } from '../../core/progress/whenLabel'
 import { ButtonLink } from '../../ui/Button'
 import { Icon, type IconName } from '../../ui/icons'
 import { TabPage } from '../../ui/Shell'
@@ -42,7 +43,7 @@ function GameGroup({ title, skill, children }: { title: string; skill: Game['ski
 export function PracticePage() {
   const { cards } = useLearner()
   const due = dueCards(cards, new Date()).length
-  const upcoming = cards.map((card) => card.due).toSorted()[0]
+  const upcoming = nextReviewAt(cards)
   return (
     <TabPage>
       <h1 className="text-4xl font-bold">Luyện tập</h1>
@@ -66,10 +67,9 @@ export function PracticePage() {
 
 const sprintDetail = (best: number, detail: string) => (best > 0 ? `Kỷ lục: ${best} câu. Phá được không?` : detail)
 
-function reviewDetail(total: number, due: number, upcoming: string | undefined): string {
+function reviewDetail(total: number, due: number, upcoming: Date | undefined): string {
   if (due > REVIEW_ROUND) return `Mỗi lượt chỉ ${REVIEW_ROUND} thẻ, vài phút là xong. Cứ ôn dần.`
   if (due > 0) return 'Mỗi thẻ mất vài giây. Ôn đúng lúc thì nhớ lâu.'
   if (total === 0 || !upcoming) return 'Học xong chặng đầu tiên thì thẻ sẽ xuất hiện ở đây.'
-  const when = new Date(upcoming).toLocaleString('vi-VN', { weekday: 'long', hour: '2-digit', minute: '2-digit' })
-  return `Thẻ tiếp theo tới hạn: ${when}.`
+  return `Thẻ tiếp theo tới hạn ${whenLabel(upcoming, new Date())}.`
 }

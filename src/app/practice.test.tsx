@@ -75,6 +75,7 @@ test('tình huống: chọn sai được báo nghĩa và mất điểm câu đó
     await user.click(button(index === 7 ? 'Xem kết quả' : 'Tiếp'))
   }
   expect(has('Đúng 7/8')).toBe(true)
+  expect(has('Nói lại 1 câu')).toBe(true)
 }, 15_000)
 
 test('tình huống: người mới được mời vào học', () => {
@@ -186,3 +187,25 @@ test('câu hay quên nằm đầu sổ câu và nghe liên tục riêng được
   await user.click(button('Phát'))
   expect([first.id, second.id]).toContain((play.mock.calls[0][0] as { id?: string }).id)
 })
+
+test('sổ câu: chạm một câu thì nghe chậm được và đưa máy cho người khác xem được', async () => {
+  const { user, play } = openApp('/so-cau', { ...EMPTY, settings: { ...EMPTY.settings, showHanzi: false } })
+  await user.type(screen.getByRole('searchbox'), 'wc')
+  await user.click(button(/Nhà vệ sinh ở đâu/))
+  await user.click(button('Nghe chậm'))
+  expect(play.mock.lastCall?.[1]).toBe('slow')
+  await user.click(button('Đưa họ xem'))
+  const card = within(screen.getByRole('dialog'))
+  expect(card.getByText(phrases.find((phrase) => phrase.meaning === 'Nhà vệ sinh ở đâu?')!.hanzi)).toBeTruthy()
+  await user.click(card.getByRole('button', { name: 'Đóng' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test.each([['tiền bao nhiêu', /Bao nhiêu tiền/], ['khach san', /Tôi đã đặt phòng/], ['bác sĩ tôi là', /Tôi là bác sĩ/]])(
+  'sổ câu: gõ "%s" thì ra câu cần tìm',
+  async (query, expected) => {
+    const { user } = openApp('/so-cau')
+    await user.type(screen.getByRole('searchbox'), query)
+    expect(screen.getAllByRole('button', { name: expected }).length).toBeGreaterThan(0)
+  },
+)

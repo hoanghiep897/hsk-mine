@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  answerCard, ANSWERS, createCards, dueCards, forgottenPhraseIds, formatInterval, previewIntervals, reviewCardSchema, shouldRepeatInSession,
+  answerCard, ANSWERS, createCards, dueCards, forgottenPhraseIds, formatInterval, nextReviewAt, previewIntervals, reviewCardSchema, shouldRepeatInSession,
 } from './scheduler'
 
 const NOW = new Date('2026-01-10T08:00:00.000Z')
@@ -86,4 +86,31 @@ test('câu hay quên: cộng lượt quên của cả thẻ nghe lẫn thẻ nó
   const lapses = [1, 0, 2, 1, 0, 0]
   const cards = createCards(['p1', 'p2', 'p3'], NOW).map((card, index) => ({ ...card, lapses: lapses[index] }))
   expect(forgottenPhraseIds(cards)).toEqual(['p2', 'p1'])
+})
+
+describe('hẹn theo ngày, không theo giờ', () => {
+  const at = (day: number, hour: number) => new Date(2026, 0, day, hour)
+  /** Học 20 giờ ngày 1, ôn 20 giờ ngày 2. */
+  const reviewed = answerCard(answerCard(createCards(['p1'], at(1, 20))[0], 'nho', at(1, 20)), 'nho', at(2, 20))
+
+  test('hẹn vào tối thì sáng hôm đó đã ôn được, nhưng hôm trước thì chưa', () => {
+    const due = 2 + reviewed.scheduledDays
+    expect(reviewed.scheduledDays).toBeGreaterThan(1)
+    expect(dueCards([reviewed], at(due - 1, 23))).toEqual([])
+    expect(dueCards([reviewed], at(due, 6))).toEqual([reviewed])
+    expect(nextReviewAt([reviewed])).toEqual(at(due, 4))
+  })
+
+  test('thẻ hẹn vài phút thì vẫn phải đợi đủ phút', () => {
+    const soon = answerCard(newCard(), 'quen', NOW)
+    expect(dueCards([soon], NOW)).toEqual([])
+    expect(nextReviewAt([soon])?.toISOString()).toBe(soon.due)
+  })
+
+  test('chưa có thẻ thì không có lần ôn kế tiếp', () => expect(nextReviewAt([])).toBeUndefined())
+
+  test('ôn lúc 6 giờ sáng hôm sau được tính là đã qua một ngày, như ôn buổi tối', () => {
+    const first = answerCard(createCards(['p1'], at(1, 20))[0], 'nho', at(1, 20))
+    expect(answerCard(first, 'nho', at(2, 6)).scheduledDays).toBe(answerCard(first, 'nho', at(2, 20)).scheduledDays)
+  })
 })

@@ -148,6 +148,19 @@ test('ôn tập: bấm nhầm thì sửa lại được, lịch ôn trở về n
   expect(screen.queryByText(/Vừa quên/)).toBeNull()
 })
 
+test('ôn tập: bấm nhầm ở thẻ cuối vẫn sửa lại được', async () => {
+  const cards = createCards([lesson.phrases[0].id], new Date(Date.now() - 1000)).slice(0, 1)
+  const { user, store } = open('/on-tap', { initial: { ...EMPTY, cards } })
+  await user.click(button('Xem đáp án'))
+  await user.click(button(/^Dễ/))
+  await user.click(button(/Vừa bấm “Dễ”. Sửa lại/))
+  expect(store.saveCard.mock.lastCall?.[0]).toEqual(cards[0])
+  await user.click(button(/^Nhớ/))
+  await user.click(button('Xem đáp án'))
+  await user.click(button(/^Dễ/))
+  expect(screen.getByText('Xong 2 lượt ôn')).toBeTruthy()
+})
+
 test('phím tắt: Enter đi tiếp, số để chọn, N để nghe', async () => {
   const cards = createCards([lesson.phrases[0].id], new Date(Date.now() - 1000)).slice(0, 1)
   const { user, play } = open('/on-tap', { initial: { ...EMPTY, cards } })
