@@ -1,29 +1,22 @@
 import { useState, type ChangeEvent } from 'react'
 import { useLearner } from '../../app/learner'
-import { parseBackup, serializeBackup, type Snapshot } from '../../core/progress/backup'
-import { dayKey } from '../../core/progress/progress'
+import { parseBackup, type Snapshot } from '../../core/progress/backup'
 import { Button } from '../../ui/Button'
 import { Notice } from '../../ui/Notice'
+import { useBackupExport } from '../shared/useBackupExport'
 
 const MAX_BACKUP_BYTES = 20_000_000
 type Message = { text: string; tone: 'info' | 'bad' }
 type Pending = { data: Snapshot; exportedAt: string }
 
-function download(text: string, fileName: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
-  const link = Object.assign(document.createElement('a'), { href: url, download: fileName })
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
-}
-
 export function BackupSection() {
-  const { cards, lessons, days, settings, restore } = useLearner()
+  const { cards, days, restore } = useLearner()
+  const download = useBackupExport()
   const [message, setMessage] = useState<Message | null>(null)
   const [pending, setPending] = useState<Pending | null>(null)
 
   const exportFile = () => {
-    const now = new Date()
-    download(serializeBackup({ cards, lessons, days, settings }, now), `nghe-noi-${dayKey(now)}.json`)
+    download()
     setMessage({ text: 'Đã tạo file sao lưu. Hãy cất ở nơi an toàn, ví dụ iCloud hoặc Google Drive.', tone: 'info' })
   }
 

@@ -1,18 +1,20 @@
-import { doneParts, partsOf, type LessonPart, type LessonProgress } from '../../core/progress/progress'
-import type { Lesson } from '../../core/content/schema'
+import type { Episode } from '../../core/content/schema'
+import { LEG_PARTS, type ExtraPart, type LegPart, type PathPart } from '../../core/progress/progress'
 
-export const PART_INFO: Readonly<Record<LessonPart, { title: string; detail: string }>> = {
-  hoc: { title: 'Học câu mới', detail: 'Nghe, xem pinyin và nghĩa' },
+export const EXTRA_INFO: Readonly<Record<ExtraPart, { title: string; detail: string }>> = {
+  hoc: { title: 'Xem lại từng câu', detail: 'Pinyin, nghĩa, từ Hán Việt' },
   thanh: { title: 'Luyện thanh', detail: 'Nghe rồi chọn thanh' },
-  nghe: { title: 'Luyện nghe', detail: 'Nghe câu, chọn nghĩa' },
-  noi: { title: 'Luyện nói', detail: 'Nói theo, ghi âm, so với mẫu' },
-  'hoi-thoai': { title: 'Hội thoại', detail: 'Đóng vai trong tình huống thật' },
+  nghe: { title: 'Luyện nghe cả bài', detail: 'Nghe câu, chọn nghĩa' },
+  noi: { title: 'Luyện nói cả bài', detail: 'Ghi âm, so với mẫu' },
 }
 
-export const lessonPath = (lessonId: string) => `/bai/${lessonId}`
-export const partPath = (lessonId: string, part: LessonPart) => `${lessonPath(lessonId)}/${part}`
+const isLeg = (part: PathPart): part is LegPart => part !== 'hoi-thoai'
 
-export function nextPart(lesson: Lesson, progress: readonly LessonProgress[]): LessonPart | undefined {
-  const done = doneParts(progress, lesson.id)
-  return partsOf(lesson).find((part) => !done.includes(part))
+export const lessonPath = (lessonId: string) => `/bai/${lessonId}`
+export const extraPath = (lessonId: string, part: ExtraPart) => `${lessonPath(lessonId)}/${part}`
+export const pathPartPath = (lessonId: string, part: PathPart) =>
+  isLeg(part) ? `${lessonPath(lessonId)}/chang/${LEG_PARTS.indexOf(part) + 1}` : `${lessonPath(lessonId)}/${part}`
+
+export function pathPartTitle(episode: Episode, part: PathPart): string {
+  return isLeg(part) ? episode.legs[LEG_PARTS.indexOf(part)].title : 'Đóng vai Minh'
 }

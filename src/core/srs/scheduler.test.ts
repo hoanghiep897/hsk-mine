@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  answerCard, ANSWERS, createCards, dueCards, formatInterval, previewIntervals, reviewCardSchema, shouldRepeatInSession,
+  answerCard, ANSWERS, createCards, dueCards, forgottenPhraseIds, formatInterval, previewIntervals, reviewCardSchema, shouldRepeatInSession,
 } from './scheduler'
 
 const NOW = new Date('2026-01-10T08:00:00.000Z')
@@ -81,3 +81,9 @@ test.each([[1000, '1 phút'], [600_000, '10 phút'], [3 * DAY, '3 ngày'], [60 *
   'formatInterval(%i) = %s',
   (ms, text) => expect(formatInterval(ms)).toBe(text),
 )
+
+test('câu hay quên: cộng lượt quên của cả thẻ nghe lẫn thẻ nói, quên nhiều đứng trước', () => {
+  const lapses = [1, 0, 2, 1, 0, 0]
+  const cards = createCards(['p1', 'p2', 'p3'], NOW).map((card, index) => ({ ...card, lapses: lapses[index] }))
+  expect(forgottenPhraseIds(cards)).toEqual(['p2', 'p1'])
+})

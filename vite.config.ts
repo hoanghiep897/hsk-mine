@@ -11,6 +11,19 @@ export default defineConfig({
   base: './',
   server: { allowedHosts: TUNNEL_HOSTS },
   preview: { allowedHosts: TUNNEL_HOSTS },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Thư viện ít đổi, nội dung bài đổi riêng: mỗi lần cập nhật app chỉ tải lại phần đã đổi.
+        codeSplitting: {
+          groups: [
+            { name: 'thu-vien', test: /node_modules/ },
+            { name: 'noi-dung', test: /[\\/]content[\\/].*\.json$/ },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

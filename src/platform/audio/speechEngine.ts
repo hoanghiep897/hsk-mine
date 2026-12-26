@@ -5,6 +5,11 @@ const VOICE_WAIT_MS = 2000
 /** Có trình duyệt không bao giờ báo đọc xong, nên cần giới hạn thời gian. */
 const BASE_TIMEOUT_MS = 6000
 const TIMEOUT_PER_CHAR_MS = 1200
+/**
+ * Hủy một câu chưa kịp bắt đầu có thể làm Chrome kẹt: câu sau không phát, cũng không báo lỗi.
+ * Chờ một chút rồi hủy lần nữa thì hết kẹt.
+ */
+const SETTLE_MS = 60
 
 const PREFERRED_VOICES = [/xiaoxiao|yunxi|xiaoyi/i, /google/i, /premium|enhanced|cao cấp|nâng cao/i, /ting-?ting/i]
 /** Giọng hiệu ứng của Apple, nghe không tự nhiên. */
@@ -37,6 +42,8 @@ function toFailure(code: SpeechSynthesisErrorCode): PlayResult {
 export function createSpeechEngine(synth: SpeechSynthesis | undefined = globalThis.speechSynthesis): SpeechEngine {
   let finishCurrent: ((result: PlayResult) => void) | null = null
   let turn = 0
+  let hasStarted = false
+  let settled: Promise<unknown> | null = null
 
   const findVoiceNow = () => (synth ? chooseVoice(synth.getVoices()) : null)
 
@@ -64,6 +71,13 @@ export function createSpeechEngine(synth: SpeechSynthesis | undefined = globalTh
     if (!finishCurrent) return
     finishCurrent({ status: 'stopped' })
     synth?.cancel()
+    if (hasStarted) return
+    const settling = new Promise((resolve) => setTimeout(resolve, SETTLE_MS)).then(() => {
+      if (settled !== settling) return
+      synth?.cancel()
+      settled = null
+    })
+    settled = settling
   }
 
   const speakWith = (voice: SpeechSynthesisVoice, text: string, speed: Speed, target: SpeechSynthesis) =>
@@ -84,6 +98,10 @@ export function createSpeechEngine(synth: SpeechSynthesis | undefined = globalTh
         if (isCurrent) target.cancel()
       }, BASE_TIMEOUT_MS + text.length * TIMEOUT_PER_CHAR_MS)
       finishCurrent = finish
+      hasStarted = false
+      utterance.onstart = () => {
+        if (finishCurrent === finish) hasStarted = true
+      }
       utterance.onend = () => finish({ status: 'ended' })
       utterance.onerror = (event) => finish(toFailure(event.error))
       target.speak(utterance)
@@ -97,6 +115,7 @@ export function createSpeechEngine(synth: SpeechSynthesis | undefined = globalTh
       const myTurn = turn
       // Có sẵn giọng thì gọi speak ngay trong lượt bấm, iOS yêu cầu như vậy.
       const voice = findVoiceNow() ?? (await waitForVoice())
+      while (settled) await settled
       if (myTurn !== turn) return { status: 'stopped' }
       if (!voice) return { status: 'failed', reason: 'no-voice' }
       return speakWith(voice, text, speed, synth)

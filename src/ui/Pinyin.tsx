@@ -1,5 +1,5 @@
-import { useMemo, type CSSProperties } from 'react'
-import { toSyllables, type Syllable, type Tone } from '../core/content/pinyin'
+import { Fragment, useMemo, type CSSProperties } from 'react'
+import { stripTone, toSyllables, type Syllable, type Tone } from '../core/content/pinyin'
 import type { Sandhi } from '../core/content/schema'
 
 const CONTOURS: Readonly<Record<Tone, string>> = {
@@ -49,19 +49,27 @@ function groupWords(syllables: readonly Syllable[]): { syllable: Syllable; index
   }, [])
 }
 
+/** Âm tiết giữa từ bắt đầu bằng nguyên âm thì chính tả pinyin cần dấu ' phía trước. */
+const VOWEL_START = /^[aeo]/
+
+const FONT_SIZES = { lg: 'text-5xl max-[360px]:text-4xl', md: 'text-3xl', sm: 'text-2xl' } as const
+export type PinyinSize = keyof typeof FONT_SIZES
+
 type Props = {
   pinyin: string
   sandhi: readonly Sandhi[]
   /** Vẽ lại đường thanh khi đang phát âm thanh. */
   isPlaying?: boolean
-  size?: 'lg' | 'md'
+  size?: PinyinSize
+  /** Ẩn dòng chú thích biến điệu. */
+  isNoteHidden?: boolean
 }
 
 /** Pinyin ghi thanh gốc. Đường nét phía trên vẽ thanh đọc thật. */
-export function Pinyin({ pinyin, sandhi, isPlaying = false, size = 'lg' }: Props) {
+export function Pinyin({ pinyin, sandhi, isPlaying = false, size = 'lg', isNoteHidden = false }: Props) {
   const syllables = useMemo(() => toSyllables(pinyin, sandhi), [pinyin, sandhi])
   const changed = syllables.filter((syllable) => syllable.hasSandhi)
-  const fontSize = size === 'lg' ? 'text-5xl' : 'text-3xl'
+  const fontSize = FONT_SIZES[size]
 
   return (
     <div>
@@ -71,14 +79,17 @@ export function Pinyin({ pinyin, sandhi, isPlaying = false, size = 'lg' }: Props
       >
         {groupWords(syllables).map((word) => (
           <span key={word[0].index} className="inline-flex">
-            {word.map(({ syllable, index }) => (
-              <SyllableView key={index} syllable={syllable} index={index} />
+            {word.map(({ syllable, index }, position) => (
+              <Fragment key={index}>
+                {position > 0 && VOWEL_START.test(stripTone(syllable.text)) && <span className="self-end">&apos;</span>}
+                <SyllableView syllable={syllable} index={index} />
+              </Fragment>
             ))}
             <span className="self-end">{word.at(-1)?.syllable.punctuation}</span>
           </span>
         ))}
       </p>
-      {changed.length > 0 && (
+      {changed.length > 0 && !isNoteHidden && (
         <p className="mt-2 text-base text-muted">
           Biến điệu:{' '}
           {changed.map((syllable) => `${syllable.text} đọc thành ${syllable.spoken}`.toLowerCase()).join(', ')}

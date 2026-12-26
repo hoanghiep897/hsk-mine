@@ -1,0 +1,629 @@
+{
+  "id": "hieu-thuoc",
+  "stage": "doi-song",
+  "order": 10,
+  "title": "Đau ốm, mua thuốc",
+  "goal": "Nói mình khó chịu ở đâu, mua thuốc và nghe dặn cách uống.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Đau chỗ nào, thêm 疼",
+      "body": "Nói chỗ đau rồi thêm 疼 (téng). Không cần động từ nào khác.",
+      "examples": [
+        {
+          "hanzi": "头疼",
+          "pinyin": "tóu téng",
+          "sandhi": [],
+          "meaning": "đau đầu",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "肚子疼",
+          "pinyin": "dùzi téng",
+          "sandhi": [],
+          "meaning": "đau bụng",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "牙疼",
+          "pinyin": "yá téng",
+          "sandhi": [],
+          "meaning": "đau răng",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thuốc cũng là 吃",
+      "body": "Tiếng Việt uống thuốc, tiếng Trung thì “ăn” thuốc, kể cả thuốc viên.",
+      "examples": [
+        {
+          "hanzi": "吃药",
+          "pinyin": "chī yào",
+          "sandhi": [],
+          "meaning": "uống thuốc",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "吃饭",
+          "pinyin": "chī fàn",
+          "sandhi": [],
+          "meaning": "ăn cơm",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l10-khong-khoe",
+      "hanzi": "我不舒服。",
+      "pinyin": "Wǒ bù shūfu.",
+      "sandhi": [],
+      "meaning": "Tôi thấy không khỏe.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "不",
+          "reading": "bất"
+        },
+        {
+          "hanzi": "舒服",
+          "reading": "thư phục",
+          "hint": "dễ chịu"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": "Câu chung nhất khi thấy trong người khó chịu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-dau-bung",
+      "hanzi": "我肚子疼。",
+      "pinyin": "Wǒ dùzi téng.",
+      "sandhi": [],
+      "meaning": "Tôi đau bụng.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "肚子",
+          "reading": "đỗ tử",
+          "hint": "bụng"
+        },
+        {
+          "hanzi": "疼",
+          "reading": "đông",
+          "hint": "đau"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-dau-dau",
+      "hanzi": "我头疼。",
+      "pinyin": "Wǒ tóu téng.",
+      "sandhi": [],
+      "meaning": "Tôi đau đầu.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "头",
+          "reading": "đầu"
+        },
+        {
+          "hanzi": "疼",
+          "reading": "đông",
+          "hint": "đau"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-bi-cam",
+      "hanzi": "我感冒了。",
+      "pinyin": "Wǒ gǎnmào le.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi bị cảm rồi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "感冒",
+          "reading": "cảm mạo"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-hoi-sot",
+      "hanzi": "我有点发烧。",
+      "pinyin": "Wǒ yǒudiǎn fāshāo.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "yóu",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi hơi sốt.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "有点",
+          "reading": "hữu điểm",
+          "hint": "hơi"
+        },
+        {
+          "hanzi": "发烧",
+          "reading": "phát thiêu",
+          "hint": "sốt"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": "有点 đặt trước điều khó chịu: 有点疼 là hơi đau.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l10-di-ung",
+      "hanzi": "我对花生过敏。",
+      "pinyin": "Wǒ duì huāshēng guòmǐn.",
+      "sandhi": [],
+      "meaning": "Tôi dị ứng với đậu phộng.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "对",
+          "reading": "đối",
+          "hint": "đối với"
+        },
+        {
+          "hanzi": "花生",
+          "reading": "hoa sinh",
+          "hint": "đậu phộng"
+        },
+        {
+          "hanzi": "过敏",
+          "reading": "quá mẫn",
+          "hint": "dị ứng"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": "Thay 花生 bằng thứ bạn dị ứng. Câu này nên thuộc trước khi đi ăn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-co-thuoc-cam",
+      "hanzi": "有感冒药吗？",
+      "pinyin": "Yǒu gǎnmào yào ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yóu",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Có thuốc cảm không?",
+      "hanviet": [
+        {
+          "hanzi": "有",
+          "reading": "hữu"
+        },
+        {
+          "hanzi": "感冒",
+          "reading": "cảm mạo"
+        },
+        {
+          "hanzi": "药",
+          "reading": "dược",
+          "hint": "thuốc"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-ngay-may-lan",
+      "hanzi": "一天吃几次？",
+      "pinyin": "Yī tiān chī jǐ cì?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Ngày uống mấy lần?",
+      "hanviet": [
+        {
+          "hanzi": "一天",
+          "reading": "nhất thiên",
+          "hint": "một ngày"
+        },
+        {
+          "hanzi": "吃",
+          "reading": "ngật"
+        },
+        {
+          "hanzi": "几",
+          "reading": "kỷ"
+        },
+        {
+          "hanzi": "次",
+          "reading": "thứ",
+          "hint": "lần"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-sau-an",
+      "hanzi": "饭后吃。",
+      "pinyin": "Fàn hòu chī.",
+      "sandhi": [],
+      "meaning": "Uống sau khi ăn.",
+      "hanviet": [
+        {
+          "hanzi": "饭",
+          "reading": "phạn",
+          "hint": "cơm"
+        },
+        {
+          "hanzi": "后",
+          "reading": "hậu",
+          "hint": "sau"
+        },
+        {
+          "hanzi": "吃",
+          "reading": "ngật"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": "Trước khi ăn là 饭前 (fàn qián).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l10-goi-bac-si",
+      "hanzi": "请帮我叫医生。",
+      "pinyin": "Qǐng bāng wǒ jiào yīshēng.",
+      "sandhi": [],
+      "meaning": "Xin gọi bác sĩ giúp tôi.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh"
+        },
+        {
+          "hanzi": "帮",
+          "reading": "bang",
+          "hint": "giúp"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "叫",
+          "reading": "khiếu",
+          "hint": "gọi"
+        },
+        {
+          "hanzi": "医生",
+          "reading": "y sinh",
+          "hint": "bác sĩ"
+        }
+      ],
+      "topic": "hieu-thuoc",
+      "stage": "doi-song",
+      "note": "Ở Trung Quốc, số gọi cấp cứu là 120.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Ở hiệu thuốc",
+    "situation": "Bụng bạn đau từ đêm qua. Gần khách sạn có một hiệu thuốc còn sáng đèn.",
+    "roles": [
+      {
+        "id": "duoc-si",
+        "name": "Dược sĩ"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l10-d1",
+        "role": "duoc-si",
+        "hanzi": "你好，你哪里不舒服？",
+        "pinyin": "Nǐ hǎo, nǐ nǎlǐ bù shūfu?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "ná",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, bạn khó chịu ở đâu?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l10-d2",
+        "role": "ban",
+        "hanzi": "我肚子疼。",
+        "pinyin": "Wǒ dùzi téng.",
+        "sandhi": [],
+        "meaning": "Tôi đau bụng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l10-d3",
+        "role": "duoc-si",
+        "hanzi": "发烧吗？",
+        "pinyin": "Fāshāo ma?",
+        "sandhi": [],
+        "meaning": "Có sốt không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l10-d4",
+        "role": "ban",
+        "hanzi": "不发烧，有点头疼。",
+        "pinyin": "Bù fāshāo, yǒudiǎn tóu téng.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yóu",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Không sốt, hơi đau đầu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l10-d5",
+        "role": "duoc-si",
+        "hanzi": "好的，吃这个药吧。",
+        "pinyin": "Hǎo de, chī zhège yào ba.",
+        "sandhi": [],
+        "meaning": "Được, uống thuốc này nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l10-d6",
+        "role": "ban",
+        "hanzi": "一天吃几次？",
+        "pinyin": "Yī tiān chī jǐ cì?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Ngày uống mấy lần?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l10-d7",
+        "role": "duoc-si",
+        "hanzi": "一天三次，饭后吃。",
+        "pinyin": "Yī tiān sān cì, fàn hòu chī.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Ngày ba lần, uống sau khi ăn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l10-d8",
+        "role": "ban",
+        "hanzi": "好的，谢谢你！",
+        "pinyin": "Hǎo de, xièxie nǐ!",
+        "sandhi": [],
+        "meaning": "Vâng, cảm ơn bạn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

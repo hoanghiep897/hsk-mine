@@ -1,15 +1,29 @@
 import { z } from 'zod'
 import { reviewCardSchema } from '../srs/scheduler'
 import { lessonProgressSchema } from './progress'
+import { dailyLogSchema } from './today'
 
 export const BACKUP_APP = 'nghe-noi-tieng-trung'
 const BACKUP_VERSION = 1
 
 export const settingsSchema = z
-  .object({ theme: z.enum(['auto', 'light', 'dark']), showHanzi: z.boolean() })
+  .object({
+    theme: z.enum(['auto', 'light', 'dark']),
+    showHanzi: z.boolean(),
+    // Các mục thêm sau: có giá trị mặc định để đọc được dữ liệu và file sao lưu cũ.
+    sounds: z.boolean().default(true),
+    /** Kỷ lục của Thử thách 60 giây. */
+    bestSprint: z.number().int().nonnegative().default(0),
+    /** Đã học bao nhiêu ngày ở lần sao lưu gần nhất. */
+    savedDays: z.number().int().nonnegative().default(0),
+    /** Các đoạn Nghe lén đã trả lời xong, ghi theo mã bài. */
+    heard: z.array(z.string()).default([]),
+    /** Việc đã xong trong ngày học gần nhất. */
+    today: dailyLogSchema.nullable().default(null),
+  })
   .strict()
 export type Settings = Readonly<z.infer<typeof settingsSchema>>
-export const DEFAULT_SETTINGS: Settings = { theme: 'auto', showHanzi: true }
+export const DEFAULT_SETTINGS: Settings = { theme: 'auto', showHanzi: true, sounds: true, bestSprint: 0, savedDays: 0, heard: [], today: null }
 
 const snapshotSchema = z
   .object({

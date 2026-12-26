@@ -32,6 +32,9 @@ const LISTEN_MESSAGES: Readonly<Record<ListenFailure, string>> = {
 }
 const PRACTICE_ANYWAY = 'Bạn vẫn luyện được: nghe mẫu rồi nói to theo.'
 
+/** Thử lại cũng không được, nên bản gọn chỉ nhắc một dòng. */
+const MIC_IS_OUT: readonly MicFailure[] = ['insecure', 'unsupported', 'no-mic']
+
 type Phase = 'idle' | 'opening' | 'recording' | 'listening'
 
 function recordLabel(phase: Phase, hasRecording: boolean): string {
@@ -70,10 +73,16 @@ function HeardResult({ result }: { result: Comparison }) {
   )
 }
 
-type Props = { player: Player; name: string; clip: Clip }
+type Props = {
+  player: Player
+  name: string
+  clip: Clip
+  /** Bản gọn trong chặng: ghi xong tự phát mẫu rồi tới giọng mình, không có phần nhận giọng nói. */
+  isBrief?: boolean
+}
 
 /** Ghi âm, nghe lại, so với mẫu. Đặt key theo câu để mỗi câu bắt đầu mới. */
-export function RecordPanel({ player, name, clip }: Props) {
+export function RecordPanel({ player, name, clip, isBrief = false }: Props) {
   const { recorder, recognizer } = useServices()
   const [phase, setPhase] = useState<Phase>('idle')
   const [ownUrl, setOwnUrl] = useState<string | null>(null)
@@ -111,7 +120,10 @@ export function RecordPanel({ player, name, clip }: Props) {
     setPhase('recording')
     try {
       const blob = await started.recording.result
-      if (isMounted.current) setOwnUrl(URL.createObjectURL(blob))
+      if (!isMounted.current) return
+      const url = URL.createObjectURL(blob)
+      setOwnUrl(url)
+      if (isBrief) void playCompare(url)
     } catch (cause) {
       console.error(cause)
       setMicFailure('failed')
@@ -140,6 +152,10 @@ export function RecordPanel({ player, name, clip }: Props) {
     if (model.status === 'ended' && isMounted.current) await player.playUrl(`${name}:so-sanh`, url)
   }
 
+  if (isBrief && micFailure && MIC_IS_OUT.includes(micFailure)) {
+    return <p className="text-center text-base text-muted">{MIC_MESSAGES[micFailure].title}. Bạn cứ nghe rồi nói to theo.</p>
+  }
+
   const isRecording = phase === 'recording'
   const isBusy = phase === 'opening' || phase === 'listening'
 
@@ -147,7 +163,7 @@ export function RecordPanel({ player, name, clip }: Props) {
     <div className="space-y-3">
       <Button
         icon={isRecording ? 'stop' : 'mic'}
-        className={`min-h-20 w-full text-xl ${isRecording ? 'bg-bad! text-page!' : ''}`}
+        className={`${isBrief ? 'min-h-16' : 'min-h-20'} w-full text-xl ${isRecording ? 'bg-bad! text-page!' : ''}`}
         disabled={isBusy}
         onClick={() => (isRecording ? active.current?.stop() : void startRecording())}
       >
@@ -181,7 +197,7 @@ export function RecordPanel({ player, name, clip }: Props) {
           </Button>
         </div>
       )}
-      {recognizer.isSupported() ? (
+      {isBrief ? null : recognizer.isSupported() ? (
         <div>
           <Button variant="quiet" className="w-full" disabled={phase !== 'idle'} onClick={() => void checkSpeech()}>
             {phase === 'listening' ? 'Đang nghe, bạn nói đi…' : 'Thử xem máy có nghe ra không'}

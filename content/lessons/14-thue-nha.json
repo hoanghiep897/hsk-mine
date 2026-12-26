@@ -1,0 +1,641 @@
+{
+  "id": "thue-nha",
+  "stage": "o-lai",
+  "order": 14,
+  "title": "Thuê nhà",
+  "goal": "Hỏi giá, hỏi phòng và chốt ngày dọn vào.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Mỗi tháng: 一个月",
+      "body": "Hỏi giá thuê thì đặt 一个月 lên trước 多少钱.",
+      "examples": [
+        {
+          "hanzi": "一个月",
+          "pinyin": "yī gè yuè",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "yí",
+              "rule": "yi-4"
+            }
+          ],
+          "meaning": "một tháng",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "一天",
+          "pinyin": "yī tiān",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "một ngày",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Gần hay xa",
+      "body": "近 (jìn) là gần, 远 (yuǎn) là xa. Khuôn câu: 离 cộng nơi chốn, rồi tới 近 hoặc 远.",
+      "examples": [
+        {
+          "hanzi": "很近",
+          "pinyin": "hěn jìn",
+          "sandhi": [],
+          "meaning": "rất gần",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "不远",
+          "pinyin": "bù yuǎn",
+          "sandhi": [],
+          "meaning": "không xa",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l14-muon-thue",
+      "hanzi": "我想租房子。",
+      "pinyin": "Wǒ xiǎng zū fángzi.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi muốn thuê nhà.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "租",
+          "reading": "tô",
+          "hint": "thuê"
+        },
+        {
+          "hanzi": "房子",
+          "reading": "phòng tử",
+          "hint": "nhà"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-may-phong",
+      "hanzi": "有几个房间？",
+      "pinyin": "Yǒu jǐ gè fángjiān?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yóu",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Có mấy phòng?",
+      "hanviet": [
+        {
+          "hanzi": "有",
+          "reading": "hữu"
+        },
+        {
+          "hanzi": "几个",
+          "reading": "kỷ cá",
+          "hint": "mấy cái"
+        },
+        {
+          "hanzi": "房间",
+          "reading": "phòng gian",
+          "hint": "phòng"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-gan-tau",
+      "hanzi": "离地铁站近吗？",
+      "pinyin": "Lí dìtiězhàn jìn ma?",
+      "sandhi": [],
+      "meaning": "Có gần ga tàu điện ngầm không?",
+      "hanviet": [
+        {
+          "hanzi": "离",
+          "reading": "ly",
+          "hint": "cách"
+        },
+        {
+          "hanzi": "地铁站",
+          "reading": "địa thiết trạm",
+          "hint": "ga tàu điện ngầm"
+        },
+        {
+          "hanzi": "近",
+          "reading": "cận",
+          "hint": "gần"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": "Thay 地铁站 bằng nơi bạn hay phải tới.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-mot-thang",
+      "hanzi": "一个月多少钱？",
+      "pinyin": "Yī gè yuè duōshao qián?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Một tháng bao nhiêu tiền?",
+      "hanviet": [
+        {
+          "hanzi": "一个月",
+          "reading": "nhất cá nguyệt",
+          "hint": "một tháng"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu",
+          "hint": "bao nhiêu"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-dien-nuoc",
+      "hanzi": "包水电吗？",
+      "pinyin": "Bāo shuǐdiàn ma?",
+      "sandhi": [],
+      "meaning": "Đã gồm điện nước chưa?",
+      "hanviet": [
+        {
+          "hanzi": "包",
+          "reading": "bao",
+          "hint": "bao gồm"
+        },
+        {
+          "hanzi": "水电",
+          "reading": "thủy điện",
+          "hint": "điện nước"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-tien-coc",
+      "hanzi": "押金多少？",
+      "pinyin": "Yājīn duōshao?",
+      "sandhi": [],
+      "meaning": "Tiền cọc bao nhiêu?",
+      "hanviet": [
+        {
+          "hanzi": "押金",
+          "reading": "áp kim",
+          "hint": "tiền cọc"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu",
+          "hint": "bao nhiêu"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-may-giat",
+      "hanzi": "有洗衣机吗？",
+      "pinyin": "Yǒu xǐyījī ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yóu",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Có máy giặt không?",
+      "hanviet": [
+        {
+          "hanzi": "有",
+          "reading": "hữu"
+        },
+        {
+          "hanzi": "洗衣机",
+          "reading": "tẩy y cơ",
+          "hint": "máy giặt"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": "Thay 洗衣机 bằng 空调 (điều hòa) hoặc món bạn cần.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-yen-tinh",
+      "hanzi": "房间很安静。",
+      "pinyin": "Fángjiān hěn ānjìng.",
+      "sandhi": [],
+      "meaning": "Phòng rất yên tĩnh.",
+      "hanviet": [
+        {
+          "hanzi": "房间",
+          "reading": "phòng gian",
+          "hint": "phòng"
+        },
+        {
+          "hanzi": "很",
+          "reading": "hẩn",
+          "hint": "rất"
+        },
+        {
+          "hanzi": "安静",
+          "reading": "an tĩnh",
+          "hint": "yên tĩnh"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-kha-duoc",
+      "hanzi": "这个房子不错。",
+      "pinyin": "Zhège fángzi bùcuò.",
+      "sandhi": [
+        {
+          "index": 4,
+          "spoken": "bú",
+          "rule": "bu-4"
+        }
+      ],
+      "meaning": "Căn nhà này được đấy.",
+      "hanviet": [
+        {
+          "hanzi": "这个",
+          "reading": "giá cá",
+          "hint": "cái này"
+        },
+        {
+          "hanzi": "房子",
+          "reading": "phòng tử",
+          "hint": "nhà"
+        },
+        {
+          "hanzi": "不错",
+          "reading": "bất thác",
+          "hint": "không tệ"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": "不错 là lời khen thật, không phải khen cho có.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l14-khi-nao-don",
+      "hanzi": "我什么时候可以搬？",
+      "pinyin": "Wǒ shénme shíhou kěyǐ bān?",
+      "sandhi": [
+        {
+          "index": 5,
+          "spoken": "ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Khi nào tôi dọn vào được?",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "什么",
+          "reading": "thập ma"
+        },
+        {
+          "hanzi": "时候",
+          "reading": "thời hậu",
+          "hint": "lúc"
+        },
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "搬",
+          "reading": "ban",
+          "hint": "dọn nhà"
+        }
+      ],
+      "topic": "thue-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Đi xem nhà",
+    "situation": "Tòa nhà cũ, cầu thang hẹp. Bà chủ nhà mở cửa, nắng tràn vào phòng.",
+    "roles": [
+      {
+        "id": "chu-nha",
+        "name": "Bà chủ nhà"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l14-d1",
+        "role": "chu-nha",
+        "hanzi": "你好，你想租房子吗？",
+        "pinyin": "Nǐ hǎo, nǐ xiǎng zū fángzi ma?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chào cháu, cháu muốn thuê nhà à?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l14-d2",
+        "role": "ban",
+        "hanzi": "对，有几个房间？",
+        "pinyin": "Duì, yǒu jǐ gè fángjiān?",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "yóu",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Vâng, có mấy phòng ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l14-d3",
+        "role": "chu-nha",
+        "hanzi": "两个房间，很安静。",
+        "pinyin": "Liǎng gè fángjiān, hěn ānjìng.",
+        "sandhi": [],
+        "meaning": "Hai phòng, yên tĩnh lắm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l14-d4",
+        "role": "ban",
+        "hanzi": "一个月多少钱？",
+        "pinyin": "Yī gè yuè duōshao qián?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Một tháng bao nhiêu tiền?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l14-d5",
+        "role": "chu-nha",
+        "hanzi": "三千块，包水电。",
+        "pinyin": "Sānqiān kuài, bāo shuǐdiàn.",
+        "sandhi": [],
+        "meaning": "Ba nghìn tệ, gồm cả điện nước.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l14-d6",
+        "role": "ban",
+        "hanzi": "离地铁站近吗？",
+        "pinyin": "Lí dìtiězhàn jìn ma?",
+        "sandhi": [],
+        "meaning": "Có gần ga tàu điện ngầm không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l14-d7",
+        "role": "chu-nha",
+        "hanzi": "很近，走路五分钟。",
+        "pinyin": "Hěn jìn, zǒulù wǔ fēnzhōng.",
+        "sandhi": [],
+        "meaning": "Gần lắm, đi bộ năm phút.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l14-d8",
+        "role": "ban",
+        "hanzi": "太好了！我什么时候可以搬？",
+        "pinyin": "Tài hǎo le! Wǒ shénme shíhou kěyǐ bān?",
+        "sandhi": [
+          {
+            "index": 8,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tốt quá! Khi nào cháu dọn vào được?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

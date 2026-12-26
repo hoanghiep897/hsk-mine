@@ -1,0 +1,626 @@
+{
+  "id": "khach-san",
+  "stage": "doi-song",
+  "order": 9,
+  "title": "Khách sạn",
+  "goal": "Nhận phòng, hỏi dịch vụ và báo khi phòng có trục trặc.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "了: việc đã xảy ra",
+      "body": "Thêm 了 (le) sau động từ hoặc cuối câu để nói việc đã xong, hoặc tình hình đã đổi. Đọc nhẹ và ngắn.",
+      "examples": [
+        {
+          "hanzi": "预订了",
+          "pinyin": "yùdìng le",
+          "sandhi": [],
+          "meaning": "đã đặt trước",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "坏了",
+          "pinyin": "huài le",
+          "sandhi": [],
+          "meaning": "hỏng rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Nghe quen tai",
+      "body": "Nhiều từ trong khách sạn gần giống từ Hán Việt. Nghe thử xem bạn đoán được mấy từ.",
+      "examples": [
+        {
+          "hanzi": "护照",
+          "pinyin": "hùzhào",
+          "sandhi": [],
+          "meaning": "hộ chiếu",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "行李",
+          "pinyin": "xíngli",
+          "sandhi": [],
+          "meaning": "hành lý",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "sandhi": [],
+          "meaning": "phòng",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l09-dat-phong",
+      "hanzi": "我预订了房间。",
+      "pinyin": "Wǒ yùdìng le fángjiān.",
+      "sandhi": [],
+      "meaning": "Tôi đã đặt phòng.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "预订",
+          "reading": "dự đính",
+          "hint": "đặt trước"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "房间",
+          "reading": "phòng gian",
+          "hint": "phòng"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": "Nói câu này đầu tiên khi tới quầy lễ tân.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-nhan-phong",
+      "hanzi": "我要办理入住。",
+      "pinyin": "Wǒ yào bànlǐ rùzhù.",
+      "sandhi": [],
+      "meaning": "Tôi muốn nhận phòng.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "办理",
+          "reading": "biện lý",
+          "hint": "làm thủ tục"
+        },
+        {
+          "hanzi": "入住",
+          "reading": "nhập trú",
+          "hint": "vào ở"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": "入住 là vào ở, 退房 là trả phòng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-ho-chieu",
+      "hanzi": "这是我的护照。",
+      "pinyin": "Zhè shì wǒ de hùzhào.",
+      "sandhi": [],
+      "meaning": "Đây là hộ chiếu của tôi.",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "护照",
+          "reading": "hộ chiếu"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": "Khách nước ngoài luôn phải đưa hộ chiếu khi nhận phòng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-o-hai-dem",
+      "hanzi": "我住两个晚上。",
+      "pinyin": "Wǒ zhù liǎng gè wǎnshang.",
+      "sandhi": [],
+      "meaning": "Tôi ở hai đêm.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "住",
+          "reading": "trú",
+          "hint": "cư trú"
+        },
+        {
+          "hanzi": "两",
+          "reading": "lưỡng"
+        },
+        {
+          "hanzi": "个",
+          "reading": "cá"
+        },
+        {
+          "hanzi": "晚上",
+          "reading": "vãn thượng",
+          "hint": "buổi tối"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": "Đổi 两 thành số đêm của bạn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-bua-sang",
+      "hanzi": "包早餐吗？",
+      "pinyin": "Bāo zǎocān ma?",
+      "sandhi": [],
+      "meaning": "Có gồm bữa sáng không?",
+      "hanviet": [
+        {
+          "hanzi": "包",
+          "reading": "bao",
+          "hint": "bao gồm"
+        },
+        {
+          "hanzi": "早餐",
+          "reading": "tảo xan",
+          "hint": "bữa sáng"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-mat-khau-mang",
+      "hanzi": "无线网密码是多少？",
+      "pinyin": "Wúxiànwǎng mìmǎ shì duōshao?",
+      "sandhi": [],
+      "meaning": "Mật khẩu Wi-Fi là gì?",
+      "hanviet": [
+        {
+          "hanzi": "无线",
+          "reading": "vô tuyến"
+        },
+        {
+          "hanzi": "网",
+          "reading": "võng",
+          "hint": "mạng"
+        },
+        {
+          "hanzi": "密码",
+          "reading": "mật mã",
+          "hint": "mật khẩu"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": "Nhiều người nói luôn chữ Wi-Fi, họ vẫn hiểu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Người trẻ hay nói thẳng \"Wi-Fi密码\". Xem 无线网 còn tự nhiên không."
+      }
+    },
+    {
+      "id": "l09-dieu-hoa-hong",
+      "hanzi": "空调坏了。",
+      "pinyin": "Kōngtiáo huài le.",
+      "sandhi": [],
+      "meaning": "Điều hòa bị hỏng rồi.",
+      "hanviet": [
+        {
+          "hanzi": "空调",
+          "reading": "không điều",
+          "hint": "điều hòa"
+        },
+        {
+          "hanzi": "坏",
+          "reading": "hoại",
+          "hint": "hỏng"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": "Thay 空调 bằng món khác bị hỏng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-doi-phong",
+      "hanzi": "可以换一个房间吗？",
+      "pinyin": "Kěyǐ huàn yī gè fángjiān ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Đổi phòng khác được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "换",
+          "reading": "hoán",
+          "hint": "hoán đổi"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        },
+        {
+          "hanzi": "房间",
+          "reading": "phòng gian",
+          "hint": "phòng"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-gui-hanh-ly",
+      "hanzi": "可以寄存行李吗？",
+      "pinyin": "Kěyǐ jìcún xíngli ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Gửi hành lý được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "寄存",
+          "reading": "ký tồn",
+          "hint": "gửi giữ"
+        },
+        {
+          "hanzi": "行李",
+          "reading": "hành lý"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": "Dùng khi tới sớm, hoặc trả phòng rồi mà chưa ra sân bay.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l09-tra-phong",
+      "hanzi": "我要退房。",
+      "pinyin": "Wǒ yào tuì fáng.",
+      "sandhi": [],
+      "meaning": "Tôi muốn trả phòng.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "退",
+          "reading": "thoái",
+          "hint": "rút lui"
+        },
+        {
+          "hanzi": "房",
+          "reading": "phòng"
+        }
+      ],
+      "topic": "khach-san",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Ở quầy lễ tân",
+    "situation": "Bạn kéo vali vào sảnh khách sạn, trên tay cầm hộ chiếu.",
+    "roles": [
+      {
+        "id": "le-tan",
+        "name": "Lễ tân"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l09-d1",
+        "role": "le-tan",
+        "hanzi": "您好，请问您有预订吗？",
+        "pinyin": "Nín hǎo, qǐngwèn nín yǒu yùdìng ma?",
+        "sandhi": [],
+        "meaning": "Xin chào, anh/chị có đặt trước không ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l09-d2",
+        "role": "ban",
+        "hanzi": "有，我预订了房间。",
+        "pinyin": "Yǒu, wǒ yùdìng le fángjiān.",
+        "sandhi": [],
+        "meaning": "Có, tôi đã đặt phòng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l09-d3",
+        "role": "le-tan",
+        "hanzi": "请给我您的护照。",
+        "pinyin": "Qǐng gěi wǒ nín de hùzhào.",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Cho tôi xin hộ chiếu của anh/chị.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Lễ tân thường nói lịch sự hơn, ví dụ 请出示您的护照. Xem câu này có bị cộc không."
+        }
+      },
+      {
+        "id": "l09-d4",
+        "role": "ban",
+        "hanzi": "这是我的护照。",
+        "pinyin": "Zhè shì wǒ de hùzhào.",
+        "sandhi": [],
+        "meaning": "Đây là hộ chiếu của tôi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l09-d5",
+        "role": "le-tan",
+        "hanzi": "您住几个晚上？",
+        "pinyin": "Nín zhù jǐ gè wǎnshang?",
+        "sandhi": [],
+        "meaning": "Anh/chị ở mấy đêm?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l09-d6",
+        "role": "ban",
+        "hanzi": "两个晚上。包早餐吗？",
+        "pinyin": "Liǎng gè wǎnshang. Bāo zǎocān ma?",
+        "sandhi": [],
+        "meaning": "Hai đêm. Có gồm bữa sáng không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l09-d7",
+        "role": "le-tan",
+        "hanzi": "包。早餐七点开始。",
+        "pinyin": "Bāo. Zǎocān qī diǎn kāishǐ.",
+        "sandhi": [],
+        "meaning": "Có. Bữa sáng bắt đầu lúc bảy giờ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l09-d8",
+        "role": "ban",
+        "hanzi": "好的，谢谢！",
+        "pinyin": "Hǎo de, xièxie!",
+        "sandhi": [],
+        "meaning": "Vâng, cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

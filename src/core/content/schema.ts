@@ -134,6 +134,105 @@ export const pairDrillSchema = z
   )
   .min(1)
 
+export const LEG_COUNT = 3
+export const PLACES = ['gap-mat', 'tau', 'quang-truong', 'quan-an', 'cho-dem', 'pho', 'hoi-cho', 'van-phong', 'khach-san', 'hieu-thuoc', 'quan-ca-phe', 'san-bay', 'phong-ngu', 'can-ho', 'cua-nha', 'phong-khach'] as const
+export const PARTNERS = ['lan', 'khach', 'phuc-vu', 'nguoi-ban', 'tai-xe', 'vuong', 'le-tan', 'duoc-si', 'nhan-vien'] as const
+
+const storyLegSchema = z
+  .object({
+    title: z.string().min(1),
+    opening: z.string().min(1),
+    /** Vị trí các mẹo trong `intro` của bài, dạy trong chặng này. */
+    tips: z.array(z.number().int().nonnegative()),
+    phrases: z.array(idSchema).min(3).max(4),
+  })
+  .strict()
+
+/** Cốt truyện: mỗi bài là một tập, chia thành các chặng ngắn rồi tới màn đóng vai. */
+export const storySchema = z
+  .array(
+    z
+      .object({
+        lesson: idSchema,
+        title: z.string().min(1),
+        place: z.enum(PLACES),
+        partner: z.enum(PARTNERS),
+        legs: z.array(storyLegSchema).length(LEG_COUNT),
+        ending: z.string().min(1),
+        /** Nhá hàng tập sau. null ở tập cuối. */
+        teaser: z.string().min(1).nullable(),
+      })
+      .strict(),
+  )
+  .min(1)
+
+/** Tình huống bằng tiếng Việt, người học chọn câu tiếng Trung hợp nhất. */
+export const situationsSchema = z
+  .array(
+    z
+      .object({
+        phrase: idSchema,
+        text: z.string().min(1),
+        /** Các câu khác nói ra cũng hợp lý, nên không được dùng làm đáp án nhiễu. */
+        alsoFits: z.array(idSchema),
+      })
+      .strict(),
+  )
+  .min(1)
+
+const SPEAKERS = ['a', 'b'] as const
+const speakerSchema = z.object({ id: z.enum(SPEAKERS), character: z.enum(PARTNERS), name: z.string().min(1) }).strict()
+
+/** Đoạn hội thoại để nghe hiểu cả đoạn, dùng lại câu và từ của bài. */
+export const overheardSchema = z
+  .array(
+    z
+      .object({
+        /** Học xong bài này thì đoạn mới mở. */
+        lesson: idSchema,
+        title: z.string().min(1),
+        speakers: z.array(speakerSchema).length(SPEAKERS.length),
+        lines: z.array(utteranceSchema.extend({ speaker: z.enum(SPEAKERS) }).strict()).min(3),
+        questions: z
+          .array(z.object({ text: z.string().min(1), answer: z.string().min(1), wrong: z.array(z.string().min(1)).length(2) }).strict())
+          .min(2),
+      })
+      .strict(),
+  )
+  .min(1)
+
+export type Overheard = z.infer<typeof overheardSchema>[number]
+
+const frameSchema = z.object({ hanzi: z.string(), pinyin: z.string(), sandhi: z.array(sandhiSchema) }).strict()
+
+/** Khung câu lấy từ một câu đã học, chừa một chỗ trống để thay từ. */
+export const patternsSchema = z
+  .array(
+    z
+      .object({
+        id: idSchema,
+        /** Học xong câu này thì khung mới mở. */
+        phrase: idSchema,
+        /** Phần đứng trước và sau chỗ trống. Có thể rỗng. */
+        before: frameSchema,
+        after: frameSchema,
+        /** Nghĩa cả câu, `{}` là chỗ của từ thay vào. */
+        meaning: z.string().includes('{}'),
+        words: z
+          .array(z.object({ hanzi: z.string().min(1), pinyin: z.string().min(1), meaning: z.string().min(1) }).strict())
+          .min(3),
+      })
+      .strict(),
+  )
+  .min(1)
+
+export type Pattern = z.infer<typeof patternsSchema>[number]
+export type PatternWord = Pattern['words'][number]
+export type Situation = z.infer<typeof situationsSchema>[number]
+export type Episode = z.infer<typeof storySchema>[number]
+export type StoryLeg = Episode['legs'][number]
+export type Place = Episode['place']
+export type Partner = Episode['partner']
 export type Lesson = z.infer<typeof lessonSchema>
 export type Phrase = z.infer<typeof phraseSchema>
 export type Utterance = z.infer<typeof utteranceSchema>

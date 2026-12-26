@@ -45,6 +45,8 @@ function open(path: string, { services = {}, initial = EMPTY }: { services?: Par
     speech: { voiceStatus: () => Promise.resolve({ status: 'ready', name: 'Tingting' }) },
     recorder: { unavailableReason: () => null, start: () => Promise.resolve({ ok: false, reason: 'denied' }) },
     recognizer: { isSupported: () => false, listen: vi.fn() },
+    effects: { play: vi.fn() },
+    screen: { keepOn: () => () => undefined },
     ...services,
   }
   render(
@@ -122,20 +124,32 @@ test('ôn tập: trả lời Quên thì thẻ quay lại trong cùng lượt', a
   const { user, store } = open('/on-tap', { initial: { ...EMPTY, cards } })
   await user.click(button('Xem đáp án'))
   await user.click(button(/^Quên/))
-  expect(screen.getByText('2/2')).toBeTruthy()
   await user.click(button('Xem đáp án'))
   await user.click(button(/^Dễ/))
   expect(screen.getByText('Xong 2 lượt ôn')).toBeTruthy()
   expect(store.saveCard).toHaveBeenCalledTimes(2)
 })
 
-test('hội thoại: app nói trước, đến lượt mình thì chỉ hiện nghĩa cho tới khi xem gợi ý', async () => {
+test('đóng vai: chọn sai được báo nghĩa, chọn đúng rồi mới đi tiếp', async () => {
   const { user, play } = open('/bai/chao-hoi/hoi-thoai')
-  await user.click(button('Bắt đầu'))
-  await waitFor(() => expect(play).toHaveBeenCalledWith(lesson.dialogue.lines[0], 'normal'))
+  const { lines } = lesson.dialogue
+  await user.click(button(/có gợi ý/))
+  await waitFor(() => expect(play).toHaveBeenCalledWith(lines[0], 'normal'))
+  await user.click(button('Tiếp'))
+  expect(button('Chọn câu trả lời')).toHaveProperty('disabled', true)
+  const wrong = screen.getAllByRole('button').find((item) => item.className.includes('min-h-16') && item.textContent !== lines[1].pinyin)!
+  await user.click(wrong)
+  expect(screen.getByText(/Chọn lại nhé/)).toBeTruthy()
+  await user.click(button(lines[1].pinyin))
+  expect(button('Tôi nói rồi')).toHaveProperty('disabled', false)
+})
+
+test('đóng vai cách khó: chỉ hiện nghĩa cho tới khi xem câu mẫu', async () => {
+  const { user } = open('/bai/chao-hoi/hoi-thoai')
+  await user.click(button(/Khó hơn/))
   await user.click(button('Tiếp'))
   expect(screen.queryByText(lesson.dialogue.lines[1].hanzi)).toBeNull()
-  await user.click(button('Xem gợi ý'))
+  await user.click(button('Xem câu mẫu'))
   expect(screen.getByText(lesson.dialogue.lines[1].hanzi)).toBeTruthy()
 })
 
@@ -164,27 +178,29 @@ test.each(lessons.map((item) => [item.title, item] as const))('bài "%s": học 
   cleanup()
 
   const talk = open(`/bai/${item.id}/hoi-thoai`)
-  await talk.user.click(button('Bắt đầu'))
+  await talk.user.click(button(/có gợi ý/))
   for (const line of item.dialogue.lines) {
-    await talk.user.click(button(line.role === item.dialogue.learnerRole ? 'Tôi nói xong' : 'Tiếp'))
+    const isMine = line.role === item.dialogue.learnerRole
+    if (isMine) await talk.user.click(button(line.pinyin))
+    await talk.user.click(button(isMine ? 'Tôi nói rồi' : 'Tiếp'))
   }
   expect(talk.store.saveLesson).toHaveBeenCalledWith({ lessonId: item.id, done: ['hoi-thoai'] })
 })
 
 test('trang chủ hiện bài hôm nay, thẻ cần ôn, chuỗi ngày và dẫn tới phần kế tiếp', async () => {
   const cards = createCards([lesson.phrases[0].id], new Date(Date.now() - 1000))
-  const initial: Snapshot = { ...EMPTY, cards, days: [dayKey(new Date())], lessons: [{ lessonId: 'chao-hoi', done: ['hoc'] }] }
+  const initial: Snapshot = { ...EMPTY, cards, days: [dayKey(new Date())], lessons: [{ lessonId: 'chao-hoi', done: ['chang-1'] }] }
   const { user } = open('/', { initial })
-  expect(screen.getByText('2 thẻ cần ôn')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Ôn 2 thẻ' })).toBeTruthy()
   expect(screen.getByText('1 ngày liền')).toBeTruthy()
-  await user.click(screen.getByRole('link', { name: /Học tiếp: Luyện thanh/ }))
-  expect(screen.getByText('Nghe và chọn thanh')).toBeTruthy()
+  await user.click(screen.getByRole('link', { name: /Học tiếp.*Hỏi thăm/ }))
+  expect(screen.getByText(/hỏi thăm vài câu/)).toBeTruthy()
 })
 
-test('trang bài liệt kê đủ 5 phần và đánh dấu phần đã xong', () => {
-  open('/bai/chao-hoi', { initial: { ...EMPTY, lessons: [{ lessonId: 'chao-hoi', done: ['nghe'] }] } })
-  expect(screen.getAllByRole('listitem').filter((item) => item.querySelector('a[href*="/bai/chao-hoi/"]'))).toHaveLength(5)
-  expect(screen.getAllByText('Xong')).toHaveLength(1)
+test('trang tập có 4 chặng, đánh dấu chặng đã xong, và có 4 phần luyện thêm', () => {
+  open('/bai/chao-hoi', { initial: { ...EMPTY, lessons: [{ lessonId: 'chao-hoi', done: ['chang-1'] }] } })
+  expect(screen.getAllByRole('listitem').filter((item) => item.querySelector('a[href*="/bai/chao-hoi/"]'))).toHaveLength(8)
+  expect(screen.getAllByText('Học lại')).toHaveLength(1)
 })
 
 test('luyện thanh trong bài: đủ 10 câu thì ghi nhận phần đã xong', async () => {

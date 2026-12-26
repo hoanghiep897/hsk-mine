@@ -1,0 +1,129 @@
+import { useEffect, useState } from 'react'
+import { useLearner } from '../../app/learner'
+import { usePlayer } from '../../app/usePlayer'
+import { useSoundEffect } from '../../app/useEffects'
+import type { Phrase } from '../../core/content/schema'
+import { MIN_SPRINT_PHRASES, SPRINT_SECONDS, sprintQuestion } from '../../core/practice/sprint'
+import { Button, ButtonLink } from '../../ui/Button'
+import { ExercisePage } from '../../ui/Shell'
+import { PlayFailureNotice } from '../shared/audioMessages'
+import { BigListenButton } from '../shared/BigListenButton'
+import { learnedPhrases } from '../shared/learned'
+import { OptionButton } from '../shared/OptionButton'
+import { GameScreen } from '../shared/GameScreen'
+
+const TITLE = 'Thử thách 60 giây'
+const CLOSE_TO = '/luyen-tap'
+const TICK_MS = 250
+
+type RoundProps = { phrases: readonly Phrase[]; onEnd: (score: number) => void }
+
+function Round({ phrases, onEnd }: RoundProps) {
+  const player = usePlayer()
+  const playEffect = useSoundEffect()
+  const { play } = player
+  const [deadline] = useState(() => Date.now() + SPRINT_SECONDS * 1000)
+  const [left, setLeft] = useState(SPRINT_SECONDS)
+  const [score, setScore] = useState(0)
+  const [question, setQuestion] = useState(() => sprintQuestion(phrases, null))
+  const [wrong, setWrong] = useState<readonly Phrase[]>([])
+
+  useEffect(() => void play(question.target.id, question.target), [play, question])
+  useEffect(() => {
+    const timer = setInterval(() => setLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))), TICK_MS)
+    return () => clearInterval(timer)
+  }, [deadline])
+  useEffect(() => {
+    if (left === 0) onEnd(score)
+  }, [left, score, onEnd])
+
+  const choose = (option: Phrase) => {
+    if (option !== question.target) {
+      playEffect('sai')
+      return setWrong([...wrong, option])
+    }
+    playEffect('dung')
+    // Chọn sai rồi mới đúng thì không được điểm.
+    if (wrong.length === 0) setScore(score + 1)
+    setWrong([])
+    setQuestion(sprintQuestion(phrases, question.target))
+  }
+  return (
+    <ExercisePage
+      title={`Được ${score} câu`}
+      closeTo={CLOSE_TO}
+      step={SPRINT_SECONDS - left}
+      total={SPRINT_SECONDS}
+      isCountHidden
+      footer={
+        <p role="timer" className="py-2 text-center text-3xl font-bold tabular-nums">
+          {left} giây
+        </p>
+      }
+    >
+      <PlayFailureNotice failure={player.failure} />
+      <div className="my-auto">
+        <BigListenButton player={player} name={question.target.id} clip={question.target} />
+      </div>
+      <div className="space-y-3 pt-4">
+        {question.options.map((option) => (
+          <OptionButton
+            key={`${question.target.id}:${option.id}`}
+            state={wrong.includes(option) ? 'wrong' : 'open'}
+            onChoose={() => choose(option)}
+          >
+            {option.meaning}
+          </OptionButton>
+        ))}
+      </div>
+    </ExercisePage>
+  )
+}
+
+export function SprintPage() {
+  const { cards, settings, updateSettings, finishTask } = useLearner()
+  const playEffect = useSoundEffect()
+  const [phrases] = useState(() => learnedPhrases(cards))
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [result, setResult] = useState<{ score: number; isRecord: boolean } | null>(null)
+
+  if (isPlaying) {
+    return (
+      <Round
+        phrases={phrases}
+        onEnd={(score) => {
+          const isRecord = score > settings.bestSprint
+          setIsPlaying(false)
+          setResult({ score, isRecord })
+          playEffect('xong')
+          if (isRecord) updateSettings({ bestSprint: score })
+          finishTask('choi')
+        }}
+      />
+    )
+  }
+  const isReady = phrases.length >= MIN_SPRINT_PHRASES
+  return (
+    <GameScreen
+      title={result ? `${result.score} câu đúng` : TITLE}
+      mood={result ? 'mung' : isReady ? 'vui' : 'nghi'}
+      actions={
+        isReady ? (
+          <Button onClick={() => setIsPlaying(true)}>{result ? 'Chơi lại' : 'Bắt đầu'}</Button>
+        ) : (
+          <ButtonLink to="/">Vào học</ButtonLink>
+        )
+      }
+    >
+      {result && <p>{result.isRecord ? 'Kỷ lục mới!' : `Kỷ lục của bạn: ${settings.bestSprint} câu`}</p>}
+      {!result && (
+        <p>
+          {isReady
+            ? 'Nghe câu đã học, chọn nghĩa thật nhanh. Đúng ngay lần đầu mới được điểm.'
+            : `Cần học ít nhất ${MIN_SPRINT_PHRASES} câu để chơi. Bạn đang có ${phrases.length} câu.`}
+        </p>
+      )}
+      {!result && isReady && settings.bestSprint > 0 && <p className="text-muted">Kỷ lục: {settings.bestSprint} câu</p>}
+    </GameScreen>
+  )
+}

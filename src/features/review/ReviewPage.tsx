@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useLearner } from '../../app/learner'
 import { usePlayer, type Player } from '../../app/usePlayer'
+import { useSoundEffect } from '../../app/useEffects'
 import { findPhrase } from '../../core/content/loadContent'
 import type { Phrase } from '../../core/content/schema'
 import {
-  ANSWERS, dueCards, previewIntervals, shouldRepeatInSession, type Answer, type ReviewCard,
+  ANSWERS, dueCards, previewIntervals, reviewRound, shouldRepeatInSession, type Answer, type ReviewCard,
 } from '../../core/srs/scheduler'
 import { Button, ButtonLink } from '../../ui/Button'
-import { ExercisePage, TabPage } from '../../ui/Shell'
+import { ExercisePage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { BigListenButton } from '../shared/BigListenButton'
+import { GameScreen } from '../shared/GameScreen'
 import { isClipPlaying, ListenButtons } from '../shared/ListenButtons'
+import { RecordPanel } from '../shared/RecordPanel'
 import { HanVietList, UtteranceView } from '../shared/PhraseDetails'
 
 const ANSWER_LABELS: Readonly<Record<Answer, string>> = { quen: 'Quên', kho: 'Khó', nho: 'Nhớ', de: 'Dễ' }
@@ -32,11 +35,12 @@ function Front({ card, phrase, player }: { card: ReviewCard; phrase: Phrase; pla
   )
 }
 
-function Back({ phrase, player }: { phrase: Phrase; player: Player }) {
+function Back({ card, phrase, player }: { card: ReviewCard; phrase: Phrase; player: Player }) {
   return (
     <div className="space-y-6">
       <UtteranceView item={phrase} isPlaying={isClipPlaying(player, phrase.id)} />
       <ListenButtons player={player} name={phrase.id} clip={phrase} />
+      {card.direction === 'noi' && <RecordPanel key={card.id} player={player} name={phrase.id} clip={phrase} isBrief />}
       <HanVietList phrase={phrase} />
     </div>
   )
@@ -99,9 +103,10 @@ function Session({ initial, onDone }: { initial: readonly ReviewCard[]; onDone: 
   return (
     <ExercisePage
       title={card.direction === 'nghe' ? 'Thẻ nghe' : 'Thẻ nói'}
-      closeTo="/"
+      closeTo="/luyen-tap"
       step={answered}
       total={answered + queue.length}
+      isCountHidden
       footer={
         isRevealed ? (
           <AnswerButtons card={card} onAnswer={submit} />
@@ -114,7 +119,7 @@ function Session({ initial, onDone }: { initial: readonly ReviewCard[]; onDone: 
     >
       <PlayFailureNotice failure={player.failure} />
       {isRevealed ? (
-        <Back phrase={phrase} player={player} />
+        <Back card={card} phrase={phrase} player={player} />
       ) : (
         <Front card={card} phrase={phrase} player={player} />
       )}
@@ -122,24 +127,52 @@ function Session({ initial, onDone }: { initial: readonly ReviewCard[]; onDone: 
   )
 }
 
+type Round = { cards: readonly ReviewCard[]; number: number }
+
 export function ReviewPage() {
-  const { cards } = useLearner()
-  // Chốt danh sách lúc mở trang, để câu trả lời không làm xáo hàng đợi. Bỏ thẻ của câu đã bị gỡ khỏi bài.
-  const [initial] = useState(() => dueCards(cards, new Date()).filter((card) => findPhrase(card.phraseId)))
+  const { cards, finishTask } = useLearner()
+  const playEffect = useSoundEffect()
+  // Bỏ thẻ của câu đã bị gỡ khỏi bài.
+  const known = cards.filter((card) => findPhrase(card.phraseId))
+  // Chốt danh sách lúc bắt đầu lượt, để câu trả lời không làm xáo hàng đợi.
+  const [round, setRound] = useState<Round>(() => ({ cards: reviewRound(known, new Date()), number: 1 }))
   const [reviewed, setReviewed] = useState<number | null>(null)
 
-  if (initial.length > 0 && reviewed === null) return <Session initial={initial} onDone={setReviewed} />
+  if (round.cards.length > 0 && reviewed === null) {
+    const finish = (count: number) => {
+      playEffect('xong')
+      finishTask('on')
+      setReviewed(count)
+    }
+    return <Session key={round.number} initial={round.cards} onDone={finish} />
+  }
 
+  const left = dueCards(known, new Date()).length
   const upcoming = cards.map((card) => card.due).toSorted()[0]
+  const startNext = () => {
+    setRound({ cards: reviewRound(known, new Date()), number: round.number + 1 })
+    setReviewed(null)
+    scrollTo(0, 0)
+  }
   return (
-    <TabPage>
-      <h1 className="text-4xl font-bold">{reviewed === null ? 'Chưa có thẻ cần ôn' : `Xong ${reviewed} lượt ôn`}</h1>
-      <p className="mt-3 mb-6 text-xl">
-        {upcoming
-          ? `Thẻ tiếp theo tới hạn lúc ${new Date(upcoming).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}.`
-          : 'Học xong phần “Học câu mới” của một bài thì thẻ sẽ xuất hiện ở đây.'}
+    <GameScreen
+      title={reviewed === null ? 'Chưa có thẻ cần ôn' : `Xong ${reviewed} lượt ôn`}
+      mood={reviewed === null ? 'vui' : 'mung'}
+      actions={
+        left > 0 ? (
+          <Button onClick={startNext}>Ôn tiếp</Button>
+        ) : (
+          <ButtonLink to="/">Về trang chủ</ButtonLink>
+        )
+      }
+    >
+      <p>
+        {left > 0
+          ? `Còn ${left} thẻ. Nghỉ một chút rồi ôn tiếp cũng được.`
+          : upcoming
+            ? `Thẻ tiếp theo tới hạn lúc ${new Date(upcoming).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}.`
+            : 'Học xong một chặng thì thẻ sẽ xuất hiện ở đây.'}
       </p>
-      <ButtonLink to="/">Về trang chủ</ButtonLink>
-    </TabPage>
+    </GameScreen>
   )
 }

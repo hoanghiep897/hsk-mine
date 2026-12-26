@@ -1,0 +1,102 @@
+// @vitest-environment jsdom
+import { act, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { expect, test, vi } from 'vitest'
+import { lessons } from '../core/content/loadContent'
+import { dayKey, PATH_PARTS } from '../core/progress/progress'
+import type { Snapshot } from '../core/progress/backup'
+import { createCards } from '../core/srs/scheduler'
+import { EMPTY, openApp, setUpBrowser } from './testApp'
+
+setUpBrowser()
+
+const button = (name: string | RegExp) => screen.getByRole('button', { name })
+const link = (name: string | RegExp) => screen.getByRole('link', { name })
+const has = (text: string | RegExp) => screen.queryByText(text) !== null
+const today = dayKey(new Date())
+const past = new Date(Date.now() - 86_400_000)
+const oneCard = createCards([lessons[0].phrases[0].id], past).slice(0, 1)
+const storyDone = lessons.map((lesson) => ({ lessonId: lesson.id, done: [...PATH_PARTS] }))
+const daysAgo = (count: number) => dayKey(new Date(Date.now() - count * 86_400_000))
+
+test('ôn xong thẻ thì việc ôn hôm nay được đánh dấu, đủ việc thì app bảo nghỉ', async () => {
+  const { user, store } = openApp('/on-tap', { ...EMPTY, cards: oneCard, lessons: storyDone })
+  await user.click(button('Xem đáp án'))
+  await user.click(button(/^Dễ/))
+  expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ today: { day: today, done: ['on'] } }))
+  // Lượt trả lời cuối và việc "đã ôn" lưu liền nhau, không được ghi đè lên nhau.
+  expect(has(/Chưa có thẻ|Thẻ tiếp theo tới hạn/)).toBe(true)
+  await user.click(link('Về trang chủ'))
+  expect(has('Hôm nay vậy là đủ rồi!')).toBe(true)
+  expect(has('1 ngày liền')).toBe(true)
+})
+
+test('chơi trò cũng tính là có học, và đạt mốc thì được chúc mừng', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  const initial: Snapshot = {
+    ...EMPTY,
+    cards: createCards(lessons[0].phrases.slice(0, 7).map((phrase) => phrase.id), past),
+    days: [daysAgo(2), daysAgo(1)],
+  }
+  const { store } = openApp('/thu-thach', initial)
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await user.click(button('Bắt đầu'))
+  await act(() => vi.advanceTimersByTimeAsync(61_000))
+  expect(store.addDay).toHaveBeenCalledWith(today)
+  expect(has('Học 3 ngày liền')).toBe(true)
+  await act(() => vi.advanceTimersByTimeAsync(5_000))
+  expect(has('Học 3 ngày liền')).toBe(false)
+})
+
+test('người mới tinh chưa thấy danh sách việc, chỉ thấy nút bắt đầu', () => {
+  openApp('/')
+  expect(has('Hôm nay')).toBe(false)
+  expect(link(/Bắt đầu/)).toBeTruthy()
+})
+
+test('nghe liên tục đủ lâu cũng tính là có học', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  const cards = createCards(lessons[0].phrases.slice(0, 3).map((phrase) => phrase.id), past)
+  const { store } = openApp('/nghe-lien-tuc', { ...EMPTY, cards })
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await user.click(button('Phát'))
+  await act(() => vi.advanceTimersByTimeAsync(5_000))
+  expect(store.addDay).not.toHaveBeenCalled()
+  await act(() => vi.advanceTimersByTimeAsync(8_000))
+  expect(store.addDay).toHaveBeenCalledExactlyOnceWith(today)
+})
+
+test('đủ việc hôm nay mà còn thời gian thì có gợi ý học thêm', () => {
+  const cards = createCards(lessons[0].phrases.map((phrase) => phrase.id), new Date(Date.now() + 86_400_000))
+  const settings = { ...EMPTY.settings, today: { day: today, done: ['chang' as const, 'choi' as const] } }
+  openApp('/', { ...EMPTY, cards, settings, lessons: storyDone.slice(0, 1) })
+  expect(has('Hôm nay vậy là đủ rồi!')).toBe(true)
+  expect(link('Học thêm một chặng truyện').getAttribute('href')).toBe('#/bai/cam-on-xin-loi/chang/1')
+  expect(screen.getAllByRole('link', { name: /^Chơi: / })).toHaveLength(2)
+})
+
+test('trang chủ chỉ mở sẵn phần đang học', () => {
+  openApp('/', { ...EMPTY, lessons: storyDone.slice(0, 3) })
+  const open = [...document.querySelectorAll('details[open]')].map((item) => item.querySelector('[role=heading]')?.textContent)
+  expect(open).toEqual(['Du lịch'])
+  expect(has('3/3 tập')).toBe(true)
+})
+
+test('học đủ bảy ngày mà chưa sao lưu thì trang chủ nhắc, xuất xong thì thôi', async () => {
+  const createObjectURL = vi.fn(() => 'blob:x')
+  vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }))
+  const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
+  const days = Array.from({ length: 7 }, (_, index) => daysAgo(index + 1))
+  const { user, store } = openApp('/', { ...EMPTY, cards: oneCard, days })
+  await user.click(button('Xuất file'))
+  expect(createObjectURL).toHaveBeenCalledTimes(1)
+  expect(click).toHaveBeenCalledTimes(1)
+  expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ savedDays: 7 }))
+  expect(has(/chưa được sao lưu/)).toBe(false)
+  click.mockRestore()
+})
+
+test('chưa đủ bảy ngày thì không nhắc sao lưu', () => {
+  openApp('/', { ...EMPTY, cards: oneCard, days: [daysAgo(1), daysAgo(2)] })
+  expect(has(/chưa được sao lưu/)).toBe(false)
+})

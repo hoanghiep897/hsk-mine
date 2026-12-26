@@ -1,0 +1,685 @@
+{
+  "id": "san-bay",
+  "stage": "doi-song",
+  "order": 12,
+  "title": "Sân bay, chia tay",
+  "goal": "Nói lời chia tay, làm thủ tục bay và nhờ giúp khi gặp chuyện.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Chữ 机 ở sân bay",
+      "body": "机 (jī) là cơ trong “phi cơ”. Nghe thấy jī ở sân bay thì gần như chắc là chuyện máy bay.",
+      "examples": [
+        {
+          "hanzi": "飞机",
+          "pinyin": "fēijī",
+          "sandhi": [],
+          "meaning": "máy bay",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "机场",
+          "pinyin": "jīchǎng",
+          "sandhi": [],
+          "meaning": "sân bay",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "登机",
+          "pinyin": "dēngjī",
+          "sandhi": [],
+          "meaning": "lên máy bay",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Số mấy: 几号",
+      "body": "几号 (jǐ hào) hỏi số thứ tự: số cửa, số phòng, và cả ngày trong tháng.",
+      "examples": [
+        {
+          "hanzi": "几号",
+          "pinyin": "jǐ hào",
+          "sandhi": [],
+          "meaning": "số mấy",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "八号",
+          "pinyin": "bā hào",
+          "sandhi": [],
+          "meaning": "số tám",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l12-mai-ve-nuoc",
+      "hanzi": "我明天回越南。",
+      "pinyin": "Wǒ míngtiān huí Yuènán.",
+      "sandhi": [],
+      "meaning": "Ngày mai tôi về Việt Nam.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "明天",
+          "reading": "minh thiên"
+        },
+        {
+          "hanzi": "回",
+          "reading": "hồi",
+          "hint": "trở về"
+        },
+        {
+          "hanzi": "越南",
+          "reading": "Việt Nam"
+        }
+      ],
+      "topic": "chia-tay",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-nho-ban",
+      "hanzi": "我会想你的。",
+      "pinyin": "Wǒ huì xiǎng nǐ de.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "xiáng",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi sẽ nhớ bạn.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "会",
+          "reading": "hội",
+          "hint": "sẽ"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "nhớ"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        }
+      ],
+      "topic": "chia-tay",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-lan-sau-gap",
+      "hanzi": "下次见！",
+      "pinyin": "Xià cì jiàn!",
+      "sandhi": [],
+      "meaning": "Lần sau gặp nhé!",
+      "hanviet": [
+        {
+          "hanzi": "下次",
+          "reading": "hạ thứ",
+          "hint": "lần sau"
+        },
+        {
+          "hanzi": "见",
+          "reading": "kiến",
+          "hint": "gặp"
+        }
+      ],
+      "topic": "chia-tay",
+      "stage": "doi-song",
+      "note": "Ấm áp hơn 再见 khi bạn thật sự muốn gặp lại.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-lam-thu-tuc",
+      "hanzi": "在哪里办登机手续？",
+      "pinyin": "Zài nǎlǐ bàn dēngjī shǒuxù?",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "ná",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Làm thủ tục bay ở đâu?",
+      "hanviet": [
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "哪里",
+          "reading": "na lý"
+        },
+        {
+          "hanzi": "办",
+          "reading": "biện",
+          "hint": "làm"
+        },
+        {
+          "hanzi": "登机",
+          "reading": "đăng cơ",
+          "hint": "lên máy bay"
+        },
+        {
+          "hanzi": "手续",
+          "reading": "thủ tục"
+        }
+      ],
+      "topic": "san-bay",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-mot-kien",
+      "hanzi": "我有一件行李。",
+      "pinyin": "Wǒ yǒu yī jiàn xíngli.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        },
+        {
+          "index": 2,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Tôi có một kiện hành lý.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "有",
+          "reading": "hữu"
+        },
+        {
+          "hanzi": "一件",
+          "reading": "nhất kiện"
+        },
+        {
+          "hanzi": "行李",
+          "reading": "hành lý"
+        }
+      ],
+      "topic": "san-bay",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-ghe-cua-so",
+      "hanzi": "我要靠窗的座位。",
+      "pinyin": "Wǒ yào kào chuāng de zuòwèi.",
+      "sandhi": [],
+      "meaning": "Tôi muốn ghế cạnh cửa sổ.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "靠",
+          "reading": "kháo",
+          "hint": "dựa sát"
+        },
+        {
+          "hanzi": "窗",
+          "reading": "song",
+          "hint": "cửa sổ"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "座位",
+          "reading": "tọa vị",
+          "hint": "chỗ ngồi"
+        }
+      ],
+      "topic": "san-bay",
+      "stage": "doi-song",
+      "note": "Ghế cạnh lối đi là 靠过道 (kào guòdào).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-cua-so-may",
+      "hanzi": "在几号登机口？",
+      "pinyin": "Zài jǐ hào dēngjīkǒu?",
+      "sandhi": [],
+      "meaning": "Ở cửa lên máy bay số mấy?",
+      "hanviet": [
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "几号",
+          "reading": "kỷ hiệu",
+          "hint": "số mấy"
+        },
+        {
+          "hanzi": "登机口",
+          "reading": "đăng cơ khẩu",
+          "hint": "cửa lên máy bay"
+        }
+      ],
+      "topic": "san-bay",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-tre-chuyen",
+      "hanzi": "航班晚点了吗？",
+      "pinyin": "Hángbān wǎndiǎn le ma?",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "wán",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Chuyến bay bị trễ à?",
+      "hanviet": [
+        {
+          "hanzi": "航班",
+          "reading": "hàng ban",
+          "hint": "chuyến bay"
+        },
+        {
+          "hanzi": "晚点",
+          "reading": "vãn điểm",
+          "hint": "trễ giờ"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "san-bay",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Xem 晚点了吗 và 延误了吗, câu nào người ta hay hỏi hơn ở sân bay."
+      }
+    },
+    {
+      "id": "l12-mat-ho-chieu",
+      "hanzi": "我找不到护照了。",
+      "pinyin": "Wǒ zhǎobudào hùzhào le.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi không tìm thấy hộ chiếu.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "找不到",
+          "reading": "trảo bất đáo",
+          "hint": "tìm không ra"
+        },
+        {
+          "hanzi": "护照",
+          "reading": "hộ chiếu"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "san-bay",
+      "stage": "doi-song",
+      "note": "Thay 护照 bằng món bạn làm thất lạc.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l12-giup-mot-chut",
+      "hanzi": "可以帮我一下吗？",
+      "pinyin": "Kěyǐ bāng wǒ yīxià ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 4,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Giúp tôi một chút được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "帮",
+          "reading": "bang",
+          "hint": "giúp"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ",
+          "hint": "một chút"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "san-bay",
+      "stage": "doi-song",
+      "note": "Dùng được ở mọi nơi khi cần nhờ người lạ.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Ở quầy làm thủ tục",
+    "situation": "Sáng sớm ở sân bay. Tới lượt bạn bước lên quầy.",
+    "roles": [
+      {
+        "id": "nhan-vien",
+        "name": "Nhân viên"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l12-d1",
+        "role": "nhan-vien",
+        "hanzi": "您好，请给我护照。",
+        "pinyin": "Nín hǎo, qǐng gěi wǒ hùzhào.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, cho tôi xin hộ chiếu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Nhân viên sân bay thường nói 请出示护照. Xem câu này có bị cộc không."
+        }
+      },
+      {
+        "id": "l12-d2",
+        "role": "ban",
+        "hanzi": "给您。我有一件行李。",
+        "pinyin": "Gěi nín. Wǒ yǒu yī jiàn xíngli.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "Wó",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Đây ạ. Tôi có một kiện hành lý.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l12-d3",
+        "role": "nhan-vien",
+        "hanzi": "好的。您要靠窗的座位吗？",
+        "pinyin": "Hǎo de. Nín yào kào chuāng de zuòwèi ma?",
+        "sandhi": [],
+        "meaning": "Vâng. Anh/chị muốn ghế cạnh cửa sổ không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l12-d4",
+        "role": "ban",
+        "hanzi": "要，谢谢。在几号登机口？",
+        "pinyin": "Yào, xièxie. Zài jǐ hào dēngjīkǒu?",
+        "sandhi": [],
+        "meaning": "Có, cảm ơn. Ở cửa số mấy ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l12-d5",
+        "role": "nhan-vien",
+        "hanzi": "八号，九点登机。",
+        "pinyin": "Bā hào, jiǔ diǎn dēngjī.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Cửa số tám, chín giờ lên máy bay.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l12-d6",
+        "role": "ban",
+        "hanzi": "航班晚点了吗？",
+        "pinyin": "Hángbān wǎndiǎn le ma?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "wán",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chuyến bay bị trễ à?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Xem 晚点了吗 và 延误了吗, câu nào người ta hay hỏi hơn ở sân bay."
+        }
+      },
+      {
+        "id": "l12-d7",
+        "role": "nhan-vien",
+        "hanzi": "没有，很准时。",
+        "pinyin": "Méiyǒu, hěn zhǔnshí.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "hén",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Không, rất đúng giờ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l12-d8",
+        "role": "ban",
+        "hanzi": "太好了，谢谢！再见！",
+        "pinyin": "Tài hǎo le, xièxie! Zàijiàn!",
+        "sandhi": [],
+        "meaning": "Tốt quá, cảm ơn! Tạm biệt!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

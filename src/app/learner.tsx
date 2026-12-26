@@ -1,15 +1,20 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Lesson } from '../core/content/schema'
 import type { Settings, Snapshot } from '../core/progress/backup'
-import { dayKey, withPartDone, type LessonPart } from '../core/progress/progress'
-import { answerCard, createCards, type Answer, type ReviewCard } from '../core/srs/scheduler'
+import { dayKey, LEG_PARTS, withPartDone, type LessonPart } from '../core/progress/progress'
+import { withTaskDone, type DailyTask } from '../core/progress/today'
+import { answerCard, createCards, nextMorning, type Answer, type ReviewCard } from '../core/srs/scheduler'
 import type { ProgressStore } from '../platform/storage/progressStore'
 
 type Learner = Snapshot & {
   /** Có giá trị khi trình duyệt không lưu được dữ liệu. */
   saveError: string | null
   finishPart(lesson: Lesson, part: LessonPart): void
+  /** Xong một chặng: thêm thẻ ôn cho các câu vừa học. Câu trả lời sai thì tới hạn ngay. */
+  finishLeg(lesson: Lesson, legIndex: number, phraseIds: readonly string[], missedIds: readonly string[]): void
   answer(card: ReviewCard, answer: Answer): ReviewCard
+  /** Xong một việc trong ngày. Lượt ôn và trò luyện tập cũng tính là có học hôm đó. */
+  finishTask(task: DailyTask): void
   updateSettings(changes: Partial<Settings>): void
   restore(snapshot: Snapshot): Promise<boolean>
 }
@@ -66,52 +71,78 @@ export function LearnerProvider({ initial, store, children }: Props) {
     [store],
   )
 
-  const learner = useMemo<Learner>(
-    () => ({
+  // Hai thao tác liền nhau trong một lần bấm phải thấy kết quả của nhau, nên đọc từ ref thay vì từ lần vẽ trước.
+  const latest = useRef(data)
+  const commit = useCallback((next: Snapshot) => {
+    latest.current = next
+    setData(next)
+  }, [])
+
+  const learner = useMemo<Learner>(() => {
+    const recordTask = (task: DailyTask, now: Date) => {
+      const day = dayKey(now)
+      const settings = { ...latest.current.settings, today: withTaskDone(latest.current.settings.today, task, now) }
+      commit({ ...latest.current, settings, days: addDay(latest.current.days, day) })
+      void save((target) => Promise.all([target.saveSettings(settings), target.addDay(day)]))
+    }
+    const complete = (lesson: Lesson, part: LessonPart, newCards: readonly ReviewCard[], now: Date) => {
+      const current = latest.current
+      const day = dayKey(now)
+      const progress = withPartDone(current.lessons.find((item) => item.lessonId === lesson.id), lesson.id, part)
+      const known = new Set(current.cards.map((card) => card.id))
+      const cards = newCards.filter((card) => !known.has(card.id))
+      commit({
+        ...current,
+        cards: [...current.cards, ...cards],
+        lessons: [...current.lessons.filter((item) => item.lessonId !== lesson.id), progress],
+        days: addDay(current.days, day),
+      })
+      void save((target) => Promise.all([target.addCards(cards), target.saveLesson(progress), target.addDay(day)]))
+      recordTask('chang', now)
+    }
+    return {
       ...data,
       saveError,
       finishPart(lesson, part) {
         const now = new Date()
-        const day = dayKey(now)
-        const progress = withPartDone(data.lessons.find((item) => item.lessonId === lesson.id), lesson.id, part)
-        const known = new Set(data.cards.map((card) => card.id))
-        const cards =
-          part === 'hoc'
-            ? createCards(lesson.phrases.map((phrase) => phrase.id), now).filter((card) => !known.has(card.id))
-            : []
-        setData({
-          ...data,
-          cards: [...data.cards, ...cards],
-          lessons: [...data.lessons.filter((item) => item.lessonId !== lesson.id), progress],
-          days: addDay(data.days, day),
-        })
-        void save((target) => Promise.all([target.addCards(cards), target.saveLesson(progress), target.addDay(day)]))
+        const cards = part === 'hoc' ? createCards(lesson.phrases.map((phrase) => phrase.id), now) : []
+        complete(lesson, part, cards, now)
+      },
+      finishLeg(lesson, legIndex, phraseIds, missedIds) {
+        const now = new Date()
+        const later = nextMorning(now).toISOString()
+        const cards = createCards(phraseIds, now).map((card) =>
+          // Vừa luyện nhiều lần trong chặng nên tính như đã nhớ một lượt.
+          missedIds.includes(card.phraseId) ? card : { ...answerCard(card, 'nho', now), due: later },
+        )
+        complete(lesson, LEG_PARTS[legIndex], cards, now)
       },
       answer(card, answer) {
         const now = new Date()
         const day = dayKey(now)
+        const current = latest.current
         const next = answerCard(card, answer, now)
-        setData({
-          ...data,
-          cards: data.cards.map((item) => (item.id === next.id ? next : item)),
-          days: addDay(data.days, day),
+        commit({
+          ...current,
+          cards: current.cards.map((item) => (item.id === next.id ? next : item)),
+          days: addDay(current.days, day),
         })
         void save((target) => Promise.all([target.saveCard(next), target.addDay(day)]))
         return next
       },
+      finishTask: (task) => recordTask(task, new Date()),
       updateSettings(changes) {
-        const settings = { ...data.settings, ...changes }
-        setData({ ...data, settings })
+        const settings = { ...latest.current.settings, ...changes }
+        commit({ ...latest.current, settings })
         void save((target) => target.saveSettings(settings))
       },
       async restore(snapshot) {
         const isSaved = await save((target) => target.replaceAll(snapshot))
-        if (isSaved) setData(snapshot)
+        if (isSaved) commit(snapshot)
         return isSaved
       },
-    }),
-    [data, save, saveError],
-  )
+    }
+  }, [commit, data, save, saveError])
 
   return <LearnerContext value={learner}>{children}</LearnerContext>
 }

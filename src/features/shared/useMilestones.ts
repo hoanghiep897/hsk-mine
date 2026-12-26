@@ -1,0 +1,20 @@
+import { useMemo } from 'react'
+import { useLearner } from '../../app/learner'
+import { lessons } from '../../core/content/loadContent'
+import { milestones, type Milestone } from '../../core/progress/milestones'
+import { isLessonDone } from '../../core/progress/progress'
+import { learnedPhrases } from './learned'
+
+export function useMilestones(): Milestone[] {
+  const { cards, days, lessons: progress, settings } = useLearner()
+  return useMemo(
+    () =>
+      milestones({
+        learned: learnedPhrases(cards).length,
+        days,
+        episodes: lessons.filter((lesson) => isLessonDone(lesson, progress)).length,
+        bestSprint: settings.bestSprint,
+      }),
+    [cards, days, progress, settings.bestSprint],
+  )
+}

@@ -3,7 +3,6 @@ import { useLearner } from '../../app/learner'
 import { usePlayer, type Player } from '../../app/usePlayer'
 import type { IntroCard, Lesson, Phrase } from '../../core/content/schema'
 import { Button } from '../../ui/Button'
-import { Pinyin } from '../../ui/Pinyin'
 import { ExercisePage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { HanziToggle } from '../shared/HanziToggle'
@@ -11,32 +10,9 @@ import { lessonPath } from '../shared/lessonParts'
 import { isClipPlaying, ListenButtons } from '../shared/ListenButtons'
 import { PartDone } from '../shared/PartDone'
 import { HanVietList, UtteranceView } from '../shared/PhraseDetails'
+import { TipCard } from '../shared/TipCard'
 
 type Step = { kind: 'intro'; card: IntroCard } | { kind: 'phrase'; phrase: Phrase }
-
-function IntroStep({ card, player }: { card: IntroCard; player: Player }) {
-  return (
-    <div>
-      <h2 className="text-3xl font-bold">{card.title}</h2>
-      <p className="mt-3 text-xl leading-relaxed">{card.body}</p>
-      <ul className="mt-6 space-y-6">
-        {card.examples.map((example) => (
-          <li key={example.hanzi} className="space-y-4 border-t border-line pt-5">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <Pinyin
-                pinyin={example.pinyin}
-                sandhi={example.sandhi}
-                isPlaying={isClipPlaying(player, example.hanzi)}
-              />
-              <p className="text-xl">{example.meaning}</p>
-            </div>
-            <ListenButtons player={player} name={example.hanzi} clip={example} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
 
 function PhraseStep({ phrase, player }: { phrase: Phrase; player: Player }) {
   return (
@@ -64,7 +40,7 @@ export function StudyPage({ lesson }: { lesson: Lesson }) {
 
   if (!step) {
     return (
-      <PartDone title="Học câu mới" lesson={lesson} headline={`Xong ${lesson.phrases.length} câu`}>
+      <PartDone title="Xem lại từng câu" lesson={lesson} headline={`Xong ${lesson.phrases.length} câu`}>
         <p className="text-xl">Các câu này đã vào phần Ôn tập. Mỗi câu có một thẻ nghe và một thẻ nói.</p>
       </PartDone>
     )
@@ -81,7 +57,7 @@ export function StudyPage({ lesson }: { lesson: Lesson }) {
 
   return (
     <ExercisePage
-      title={step.kind === 'intro' ? 'Trước khi vào bài' : 'Học câu mới'}
+      title={step.kind === 'intro' ? 'Mẹo nhỏ' : 'Xem lại từng câu'}
       closeTo={lessonPath(lesson.id)}
       step={index}
       total={steps.length}
@@ -104,7 +80,7 @@ export function StudyPage({ lesson }: { lesson: Lesson }) {
       <PlayFailureNotice failure={player.failure} />
       <div key={index} className={player.failure ? 'mt-5' : ''}>
         {step.kind === 'intro' ? (
-          <IntroStep card={step.card} player={player} />
+          <TipCard card={step.card} player={player} />
         ) : (
           <PhraseStep phrase={step.phrase} player={player} />
         )}

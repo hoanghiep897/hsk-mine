@@ -138,7 +138,7 @@ describe('ProgressStore', () => {
     await store.addCards(createCards(['cu'], now))
     const next = {
       cards: createCards(['moi'], now), lessons: [{ lessonId: 'x', done: ['hoc' as const] }], days: ['2026-01-02'],
-      settings: { theme: 'dark' as const, showHanzi: false },
+      settings: { theme: 'dark' as const, showHanzi: false, sounds: false, bestSprint: 7, savedDays: 3, heard: ['chao-hoi'], today: { day: '2026-01-05', done: ['chang' as const] } },
     }
     await store.replaceAll(next)
     expect(await store.load()).toEqual(next)
@@ -146,7 +146,7 @@ describe('ProgressStore', () => {
 })
 
 describe('đọc bằng giọng máy', () => {
-  type FakeUtterance = { text: string; rate: number; onend?: () => void; onerror?: (event: { error: string }) => void }
+  type FakeUtterance = { text: string; rate: number; onstart?: () => void; onend?: () => void; onerror?: (event: { error: string }) => void }
   const setup = (onSpeak: (utterance: FakeUtterance) => void) => {
     vi.stubGlobal('SpeechSynthesisUtterance', class { rate = 1; constructor(readonly text: string) {} })
     const synth = {
@@ -169,7 +169,26 @@ describe('đọc bằng giọng máy', () => {
     expect(await first).toEqual({ status: 'stopped' })
     engine.stop()
     expect(await second).toEqual({ status: 'stopped' })
+    expect(synth.speak).toHaveBeenCalledTimes(1)
+  })
+  test('hủy câu chưa bắt đầu thì hủy lại lần nữa rồi mới đọc câu sau, để Chrome không kẹt', async () => {
+    vi.useFakeTimers()
+    const { synth, engine } = setup((utterance) => {
+      if (utterance.text === '二') queueMicrotask(() => utterance.onend?.())
+    })
+    void engine.speak('一', 'normal')
+    const second = engine.speak('二', 'normal')
+    expect(synth.speak).toHaveBeenCalledTimes(1)
+    await vi.advanceTimersByTimeAsync(100)
+    expect(await second).toEqual(ENDED)
     expect(synth.cancel).toHaveBeenCalledTimes(2)
+    expect(synth.cancel.mock.invocationCallOrder[1]).toBeLessThan(synth.speak.mock.invocationCallOrder[1])
+  })
+  test('hủy câu đang đọc thì đọc câu sau ngay, vì iOS cần đọc trong lượt bấm', () => {
+    const { synth, engine } = setup((utterance) => utterance.onstart?.())
+    void engine.speak('一', 'normal')
+    void engine.speak('二', 'normal')
+    expect(synth.speak).toHaveBeenCalledTimes(2)
   })
   test('trình duyệt chặn tự phát thì báo blocked', async () => {
     const { engine } = setup((utterance) => queueMicrotask(() => utterance.onerror?.({ error: 'not-allowed' })))

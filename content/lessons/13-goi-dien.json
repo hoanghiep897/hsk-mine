@@ -1,0 +1,652 @@
+{
+  "id": "goi-dien",
+  "stage": "o-lai",
+  "order": 13,
+  "title": "Gọi điện thoại",
+  "goal": "Nghe máy, xưng tên, báo sóng yếu và hẹn gọi lại.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "A lô là 喂",
+      "body": "Khi gọi điện, 喂 đọc wéi, giọng đi lên như đang hỏi. Nghe thấy wéi là đầu bên kia đã nhấc máy.",
+      "examples": [
+        {
+          "hanzi": "喂？",
+          "pinyin": "wéi?",
+          "sandhi": [],
+          "meaning": "a lô?",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "喂，你好！",
+          "pinyin": "wéi, nǐ hǎo!",
+          "sandhi": [
+            {
+              "index": 1,
+              "spoken": "ní",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "a lô, xin chào!",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Tháng sau: 下个月",
+      "body": "下 (xià) là “sau”, 上 (shàng) là “trước”. Cùng một khuôn cho tuần và tháng.",
+      "examples": [
+        {
+          "hanzi": "下个月",
+          "pinyin": "xià gè yuè",
+          "sandhi": [],
+          "meaning": "tháng sau",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "上个月",
+          "pinyin": "shàng gè yuè",
+          "sandhi": [],
+          "meaning": "tháng trước",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l13-nghe-may",
+      "hanzi": "喂，你好！",
+      "pinyin": "Wéi, nǐ hǎo!",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "ní",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "A lô, xin chào!",
+      "hanviet": [
+        {
+          "hanzi": "喂",
+          "reading": "uy",
+          "hint": "a lô"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": "Dùng cả khi gọi đi lẫn khi nghe máy.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-ai-goi",
+      "hanzi": "请问您是哪位？",
+      "pinyin": "Qǐngwèn nín shì nǎ wèi?",
+      "sandhi": [],
+      "meaning": "Xin hỏi ai đấy ạ?",
+      "hanviet": [
+        {
+          "hanzi": "请问",
+          "reading": "thỉnh vấn",
+          "hint": "xin hỏi"
+        },
+        {
+          "hanzi": "您",
+          "reading": "nâm"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị",
+          "hint": "là"
+        },
+        {
+          "hanzi": "哪位",
+          "reading": "ná vị",
+          "hint": "vị nào"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": "Lịch sự hơn nhiều so với hỏi 你是谁.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-toi-la",
+      "hanzi": "我是阿明。",
+      "pinyin": "Wǒ shì Ā Míng.",
+      "sandhi": [],
+      "meaning": "Tôi là A Minh.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị",
+          "hint": "là"
+        },
+        {
+          "hanzi": "阿明",
+          "reading": "A Minh"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": "Thay 阿明 bằng tên của bạn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-tin-vui",
+      "hanzi": "我有一个好消息。",
+      "pinyin": "Wǒ yǒu yī gè hǎo xiāoxi.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        },
+        {
+          "index": 2,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Tôi có một tin vui.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "有",
+          "reading": "hữu"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo"
+        },
+        {
+          "hanzi": "消息",
+          "reading": "tiêu tức",
+          "hint": "tin tức"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": "Tin buồn là 坏消息 (huài xiāoxi).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-thang-sau",
+      "hanzi": "我下个月去上海。",
+      "pinyin": "Wǒ xià gè yuè qù Shànghǎi.",
+      "sandhi": [],
+      "meaning": "Tháng sau tôi đi Thượng Hải.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "下个月",
+          "reading": "hạ cá nguyệt",
+          "hint": "tháng sau"
+        },
+        {
+          "hanzi": "去",
+          "reading": "khứ",
+          "hint": "đi"
+        },
+        {
+          "hanzi": "上海",
+          "reading": "Thượng Hải"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-song-yeu",
+      "hanzi": "信号不好。",
+      "pinyin": "Xìnhào bù hǎo.",
+      "sandhi": [],
+      "meaning": "Sóng yếu quá.",
+      "hanviet": [
+        {
+          "hanzi": "信号",
+          "reading": "tín hiệu"
+        },
+        {
+          "hanzi": "不",
+          "reading": "bất"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-noi-to",
+      "hanzi": "请大声一点。",
+      "pinyin": "Qǐng dàshēng yīdiǎn.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Xin nói to lên một chút.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh"
+        },
+        {
+          "hanzi": "大声",
+          "reading": "đại thanh",
+          "hint": "to tiếng"
+        },
+        {
+          "hanzi": "一点",
+          "reading": "nhất điểm",
+          "hint": "một chút"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-khong-tien",
+      "hanzi": "我现在不方便。",
+      "pinyin": "Wǒ xiànzài bù fāngbiàn.",
+      "sandhi": [],
+      "meaning": "Giờ tôi không tiện nói.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "现在",
+          "reading": "hiện tại"
+        },
+        {
+          "hanzi": "不",
+          "reading": "bất"
+        },
+        {
+          "hanzi": "方便",
+          "reading": "phương tiện",
+          "hint": "tiện"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": "Dùng khi đang họp, đang lái xe hoặc chỗ đông người.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-goi-lai",
+      "hanzi": "我等一下再打。",
+      "pinyin": "Wǒ děng yīxià zài dǎ.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        },
+        {
+          "index": 2,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Lát nữa tôi gọi lại.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "等",
+          "reading": "đẳng",
+          "hint": "chờ"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ",
+          "hint": "một chút"
+        },
+        {
+          "hanzi": "再",
+          "reading": "tái",
+          "hint": "lại"
+        },
+        {
+          "hanzi": "打",
+          "reading": "đả",
+          "hint": "gọi (điện)"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l13-den-noi-bao",
+      "hanzi": "到了告诉我。",
+      "pinyin": "Dào le gàosu wǒ.",
+      "sandhi": [],
+      "meaning": "Đến nơi thì báo tôi nhé.",
+      "hanviet": [
+        {
+          "hanzi": "到",
+          "reading": "đáo",
+          "hint": "đến"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "告诉",
+          "reading": "cáo tố",
+          "hint": "báo"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        }
+      ],
+      "topic": "goi-dien",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Gọi cho Tiểu Lan",
+    "situation": "Mười giờ tối ở Sài Gòn. Bạn gọi bằng số mới nên Tiểu Lan chưa biết là ai.",
+    "roles": [
+      {
+        "id": "lan",
+        "name": "Tiểu Lan"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l13-d1",
+        "role": "lan",
+        "hanzi": "喂，你好！请问您是哪位？",
+        "pinyin": "Wéi, nǐ hǎo! Qǐngwèn nín shì nǎ wèi?",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "A lô, xin chào! Xin hỏi ai đấy ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l13-d2",
+        "role": "ban",
+        "hanzi": "你好，我是阿明。",
+        "pinyin": "Nǐ hǎo, wǒ shì Ā Míng.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chào bạn, tôi là A Minh.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l13-d3",
+        "role": "lan",
+        "hanzi": "阿明！你好吗？",
+        "pinyin": "Ā Míng! Nǐ hǎo ma?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "A Minh! Bạn khỏe không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l13-d4",
+        "role": "ban",
+        "hanzi": "很好！我有一个好消息。",
+        "pinyin": "Hěn hǎo! Wǒ yǒu yī gè hǎo xiāoxi.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Hén",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "Wó",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Khỏe lắm! Tôi có một tin vui.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l13-d5",
+        "role": "lan",
+        "hanzi": "什么好消息？",
+        "pinyin": "Shénme hǎo xiāoxi?",
+        "sandhi": [],
+        "meaning": "Tin vui gì thế?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l13-d6",
+        "role": "ban",
+        "hanzi": "我下个月去上海。",
+        "pinyin": "Wǒ xià gè yuè qù Shànghǎi.",
+        "sandhi": [],
+        "meaning": "Tháng sau tôi đi Thượng Hải.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l13-d7",
+        "role": "lan",
+        "hanzi": "太好了！到了告诉我。",
+        "pinyin": "Tài hǎo le! Dào le gàosu wǒ.",
+        "sandhi": [],
+        "meaning": "Tuyệt quá! Đến nơi thì báo tôi nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l13-d8",
+        "role": "ban",
+        "hanzi": "好的，下个月见！",
+        "pinyin": "Hǎo de, xià gè yuè jiàn!",
+        "sandhi": [],
+        "meaning": "Được, tháng sau gặp!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { usePlayer } from '../../app/usePlayer'
-import { toneOf } from '../../core/content/pinyin'
 import type { DrillSound } from '../../core/content/schema'
 import type { Question } from '../../core/practice/quiz'
 import { Button } from '../../ui/Button'
-import { Pinyin, TONE_NAMES, ToneContour } from '../../ui/Pinyin'
+import { Pinyin } from '../../ui/Pinyin'
 import { ExercisePage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { BigListenButton } from '../shared/BigListenButton'
 import { OptionButton, optionState } from '../shared/OptionButton'
+import { ToneOption } from './ToneOption'
 
 export type ToneQuizMode = 'thanh' | 'cap-am'
 
@@ -19,16 +19,6 @@ type Props = {
   questions: readonly Question<DrillSound>[]
   tipOf?: (sound: DrillSound) => string | undefined
   onDone: (correct: number) => void
-}
-
-function ToneOption({ sound }: { sound: DrillSound }) {
-  const tone = toneOf(sound.pinyin)
-  return (
-    <span className="flex items-center gap-4">
-      <ToneContour tone={tone} className="h-6 w-12" />
-      {TONE_NAMES[tone]}
-    </span>
-  )
 }
 
 export function ToneQuiz({ mode, title, closeTo, questions, tipOf, onDone }: Props) {

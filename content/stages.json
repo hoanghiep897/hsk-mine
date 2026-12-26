@@ -58,5 +58,51 @@
         "title": "Báo tiến độ, hỏi lại cho rõ"
       }
     ]
+  },
+  {
+    "id": "doi-song",
+    "title": "Đời sống",
+    "summary": "Khách sạn, đau ốm, bạn bè, sân bay",
+    "lessons": [
+      {
+        "id": "khach-san",
+        "title": "Khách sạn"
+      },
+      {
+        "id": "hieu-thuoc",
+        "title": "Đau ốm, mua thuốc"
+      },
+      {
+        "id": "ket-ban",
+        "title": "Sở thích, kết bạn"
+      },
+      {
+        "id": "san-bay",
+        "title": "Sân bay, chia tay"
+      }
+    ]
+  },
+  {
+    "id": "o-lai",
+    "title": "Ở lại Thượng Hải",
+    "summary": "Điện thoại, thuê nhà, nhận hàng, bữa cơm",
+    "lessons": [
+      {
+        "id": "goi-dien",
+        "title": "Gọi điện thoại"
+      },
+      {
+        "id": "thue-nha",
+        "title": "Thuê nhà"
+      },
+      {
+        "id": "giao-hang",
+        "title": "Đặt đồ, nhận hàng"
+      },
+      {
+        "id": "tham-nha",
+        "title": "Đến nhà bạn chơi"
+      }
+    ]
   }
 ]

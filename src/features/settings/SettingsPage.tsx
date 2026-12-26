@@ -3,6 +3,7 @@ import { usePlayer } from '../../app/usePlayer'
 import type { Settings } from '../../core/progress/backup'
 import { Button } from '../../ui/Button'
 import { TabPage } from '../../ui/Shell'
+import { Switch } from '../../ui/Switch'
 import { MissingVoiceNotice, PlayFailureNotice, useVoiceStatus } from '../shared/audioMessages'
 import { HanziToggle } from '../shared/HanziToggle'
 import { BackupSection } from './BackupSection'
@@ -63,6 +64,11 @@ export function SettingsPage() {
           </div>
           <div className="mt-3">
             <HanziToggle />
+            <Switch
+              label="Âm báo đúng, sai"
+              isOn={settings.sounds}
+              onToggle={() => updateSettings({ sounds: !settings.sounds })}
+            />
           </div>
         </fieldset>
         <VoiceSection />

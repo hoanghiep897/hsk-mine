@@ -1,0 +1,653 @@
+{
+  "id": "giao-hang",
+  "stage": "o-lai",
+  "order": 15,
+  "title": "Đặt đồ, nhận hàng",
+  "goal": "Đặt đồ ăn, chỉ chỗ giao và nói khi hàng bị sai, thiếu.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Tầng mấy: 楼",
+      "body": "Người Trung Quốc tính tầng trệt là tầng một. Nhà bạn ở “lầu hai” kiểu miền Nam thì nói 三楼.",
+      "examples": [
+        {
+          "hanzi": "二楼",
+          "pinyin": "èr lóu",
+          "sandhi": [],
+          "meaning": "tầng hai",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "三楼",
+          "pinyin": "sān lóu",
+          "sandhi": [],
+          "meaning": "tầng ba",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đến rồi: 到了",
+      "body": "到了 (dào le) là câu người giao hàng nói nhiều nhất. Nghe thấy là ra cửa.",
+      "examples": [
+        {
+          "hanzi": "到了",
+          "pinyin": "dào le",
+          "sandhi": [],
+          "meaning": "đến rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "外卖到了",
+          "pinyin": "wàimài dào le",
+          "sandhi": [],
+          "meaning": "đồ ăn đến rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l15-dat-do-an",
+      "hanzi": "我要点外卖。",
+      "pinyin": "Wǒ yào diǎn wàimài.",
+      "sandhi": [],
+      "meaning": "Tôi muốn đặt đồ ăn về.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm",
+          "hint": "gọi món"
+        },
+        {
+          "hanzi": "外卖",
+          "reading": "ngoại mại",
+          "hint": "đồ ăn giao tận nơi"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-dia-chi",
+      "hanzi": "这是我的地址。",
+      "pinyin": "Zhè shì wǒ de dìzhǐ.",
+      "sandhi": [],
+      "meaning": "Đây là địa chỉ của tôi.",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị",
+          "hint": "là"
+        },
+        {
+          "hanzi": "我的",
+          "reading": "ngã đích",
+          "hint": "của tôi"
+        },
+        {
+          "hanzi": "地址",
+          "reading": "địa chỉ"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": "Vừa nói vừa chìa địa chỉ trên điện thoại là chắc nhất.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-bao-lau-toi",
+      "hanzi": "多久能到？",
+      "pinyin": "Duōjiǔ néng dào?",
+      "sandhi": [],
+      "meaning": "Bao lâu thì tới?",
+      "hanviet": [
+        {
+          "hanzi": "多久",
+          "reading": "đa cửu",
+          "hint": "bao lâu"
+        },
+        {
+          "hanzi": "能",
+          "reading": "năng",
+          "hint": "có thể"
+        },
+        {
+          "hanzi": "到",
+          "reading": "đáo",
+          "hint": "đến"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-tang-ba",
+      "hanzi": "我住在三楼。",
+      "pinyin": "Wǒ zhù zài sān lóu.",
+      "sandhi": [],
+      "meaning": "Tôi ở tầng ba.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "住在",
+          "reading": "trú tại",
+          "hint": "ở tại"
+        },
+        {
+          "hanzi": "三楼",
+          "reading": "tam lâu",
+          "hint": "tầng ba"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": "Thay 三 bằng số tầng của bạn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-de-o-cua",
+      "hanzi": "请放在门口。",
+      "pinyin": "Qǐng fàng zài ménkǒu.",
+      "sandhi": [],
+      "meaning": "Cứ để ở cửa giúp tôi.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh"
+        },
+        {
+          "hanzi": "放在",
+          "reading": "phóng tại",
+          "hint": "đặt ở"
+        },
+        {
+          "hanzi": "门口",
+          "reading": "môn khẩu",
+          "hint": "cửa ra vào"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-xuong-ngay",
+      "hanzi": "我马上下来。",
+      "pinyin": "Wǒ mǎshàng xiàlái.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi xuống ngay.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "马上",
+          "reading": "mã thượng",
+          "hint": "ngay lập tức"
+        },
+        {
+          "hanzi": "下来",
+          "reading": "hạ lai",
+          "hint": "đi xuống"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": "马上 nghĩa đen là “trên lưng ngựa”: nhanh như lên ngựa đi luôn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Xem 下来 ở đây đọc xiàlái hay nên đọc nhẹ thành xiàlai."
+      }
+    },
+    {
+      "id": "l15-chua-nhan",
+      "hanzi": "我还没收到。",
+      "pinyin": "Wǒ hái méi shōudào.",
+      "sandhi": [],
+      "meaning": "Tôi vẫn chưa nhận được.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "还没",
+          "reading": "hoàn một",
+          "hint": "vẫn chưa"
+        },
+        {
+          "hanzi": "收到",
+          "reading": "thu đáo",
+          "hint": "nhận được"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-giao-nham",
+      "hanzi": "这不是我点的。",
+      "pinyin": "Zhè bù shì wǒ diǎn de.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "bú",
+          "rule": "bu-4"
+        },
+        {
+          "index": 3,
+          "spoken": "wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Cái này không phải món tôi gọi.",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "不是",
+          "reading": "bất thị",
+          "hint": "không phải"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm",
+          "hint": "gọi món"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-thieu-nuoc",
+      "hanzi": "少了一瓶水。",
+      "pinyin": "Shǎo le yī píng shuǐ.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Thiếu một chai nước.",
+      "hanviet": [
+        {
+          "hanzi": "少",
+          "reading": "thiểu",
+          "hint": "thiếu"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "一瓶",
+          "reading": "nhất bình",
+          "hint": "một chai"
+        },
+        {
+          "hanzi": "水",
+          "reading": "thủy"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": "Thay 一瓶水 bằng món bị thiếu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l15-doi-cai-khac",
+      "hanzi": "可以换一个吗？",
+      "pinyin": "Kěyǐ huàn yī gè ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Đổi cái khác được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "换",
+          "reading": "hoán",
+          "hint": "đổi"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "giao-hang",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Đồ ăn đến rồi",
+    "situation": "Chiều muộn, bạn vừa dọn xong đồ và đói lả. Điện thoại reo: người giao hàng gọi.",
+    "roles": [
+      {
+        "id": "giao-hang",
+        "name": "Người giao hàng"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l15-d1",
+        "role": "giao-hang",
+        "hanzi": "喂，你好！你的外卖到了。",
+        "pinyin": "Wéi, nǐ hǎo! Nǐ de wàimài dào le.",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "A lô, chào bạn! Đồ ăn của bạn đến rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l15-d2",
+        "role": "ban",
+        "hanzi": "你好，我住在三楼。",
+        "pinyin": "Nǐ hǎo, wǒ zhù zài sān lóu.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chào anh, tôi ở tầng ba.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l15-d3",
+        "role": "giao-hang",
+        "hanzi": "您可以下来吗？",
+        "pinyin": "Nín kěyǐ xiàlái ma?",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bạn xuống được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Xem 下来 ở đây đọc xiàlái hay nên đọc nhẹ thành xiàlai."
+        }
+      },
+      {
+        "id": "l15-d4",
+        "role": "ban",
+        "hanzi": "可以，我马上下来。",
+        "pinyin": "Kěyǐ, wǒ mǎshàng xiàlái.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ké",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Được, tôi xuống ngay.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Xem 下来 ở đây đọc xiàlái hay nên đọc nhẹ thành xiàlai."
+        }
+      },
+      {
+        "id": "l15-d5",
+        "role": "giao-hang",
+        "hanzi": "这是你的外卖。",
+        "pinyin": "Zhè shì nǐ de wàimài.",
+        "sandhi": [],
+        "meaning": "Đồ ăn của bạn đây.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l15-d6",
+        "role": "ban",
+        "hanzi": "不好意思，少了一瓶水。",
+        "pinyin": "Bù hǎoyìsi, shǎo le yī píng shuǐ.",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Xin lỗi, thiếu một chai nước.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l15-d7",
+        "role": "giao-hang",
+        "hanzi": "对不起！我马上给你。",
+        "pinyin": "Duìbuqǐ! Wǒ mǎshàng gěi nǐ.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "Wó",
+            "rule": "3-3"
+          },
+          {
+            "index": 6,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin lỗi! Tôi đưa bạn ngay.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l15-d8",
+        "role": "ban",
+        "hanzi": "没关系，谢谢你！",
+        "pinyin": "Méi guānxi, xièxie nǐ!",
+        "sandhi": [],
+        "meaning": "Không sao, cảm ơn anh!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

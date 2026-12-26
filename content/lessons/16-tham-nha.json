@@ -1,0 +1,603 @@
+{
+  "id": "tham-nha",
+  "stage": "o-lai",
+  "order": 16,
+  "title": "Đến nhà bạn chơi",
+  "goal": "Tặng quà, khen món ăn, nâng ly và xin phép ra về.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Khen với 真",
+      "body": "真 (zhēn) đứng trước lời khen thì thành “thật là”. Nói kéo dài một chút cho thật lòng.",
+      "examples": [
+        {
+          "hanzi": "真好",
+          "pinyin": "zhēn hǎo",
+          "sandhi": [],
+          "meaning": "thật là tốt",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "真漂亮",
+          "pinyin": "zhēn piàoliang",
+          "sandhi": [],
+          "meaning": "đẹp thật",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "No, và no rồi",
+      "body": "了 lại xuất hiện: ăn no rồi, muộn rồi, phải về rồi.",
+      "examples": [
+        {
+          "hanzi": "饱了",
+          "pinyin": "bǎo le",
+          "sandhi": [],
+          "meaning": "no rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "晚了",
+          "pinyin": "wǎn le",
+          "sandhi": [],
+          "meaning": "muộn rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l16-sinh-nhat",
+      "hanzi": "生日快乐！",
+      "pinyin": "Shēngrì kuàilè!",
+      "sandhi": [],
+      "meaning": "Chúc mừng sinh nhật!",
+      "hanviet": [
+        {
+          "hanzi": "生日",
+          "reading": "sinh nhật"
+        },
+        {
+          "hanzi": "快乐",
+          "reading": "khoái lạc",
+          "hint": "vui vẻ"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-tang-ban",
+      "hanzi": "这是送给你的。",
+      "pinyin": "Zhè shì sòng gěi nǐ de.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "géi",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Cái này tặng bạn.",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị",
+          "hint": "là"
+        },
+        {
+          "hanzi": "送给",
+          "reading": "tống cấp",
+          "hint": "tặng cho"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": "Đưa quà bằng hai tay. Người ta thường không mở quà ngay trước mặt khách.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-nha-dep",
+      "hanzi": "你家真漂亮！",
+      "pinyin": "Nǐ jiā zhēn piàoliang!",
+      "sandhi": [],
+      "meaning": "Nhà bạn đẹp thật!",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "家",
+          "reading": "gia",
+          "hint": "nhà"
+        },
+        {
+          "hanzi": "真",
+          "reading": "chân",
+          "hint": "thật"
+        },
+        {
+          "hanzi": "漂亮",
+          "reading": "phiêu lượng",
+          "hint": "đẹp"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-me-ban",
+      "hanzi": "这是你妈妈吗？",
+      "pinyin": "Zhè shì nǐ māma ma?",
+      "sandhi": [],
+      "meaning": "Đây là mẹ bạn à?",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị",
+          "hint": "là"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "妈妈",
+          "reading": "ma ma",
+          "hint": "mẹ"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-nau-ngon",
+      "hanzi": "您做的菜真好吃！",
+      "pinyin": "Nín zuò de cài zhēn hǎochī!",
+      "sandhi": [],
+      "meaning": "Món cô nấu ngon thật!",
+      "hanviet": [
+        {
+          "hanzi": "您",
+          "reading": "nâm"
+        },
+        {
+          "hanzi": "做",
+          "reading": "tố",
+          "hint": "làm"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "菜",
+          "reading": "thái",
+          "hint": "món ăn"
+        },
+        {
+          "hanzi": "真",
+          "reading": "chân",
+          "hint": "thật"
+        },
+        {
+          "hanzi": "好吃",
+          "reading": "hảo ngật",
+          "hint": "ngon"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-no-roi",
+      "hanzi": "我吃饱了。",
+      "pinyin": "Wǒ chī bǎo le.",
+      "sandhi": [],
+      "meaning": "Tôi no rồi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "吃",
+          "reading": "ngật",
+          "hint": "ăn"
+        },
+        {
+          "hanzi": "饱",
+          "reading": "bão",
+          "hint": "no"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": "Phải nói câu này vài lần, vì chủ nhà sẽ còn gắp thêm cho bạn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-can-ly",
+      "hanzi": "干杯！",
+      "pinyin": "Gānbēi!",
+      "sandhi": [],
+      "meaning": "Cạn ly!",
+      "hanviet": [
+        {
+          "hanzi": "干杯",
+          "reading": "can bôi",
+          "hint": "cạn ly"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-suc-khoe",
+      "hanzi": "祝您身体健康！",
+      "pinyin": "Zhù nín shēntǐ jiànkāng!",
+      "sandhi": [],
+      "meaning": "Chúc cô mạnh khỏe!",
+      "hanviet": [
+        {
+          "hanzi": "祝",
+          "reading": "chúc"
+        },
+        {
+          "hanzi": "您",
+          "reading": "nâm"
+        },
+        {
+          "hanzi": "身体",
+          "reading": "thân thể"
+        },
+        {
+          "hanzi": "健康",
+          "reading": "kiện khang",
+          "hint": "khỏe mạnh"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": "Hợp nhất khi chúc người lớn tuổi.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-phai-ve",
+      "hanzi": "我该走了。",
+      "pinyin": "Wǒ gāi zǒu le.",
+      "sandhi": [],
+      "meaning": "Tôi phải về rồi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "该",
+          "reading": "cai",
+          "hint": "nên"
+        },
+        {
+          "hanzi": "走",
+          "reading": "tẩu",
+          "hint": "đi"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l16-moi-viet-nam",
+      "hanzi": "欢迎来越南玩！",
+      "pinyin": "Huānyíng lái Yuènán wán!",
+      "sandhi": [],
+      "meaning": "Mời đến Việt Nam chơi nhé!",
+      "hanviet": [
+        {
+          "hanzi": "欢迎",
+          "reading": "hoan nghênh"
+        },
+        {
+          "hanzi": "来",
+          "reading": "lai",
+          "hint": "đến"
+        },
+        {
+          "hanzi": "越南",
+          "reading": "Việt Nam"
+        },
+        {
+          "hanzi": "玩",
+          "reading": "ngoạn",
+          "hint": "chơi"
+        }
+      ],
+      "topic": "tham-nha",
+      "stage": "o-lai",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Bữa cơm sinh nhật",
+    "situation": "Hôm nay sinh nhật Tiểu Lan. Bạn bấm chuông, trong nhà thơm mùi đồ ăn.",
+    "roles": [
+      {
+        "id": "lan",
+        "name": "Tiểu Lan"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l16-d1",
+        "role": "lan",
+        "hanzi": "欢迎欢迎！请进！",
+        "pinyin": "Huānyíng huānyíng! Qǐng jìn!",
+        "sandhi": [],
+        "meaning": "Hoan nghênh, hoan nghênh! Mời vào!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l16-d2",
+        "role": "ban",
+        "hanzi": "生日快乐！这是送给你的。",
+        "pinyin": "Shēngrì kuàilè! Zhè shì sòng gěi nǐ de.",
+        "sandhi": [
+          {
+            "index": 7,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chúc mừng sinh nhật! Cái này tặng bạn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l16-d3",
+        "role": "lan",
+        "hanzi": "谢谢！这是我妈妈。",
+        "pinyin": "Xièxie! Zhè shì wǒ māma.",
+        "sandhi": [],
+        "meaning": "Cảm ơn! Đây là mẹ tôi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l16-d4",
+        "role": "ban",
+        "hanzi": "您好！很高兴认识您。",
+        "pinyin": "Nín hǎo! Hěn gāoxìng rènshi nín.",
+        "sandhi": [],
+        "meaning": "Chào cô! Rất vui được gặp cô.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l16-d5",
+        "role": "lan",
+        "hanzi": "你多吃一点吧。",
+        "pinyin": "Nǐ duō chī yīdiǎn ba.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Bạn ăn thêm đi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l16-d6",
+        "role": "ban",
+        "hanzi": "谢谢，我吃饱了。真好吃！",
+        "pinyin": "Xièxie, wǒ chī bǎo le. Zhēn hǎochī!",
+        "sandhi": [],
+        "meaning": "Cảm ơn, tôi no rồi. Ngon thật!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l16-d7",
+        "role": "lan",
+        "hanzi": "来，干杯！",
+        "pinyin": "Lái, gānbēi!",
+        "sandhi": [],
+        "meaning": "Nào, cạn ly!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l16-d8",
+        "role": "ban",
+        "hanzi": "干杯！祝您身体健康！",
+        "pinyin": "Gānbēi! Zhù nín shēntǐ jiànkāng!",
+        "sandhi": [],
+        "meaning": "Cạn ly! Chúc cô mạnh khỏe!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

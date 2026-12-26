@@ -58,17 +58,23 @@ Phần nội dung chạy offline sau lần mở đầu tiên. Phần "Thử xem 
 | `npm run build` | Kiểm tra dữ liệu, kiểu TypeScript, rồi build |
 
 ## Thêm giọng đọc
-1. Đặt file vào `public/audio/`, ví dụ `public/audio/l01/xin-chao.mp3`.
-2. Trong `content/`, sửa `audio` của câu đó:
+1. Thu theo [bảng thu âm](docs/danh-sach-thu-am-va-kiem-tra.xlsx), đặt tên đúng như cột "Tên file".
+2. Chép vào `public/audio/`, giữ nguyên thư mục con, ví dụ `public/audio/l01/xin-chao.mp3`. File `.m4a` cũng được.
+3. Chạy lệnh sau. Lệnh tự gắn file vào mọi câu dùng nó, báo file sai tên và số file còn thiếu. Thu tới đâu chạy tới đó được.
 
-```json
-"audio": { "normal": "audio/l01/xin-chao.mp3", "slow": null }
+```bash
+npm run audio
 ```
 
-3. Chạy `npm run validate`. Thiếu file thì script báo lỗi.
-
-Không có bản `slow` thì app phát bản thường ở tốc độ 0,7. Không có `normal` thì app dùng giọng máy.
+Muốn có bản chậm riêng thì đặt thêm file có đuôi `-cham`, ví dụ `xin-chao-cham.mp3`.
+Danh sách tên file nằm ở `content/recordings.json`. Không có bản chậm thì app phát bản thường ở tốc độ 0,7. Câu chưa có file thì app dùng giọng máy.
 
 ## Thêm bài
-Tạo file mới trong `content/lessons/`, theo mẫu `01-chao-hoi.json`. `id` của bài phải có trong `content/stages.json`.
+1. Tạo file mới trong `content/lessons/`, theo mẫu `01-chao-hoi.json`. `id` của bài phải có trong `content/stages.json`.
+2. Thêm một tập tương ứng vào `content/story.json`: chia các câu của bài thành 3 chặng, viết lời mở và lời kết.
+3. Nên thêm vài tình huống cho các câu mới vào `content/situations.json`. Trong `alsoFits`, ghi mọi câu khác cũng hợp tình huống đó.
+4. Thêm một đoạn nghe cho bài vào `content/overheard.json`. Muốn có thêm câu để ghép thì thêm khung vào `content/patterns.json`.
+5. Thêm tên file thu âm của các câu mới vào `content/recordings.json`.
+6. Chạy `npm run validate`. Script báo lỗi nếu có câu chưa nằm trong chặng nào.
+
 Schema nằm ở `src/core/content/schema.ts`.

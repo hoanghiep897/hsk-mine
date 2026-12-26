@@ -15,14 +15,14 @@ type Props = {
 export function BigListenButton({ player, name, clip, isCompact = false }: Props) {
   const slowName = `${name}:cham`
   return (
-    <div className={`flex items-center justify-center gap-2 ${isCompact ? '' : 'flex-col'}`}>
+    <div className="flex items-center justify-center gap-2">
       <button
         type="button"
         onClick={() => void player.play(name, clip)}
-        className={`grid place-items-center rounded-full bg-brand text-on-brand transition-transform active:scale-95 ${isCompact ? 'size-14' : 'size-28'}`}
+        className={`grid place-items-center rounded-full bg-brand text-on-brand transition-transform active:scale-95 ${isCompact ? 'size-14' : 'size-20'}`}
         aria-label="Nghe lại"
       >
-        <Icon name="play" className={isCompact ? 'size-7' : 'size-12'} />
+        <Icon name="play" className={isCompact ? 'size-7' : 'size-10'} />
       </button>
       <Button variant="quiet" onClick={() => void player.play(slowName, clip, 'slow')}>
         Nghe chậm

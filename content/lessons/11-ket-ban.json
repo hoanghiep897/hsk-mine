@@ -1,0 +1,667 @@
+{
+  "id": "ket-ban",
+  "stage": "doi-song",
+  "order": 11,
+  "title": "Sở thích, kết bạn",
+  "goal": "Nói mình thích gì, rủ bạn đi chơi và giữ liên lạc.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Thích gì, nói 喜欢",
+      "body": "喜欢 (xǐhuan) đứng trước một vật hoặc một việc, giống hệt chữ “thích”.",
+      "examples": [
+        {
+          "hanzi": "喜欢音乐",
+          "pinyin": "xǐhuan yīnyuè",
+          "sandhi": [],
+          "meaning": "thích âm nhạc",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "喜欢旅游",
+          "pinyin": "xǐhuan lǚyóu",
+          "sandhi": [],
+          "meaning": "thích du lịch",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Rủ rê thì thêm 吧",
+      "body": "Thêm 吧 (ba) ở cuối câu, lời nói thành lời rủ nhẹ nhàng, như chữ “nhé”, “thôi”.",
+      "examples": [
+        {
+          "hanzi": "走吧",
+          "pinyin": "zǒu ba",
+          "sandhi": [],
+          "meaning": "đi thôi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "吃吧",
+          "pinyin": "chī ba",
+          "sandhi": [],
+          "meaning": "ăn đi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l11-thich-lam-gi",
+      "hanzi": "你喜欢做什么？",
+      "pinyin": "Nǐ xǐhuan zuò shénme?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ní",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Bạn thích làm gì?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "喜欢",
+          "reading": "hỉ hoan",
+          "hint": "thích"
+        },
+        {
+          "hanzi": "做",
+          "reading": "tố",
+          "hint": "làm"
+        },
+        {
+          "hanzi": "什么",
+          "reading": "thập ma"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-nghe-nhac",
+      "hanzi": "我喜欢听音乐。",
+      "pinyin": "Wǒ xǐhuan tīng yīnyuè.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi thích nghe nhạc.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "喜欢",
+          "reading": "hỉ hoan",
+          "hint": "thích"
+        },
+        {
+          "hanzi": "听",
+          "reading": "thính",
+          "hint": "nghe"
+        },
+        {
+          "hanzi": "音乐",
+          "reading": "âm nhạc"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": "Thay 听音乐 bằng sở thích của bạn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-cung-thich",
+      "hanzi": "我也喜欢。",
+      "pinyin": "Wǒ yě xǐhuan.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "yé",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi cũng thích.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "也",
+          "reading": "dã",
+          "hint": "cũng"
+        },
+        {
+          "hanzi": "喜欢",
+          "reading": "hỉ hoan",
+          "hint": "thích"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": "Câu ngắn mà giúp nói chuyện được lâu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l11-uong-ca-phe",
+      "hanzi": "你想喝咖啡吗？",
+      "pinyin": "Nǐ xiǎng hē kāfēi ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ní",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Bạn muốn uống cà phê không?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "喝",
+          "reading": "hát",
+          "hint": "uống"
+        },
+        {
+          "hanzi": "咖啡",
+          "reading": "ca phê"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-cuoi-tuan-ranh",
+      "hanzi": "你周末有空吗？",
+      "pinyin": "Nǐ zhōumò yǒu kòng ma?",
+      "sandhi": [],
+      "meaning": "Cuối tuần bạn rảnh không?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "周末",
+          "reading": "chu mạt",
+          "hint": "cuối tuần"
+        },
+        {
+          "hanzi": "有",
+          "reading": "hữu"
+        },
+        {
+          "hanzi": "空",
+          "reading": "khống",
+          "hint": "lúc rảnh"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": "空 ở đây đọc kòng, không phải kōng như trong 空调.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-cung-di",
+      "hanzi": "我们一起去吧。",
+      "pinyin": "Wǒmen yīqǐ qù ba.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Chúng ta cùng đi nhé.",
+      "hanviet": [
+        {
+          "hanzi": "我们",
+          "reading": "ngã môn"
+        },
+        {
+          "hanzi": "一起",
+          "reading": "nhất khởi",
+          "hint": "cùng nhau"
+        },
+        {
+          "hanzi": "去",
+          "reading": "khứ",
+          "hint": "đi"
+        },
+        {
+          "hanzi": "吧",
+          "reading": "ba"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-them-wechat",
+      "hanzi": "可以加你微信吗？",
+      "pinyin": "Kěyǐ jiā nǐ Wēixìn ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Thêm WeChat của bạn được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "加",
+          "reading": "gia",
+          "hint": "thêm"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "微信",
+          "reading": "vi tín",
+          "hint": "WeChat"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": "Người Trung Quốc dùng WeChat thay cho xin số điện thoại.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-troi-dep",
+      "hanzi": "今天天气很好。",
+      "pinyin": "Jīntiān tiānqì hěn hǎo.",
+      "sandhi": [
+        {
+          "index": 4,
+          "spoken": "hén",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Hôm nay trời rất đẹp.",
+      "hanviet": [
+        {
+          "hanzi": "今天",
+          "reading": "kim thiên"
+        },
+        {
+          "hanzi": "天气",
+          "reading": "thiên khí",
+          "hint": "thời tiết"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": "Câu mở chuyện dễ nhất với người mới quen.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-chup-anh",
+      "hanzi": "我们拍张照吧。",
+      "pinyin": "Wǒmen pāi zhāng zhào ba.",
+      "sandhi": [],
+      "meaning": "Chúng ta chụp một tấm nhé.",
+      "hanviet": [
+        {
+          "hanzi": "我们",
+          "reading": "ngã môn"
+        },
+        {
+          "hanzi": "拍",
+          "reading": "phách",
+          "hint": "chụp"
+        },
+        {
+          "hanzi": "张",
+          "reading": "trương",
+          "hint": "tấm"
+        },
+        {
+          "hanzi": "照",
+          "reading": "chiếu",
+          "hint": "ảnh"
+        },
+        {
+          "hanzi": "吧",
+          "reading": "ba"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l11-rat-vui",
+      "hanzi": "今天很开心！",
+      "pinyin": "Jīntiān hěn kāixīn!",
+      "sandhi": [],
+      "meaning": "Hôm nay vui quá!",
+      "hanviet": [
+        {
+          "hanzi": "今天",
+          "reading": "kim thiên"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "开心",
+          "reading": "khai tâm",
+          "hint": "vui"
+        }
+      ],
+      "topic": "ket-ban",
+      "stage": "doi-song",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Rủ nhau đi nghe nhạc",
+    "situation": "Bạn và Tiểu Lan ngồi bên cửa sổ quán cà phê, chuyện trò về sở thích.",
+    "roles": [
+      {
+        "id": "lan",
+        "name": "Tiểu Lan"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l11-d1",
+        "role": "lan",
+        "hanzi": "阿明，你喜欢做什么？",
+        "pinyin": "Ā Míng, nǐ xǐhuan zuò shénme?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Minh ơi, bạn thích làm gì?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l11-d2",
+        "role": "ban",
+        "hanzi": "我喜欢听音乐，你呢？",
+        "pinyin": "Wǒ xǐhuan tīng yīnyuè, nǐ ne?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tôi thích nghe nhạc, còn bạn?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l11-d3",
+        "role": "lan",
+        "hanzi": "我也喜欢！周末有音乐会，你有空吗？",
+        "pinyin": "Wǒ yě xǐhuan! Zhōumò yǒu yīnyuèhuì, nǐ yǒu kòng ma?",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "yé",
+            "rule": "3-3"
+          },
+          {
+            "index": 10,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tôi cũng thích! Cuối tuần có hòa nhạc, bạn rảnh không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l11-d4",
+        "role": "ban",
+        "hanzi": "有空，我们一起去吧。",
+        "pinyin": "Yǒu kòng, wǒmen yīqǐ qù ba.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Rảnh, chúng ta cùng đi nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l11-d5",
+        "role": "lan",
+        "hanzi": "太好了！六点见，好吗？",
+        "pinyin": "Tài hǎo le! Liù diǎn jiàn, hǎo ma?",
+        "sandhi": [],
+        "meaning": "Tuyệt quá! Sáu giờ gặp nhé?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l11-d6",
+        "role": "ban",
+        "hanzi": "好的。我们拍张照吧。",
+        "pinyin": "Hǎo de. Wǒmen pāi zhāng zhào ba.",
+        "sandhi": [],
+        "meaning": "Được. Chúng ta chụp một tấm nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l11-d7",
+        "role": "lan",
+        "hanzi": "好啊！一，二，三！",
+        "pinyin": "Hǎo a! Yī, èr, sān!",
+        "sandhi": [],
+        "meaning": "Được thôi! Một, hai, ba!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l11-d8",
+        "role": "ban",
+        "hanzi": "今天很开心！",
+        "pinyin": "Jīntiān hěn kāixīn!",
+        "sandhi": [],
+        "meaning": "Hôm nay vui quá!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 import { hanziOnly, splitPinyin, stripTone, toneOf } from './pinyin'
-import type { Lesson, Sandhi } from './schema'
+import type { Episode, Lesson, Sandhi, Situation } from './schema'
 
 export type Issue = { level: 'error' | 'warning'; where: string; message: string }
 
@@ -131,5 +131,36 @@ export function validateLesson(lesson: Lesson): Issue[] {
     ...(roleIds.includes(dialogue.learnerRole)
       ? []
       : [error(`${lesson.id}/dialogue`, `learnerRole "${dialogue.learnerRole}" không tồn tại`)]),
+  ]
+}
+
+/** Tình huống chỉ được trỏ tới câu có thật, và mỗi câu có nhiều nhất một tình huống. */
+export function validateSituations(situations: readonly Situation[], phraseIds: readonly string[]): Issue[] {
+  const known = new Set(phraseIds)
+  return [
+    ...situations.flatMap(({ phrase, alsoFits }) => [
+      ...[phrase, ...alsoFits]
+        .filter((id) => !known.has(id))
+        .map((id) => error(`situations/${phrase}`, `câu "${id}" không tồn tại`)),
+      ...(alsoFits.includes(phrase) ? [error(`situations/${phrase}`, 'alsoFits không được chứa chính câu đó')] : []),
+    ]),
+    ...findDuplicates(situations.map(({ phrase }) => phrase)).map((id) => error(`situations/${id}`, 'có hai tình huống')),
+  ]
+}
+
+/** Mỗi câu và mỗi mẹo của bài phải nằm trong đúng một chặng của tập truyện. */
+export function validateEpisode(lesson: Lesson, episode: Episode | undefined): Issue[] {
+  const where = `story/${lesson.id}`
+  if (!episode) return [error(where, 'bài chưa có cốt truyện trong story.json')]
+  const phrases = episode.legs.flatMap((leg) => leg.phrases)
+  const tips = episode.legs.flatMap((leg) => leg.tips)
+  const lessonPhrases = lesson.phrases.map((phrase) => phrase.id)
+  return [
+    ...lessonPhrases.filter((id) => !phrases.includes(id)).map((id) => error(where, `câu "${id}" chưa thuộc chặng nào`)),
+    ...phrases.filter((id) => !lessonPhrases.includes(id)).map((id) => error(where, `câu "${id}" không có trong bài`)),
+    ...findDuplicates(phrases).map((id) => error(where, `câu "${id}" nằm ở hai chặng`)),
+    ...lesson.intro.flatMap((_, index) => (tips.includes(index) ? [] : [error(where, `mẹo ${index} chưa thuộc chặng nào`)])),
+    ...tips.filter((index) => index >= lesson.intro.length).map((index) => error(where, `mẹo ${index} không có trong bài`)),
+    ...findDuplicates(tips.map(String)).map((index) => error(where, `mẹo ${index} nằm ở hai chặng`)),
   ]
 }

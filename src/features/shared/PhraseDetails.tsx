@@ -1,9 +1,11 @@
 import { useLearner } from '../../app/learner'
-import type { Phrase, Utterance } from '../../core/content/schema'
+import type { Phrase, Sandhi, Utterance } from '../../core/content/schema'
 import { Pinyin } from '../../ui/Pinyin'
 
+type Spoken = Pick<Utterance, 'hanzi' | 'pinyin' | 'meaning'> & { sandhi: readonly Sandhi[] }
+
 /** Pinyin to nhất, rồi nghĩa, rồi chữ Hán nhỏ (có thể tắt). */
-export function UtteranceView({ item, isPlaying, size }: { item: Utterance; isPlaying?: boolean; size?: 'lg' | 'md' }) {
+export function UtteranceView({ item, isPlaying, size }: { item: Spoken; isPlaying?: boolean; size?: 'lg' | 'md' }) {
   const { settings } = useLearner()
   return (
     <div>

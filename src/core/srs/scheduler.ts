@@ -75,6 +75,11 @@ function fromFsrs(base: Pick<ReviewCard, 'id' | 'phraseId' | 'direction'>, card:
   }
 }
 
+/** Vừa luyện xong thì chưa cần ôn ngay: hẹn sang sáng hôm sau. */
+export function nextMorning(now: Date): Date {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 4)
+}
+
 export function createCards(phraseIds: readonly string[], now: Date): ReviewCard[] {
   return phraseIds.flatMap((phraseId) =>
     DIRECTIONS.map((direction) =>
@@ -108,6 +113,30 @@ export function dueCards(cards: readonly ReviewCard[], now: Date): ReviewCard[] 
   return cards
     .filter((card) => card.due <= nowIso)
     .toSorted((a, b) => a.due.localeCompare(b.due) || a.direction.localeCompare(b.direction))
+}
+
+/** Mỗi lượt ôn ngắn vừa đủ làm một hơi, còn nhiều thẻ thì chia thành nhiều lượt. */
+export const REVIEW_ROUND = 20
+/** Thẻ nói đứng sau thẻ nghe của cùng câu vài thẻ, để không lộ đáp án ngay trước đó. */
+const LISTENING_LEAD = 3
+
+/** Một lượt ôn: xen kẽ thẻ nghe và thẻ nói, thẻ tới hạn lâu nhất trước. */
+export function reviewRound(cards: readonly ReviewCard[], now: Date): ReviewCard[] {
+  const due = dueCards(cards, now)
+  const listening = due.filter((card) => card.direction === 'nghe')
+  const speaking = due.filter((card) => card.direction === 'noi')
+  const later = listening.slice(LISTENING_LEAD)
+  const mixed = Array.from({ length: Math.max(later.length, speaking.length) }, (_, index) => [speaking[index], later[index]])
+  return [...listening.slice(0, LISTENING_LEAD), ...mixed.flat().filter(Boolean)].slice(0, REVIEW_ROUND)
+}
+
+/** Câu từng nhớ rồi lại quên khi ôn, quên nhiều nhất đứng trước. */
+export function forgottenPhraseIds(cards: readonly ReviewCard[]): string[] {
+  const lapses = cards.reduce<ReadonlyMap<string, number>>(
+    (counts, card) => (card.lapses === 0 ? counts : new Map([...counts, [card.phraseId, (counts.get(card.phraseId) ?? 0) + card.lapses]])),
+    new Map(),
+  )
+  return [...lapses].toSorted(([, a], [, b]) => b - a).map(([phraseId]) => phraseId)
 }
 
 export function shouldRepeatInSession(card: ReviewCard, now: Date): boolean {

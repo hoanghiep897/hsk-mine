@@ -1,7 +1,17 @@
 import { z } from 'zod'
 import type { Lesson, Stage } from '../content/schema'
 
-export const LESSON_PARTS = ['hoc', 'thanh', 'nghe', 'noi', 'hoi-thoai'] as const
+export const LEG_PARTS = ['chang-1', 'chang-2', 'chang-3'] as const
+export type LegPart = (typeof LEG_PARTS)[number]
+/** Đường chính của mỗi tập: ba chặng rồi tới đóng vai. */
+export const PATH_PARTS = [...LEG_PARTS, 'hoi-thoai'] as const
+export type PathPart = (typeof PATH_PARTS)[number]
+const EXTRA_PARTS = ['hoc', 'thanh', 'nghe', 'noi'] as const
+export type ExtraPart = (typeof EXTRA_PARTS)[number]
+/** Bản đầu của app chưa chia chặng: ai đã xong các phần này thì coi như xong ba chặng. */
+const LEGACY_PARTS: readonly LessonPart[] = ['hoc', 'nghe', 'noi']
+
+export const LESSON_PARTS = [...EXTRA_PARTS, ...PATH_PARTS] as const
 export const lessonPartSchema = z.enum(LESSON_PARTS)
 export type LessonPart = z.infer<typeof lessonPartSchema>
 
@@ -12,17 +22,24 @@ export type LessonProgress = Readonly<z.infer<typeof lessonProgressSchema>>
 
 type LessonShape = Pick<Lesson, 'id' | 'hasToneDrill'>
 
-export function partsOf(lesson: LessonShape): LessonPart[] {
-  return LESSON_PARTS.filter((part) => part !== 'thanh' || lesson.hasToneDrill)
+/** Các phần luyện thêm, không bắt buộc. */
+export function extraParts(lesson: LessonShape): ExtraPart[] {
+  return EXTRA_PARTS.filter((part) => part !== 'thanh' || lesson.hasToneDrill)
 }
 
 export function doneParts(progress: readonly LessonProgress[], lessonId: string): readonly LessonPart[] {
-  return progress.find((item) => item.lessonId === lessonId)?.done ?? []
+  const done = progress.find((item) => item.lessonId === lessonId)?.done ?? []
+  return LEGACY_PARTS.every((part) => done.includes(part)) ? [...new Set([...done, ...LEG_PARTS])] : done
 }
 
-export function isLessonDone(lesson: LessonShape, progress: readonly LessonProgress[]): boolean {
-  const done = doneParts(progress, lesson.id)
-  return partsOf(lesson).every((part) => done.includes(part))
+/** Phần kế tiếp trên đường chính. undefined nghĩa là đã xong tập này. */
+export function nextPathPart(lessonId: string, progress: readonly LessonProgress[]): PathPart | undefined {
+  const done = doneParts(progress, lessonId)
+  return PATH_PARTS.find((part) => !done.includes(part))
+}
+
+export function isLessonDone(lesson: Pick<LessonShape, 'id'>, progress: readonly LessonProgress[]): boolean {
+  return nextPathPart(lesson.id, progress) === undefined
 }
 
 export function withPartDone(current: LessonProgress | undefined, lessonId: string, part: LessonPart): LessonProgress {
@@ -67,4 +84,21 @@ export function currentStreak(days: readonly string[], now: Date): number {
   const count = (date: Date, total: number): number =>
     studied.has(dayKey(date)) ? count(previousDay(date), total + 1) : total
   return count(start, 0)
+}
+
+/** Chuỗi ngày học dài nhất từ trước tới nay. */
+export function longestStreak(days: readonly string[]): number {
+  const studied = new Set(days)
+  const noon = (day: string) => new Date(`${day}T12:00:00`)
+  const lengthEndingAt = (date: Date): number => (studied.has(dayKey(date)) ? 1 + lengthEndingAt(previousDay(date)) : 0)
+  return Math.max(0, ...days.map((day) => lengthEndingAt(noon(day))))
+}
+
+/** Bảy ngày của tuần này, bắt đầu từ thứ Hai. */
+export function weekDays(days: readonly string[], now: Date): { isStudied: boolean; isToday: boolean }[] {
+  const mondayOffset = (now.getDay() + 6) % 7
+  return Array.from({ length: 7 }, (_, index) => {
+    const key = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + index, 12))
+    return { isStudied: days.includes(key), isToday: index === mondayOffset }
+  })
 }

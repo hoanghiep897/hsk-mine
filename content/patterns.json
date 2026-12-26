@@ -1,0 +1,259 @@
+[
+  {
+    "id": "toi-la",
+    "phrase": "l01-toi-la-nguoi-viet",
+    "before": {"hanzi": "我是", "pinyin": "Wǒ shì", "sandhi": []},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Tôi là {}.",
+    "words": [
+      {"hanzi": "学生", "pinyin": "xuésheng", "meaning": "sinh viên"},
+      {"hanzi": "老师", "pinyin": "lǎoshī", "meaning": "giáo viên"},
+      {"hanzi": "工程师", "pinyin": "gōngchéngshī", "meaning": "kỹ sư"},
+      {"hanzi": "医生", "pinyin": "yīshēng", "meaning": "bác sĩ"},
+      {"hanzi": "会计", "pinyin": "kuàijì", "meaning": "kế toán"}
+    ]
+  },
+  {
+    "id": "hen-gap",
+    "phrase": "l03-gap-luc-tam-gio",
+    "before": {"hanzi": "我们", "pinyin": "Wǒmen", "sandhi": []},
+    "after": {"hanzi": "见。", "pinyin": "jiàn.", "sandhi": []},
+    "meaning": "{} chúng ta gặp nhau.",
+    "words": [
+      {"hanzi": "明天", "pinyin": "míngtiān", "meaning": "ngày mai"},
+      {"hanzi": "周末", "pinyin": "zhōumò", "meaning": "cuối tuần"},
+      {"hanzi": "下午", "pinyin": "xiàwǔ", "meaning": "buổi chiều"},
+      {"hanzi": "晚上", "pinyin": "wǎnshang", "meaning": "buổi tối"},
+      {"hanzi": "下周", "pinyin": "xiàzhōu", "meaning": "tuần sau"}
+    ]
+  },
+  {
+    "id": "toi-muon",
+    "phrase": "l04-mon-nay",
+    "before": {"hanzi": "我要", "pinyin": "Wǒ yào", "sandhi": []},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Tôi muốn {}.",
+    "words": [
+      {"hanzi": "咖啡", "pinyin": "kāfēi", "meaning": "cà phê"},
+      {"hanzi": "茶", "pinyin": "chá", "meaning": "trà"},
+      {"hanzi": "啤酒", "pinyin": "píjiǔ", "meaning": "bia"},
+      {"hanzi": "米饭", "pinyin": "mǐfàn", "meaning": "cơm trắng"},
+      {"hanzi": "鸡肉", "pinyin": "jīròu", "meaning": "thịt gà"},
+      {"hanzi": "面条", "pinyin": "miàntiáo", "meaning": "mì"}
+    ]
+  },
+  {
+    "id": "cho-toi-xin",
+    "phrase": "l04-thuc-don",
+    "before": {"hanzi": "请给我", "pinyin": "Qǐng gěi wǒ", "sandhi": [{"index": 1, "spoken": "géi", "rule": "3-3"}]},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Cho tôi xin {}.",
+    "words": [
+      {"hanzi": "筷子", "pinyin": "kuàizi", "meaning": "đũa"},
+      {"hanzi": "勺子", "pinyin": "sháozi", "meaning": "thìa"},
+      {"hanzi": "杯子", "pinyin": "bēizi", "meaning": "cốc"},
+      {"hanzi": "发票", "pinyin": "fāpiào", "meaning": "hóa đơn"},
+      {"hanzi": "毛巾", "pinyin": "máojīn", "meaning": "khăn"}
+    ]
+  },
+  {
+    "id": "khong-an",
+    "phrase": "l04-khong-an-thit-lon",
+    "before": {"hanzi": "我不吃", "pinyin": "Wǒ bù chī", "sandhi": []},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Tôi không ăn {}.",
+    "words": [
+      {"hanzi": "牛肉", "pinyin": "niúròu", "meaning": "thịt bò"},
+      {"hanzi": "海鲜", "pinyin": "hǎixiān", "meaning": "hải sản"},
+      {"hanzi": "鸡蛋", "pinyin": "jīdàn", "meaning": "trứng gà"},
+      {"hanzi": "香菜", "pinyin": "xiāngcài", "meaning": "rau mùi"}
+    ]
+  },
+  {
+    "id": "co-khong",
+    "phrase": "l05-mau-khac",
+    "before": {"hanzi": "有", "pinyin": "Yǒu", "sandhi": []},
+    "after": {"hanzi": "吗？", "pinyin": "ma?", "sandhi": []},
+    "meaning": "Có {} không?",
+    "words": [
+      {"hanzi": "热水", "pinyin": "rèshuǐ", "meaning": "nước nóng"},
+      {"hanzi": "冰水", "pinyin": "bīngshuǐ", "meaning": "nước đá"},
+      {"hanzi": "中号", "pinyin": "zhōnghào", "meaning": "cỡ vừa"},
+      {"hanzi": "袋子", "pinyin": "dàizi", "meaning": "túi"},
+      {"hanzi": "充电器", "pinyin": "chōngdiànqì", "meaning": "cục sạc"}
+    ]
+  },
+  {
+    "id": "o-dau",
+    "phrase": "l06-nha-ve-sinh",
+    "before": {"hanzi": "", "pinyin": "", "sandhi": []},
+    "after": {"hanzi": "在哪里？", "pinyin": "zài nǎlǐ?", "sandhi": [{"index": 1, "spoken": "ná", "rule": "3-3"}]},
+    "meaning": "{} ở đâu?",
+    "words": [
+      {"hanzi": "超市", "pinyin": "chāoshì", "meaning": "siêu thị"},
+      {"hanzi": "银行", "pinyin": "yínháng", "meaning": "ngân hàng"},
+      {"hanzi": "医院", "pinyin": "yīyuàn", "meaning": "bệnh viện"},
+      {"hanzi": "电梯", "pinyin": "diàntī", "meaning": "thang máy"},
+      {"hanzi": "出口", "pinyin": "chūkǒu", "meaning": "lối ra"}
+    ]
+  },
+  {
+    "id": "di-bao-nhieu-tien",
+    "phrase": "l06-di-san-bay",
+    "before": {"hanzi": "去", "pinyin": "Qù", "sandhi": []},
+    "after": {"hanzi": "多少钱？", "pinyin": "duōshao qián?", "sandhi": []},
+    "meaning": "Đi {} bao nhiêu tiền?",
+    "words": [
+      {"hanzi": "火车站", "pinyin": "huǒchēzhàn", "meaning": "ga tàu"},
+      {"hanzi": "市中心", "pinyin": "shì zhōngxīn", "meaning": "trung tâm thành phố"},
+      {"hanzi": "酒店", "pinyin": "jiǔdiàn", "meaning": "khách sạn"},
+      {"hanzi": "博物馆", "pinyin": "bówùguǎn", "meaning": "bảo tàng"}
+    ]
+  },
+  {
+    "id": "day-la",
+    "phrase": "l07-danh-thiep",
+    "before": {"hanzi": "这是我的", "pinyin": "Zhè shì wǒ de", "sandhi": []},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Đây là {} của tôi.",
+    "words": [
+      {"hanzi": "朋友", "pinyin": "péngyou", "meaning": "bạn"},
+      {"hanzi": "同事", "pinyin": "tóngshì", "meaning": "đồng nghiệp"},
+      {"hanzi": "座位", "pinyin": "zuòwèi", "meaning": "chỗ ngồi"},
+      {"hanzi": "手机", "pinyin": "shǒujī", "meaning": "điện thoại"}
+    ]
+  },
+  {
+    "id": "bi-hong",
+    "phrase": "l09-dieu-hoa-hong",
+    "before": {"hanzi": "", "pinyin": "", "sandhi": []},
+    "after": {"hanzi": "坏了。", "pinyin": "huài le.", "sandhi": []},
+    "meaning": "{} bị hỏng rồi.",
+    "words": [
+      {"hanzi": "电视", "pinyin": "diànshì", "meaning": "tivi"},
+      {"hanzi": "灯", "pinyin": "dēng", "meaning": "đèn"},
+      {"hanzi": "热水器", "pinyin": "rèshuǐqì", "meaning": "bình nóng lạnh"},
+      {"hanzi": "门锁", "pinyin": "ménsuǒ", "meaning": "khóa cửa"}
+    ]
+  },
+  {
+    "id": "dau-o-dau",
+    "phrase": "l10-dau-bung",
+    "before": {"hanzi": "我", "pinyin": "Wǒ", "sandhi": []},
+    "after": {"hanzi": "疼。", "pinyin": "téng.", "sandhi": []},
+    "meaning": "Tôi đau {}.",
+    "words": [
+      {"hanzi": "牙", "pinyin": "yá", "meaning": "răng"},
+      {"hanzi": "背", "pinyin": "bèi", "meaning": "lưng"},
+      {"hanzi": "胃", "pinyin": "wèi", "meaning": "dạ dày"},
+      {"hanzi": "喉咙", "pinyin": "hóulóng", "meaning": "họng"},
+      {"hanzi": "膝盖", "pinyin": "xīgài", "meaning": "đầu gối"}
+    ]
+  },
+  {
+    "id": "di-ung",
+    "phrase": "l10-di-ung",
+    "before": {"hanzi": "我对", "pinyin": "Wǒ duì", "sandhi": []},
+    "after": {"hanzi": "过敏。", "pinyin": "guòmǐn.", "sandhi": []},
+    "meaning": "Tôi dị ứng với {}.",
+    "words": [
+      {"hanzi": "虾", "pinyin": "xiā", "meaning": "tôm"},
+      {"hanzi": "牛奶", "pinyin": "niúnǎi", "meaning": "sữa bò"},
+      {"hanzi": "鸡蛋", "pinyin": "jīdàn", "meaning": "trứng gà"},
+      {"hanzi": "酒精", "pinyin": "jiǔjīng", "meaning": "cồn"}
+    ]
+  },
+  {
+    "id": "toi-thich",
+    "phrase": "l11-nghe-nhac",
+    "before": {"hanzi": "我喜欢", "pinyin": "Wǒ xǐhuan", "sandhi": [{"index": 0, "spoken": "Wó", "rule": "3-3"}]},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Tôi thích {}.",
+    "words": [
+      {"hanzi": "旅游", "pinyin": "lǚyóu", "meaning": "du lịch"},
+      {"hanzi": "跑步", "pinyin": "pǎobù", "meaning": "chạy bộ"},
+      {"hanzi": "做饭", "pinyin": "zuòfàn", "meaning": "nấu ăn"},
+      {"hanzi": "看书", "pinyin": "kàn shū", "meaning": "đọc sách"},
+      {"hanzi": "游泳", "pinyin": "yóuyǒng", "meaning": "bơi"},
+      {"hanzi": "拍照", "pinyin": "pāizhào", "meaning": "chụp ảnh"}
+    ]
+  },
+  {
+    "id": "tim-khong-thay",
+    "phrase": "l12-mat-ho-chieu",
+    "before": {"hanzi": "我找不到", "pinyin": "Wǒ zhǎobudào", "sandhi": [{"index": 0, "spoken": "Wó", "rule": "3-3"}]},
+    "after": {"hanzi": "了。", "pinyin": "le.", "sandhi": []},
+    "meaning": "Tôi không tìm thấy {}.",
+    "words": [
+      {"hanzi": "手机", "pinyin": "shǒujī", "meaning": "điện thoại"},
+      {"hanzi": "钱包", "pinyin": "qiánbāo", "meaning": "ví"},
+      {"hanzi": "钥匙", "pinyin": "yàoshi", "meaning": "chìa khóa"},
+      {"hanzi": "房卡", "pinyin": "fángkǎ", "meaning": "thẻ phòng"}
+    ]
+  },
+  {
+    "id": "thang-sau-di",
+    "phrase": "l13-thang-sau",
+    "before": {"hanzi": "我下个月去", "pinyin": "Wǒ xià gè yuè qù", "sandhi": []},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Tháng sau tôi đi {}.",
+    "words": [
+      {"hanzi": "北京", "pinyin": "Běijīng", "meaning": "Bắc Kinh"},
+      {"hanzi": "河内", "pinyin": "Hénèi", "meaning": "Hà Nội"},
+      {"hanzi": "广州", "pinyin": "Guǎngzhōu", "meaning": "Quảng Châu"},
+      {"hanzi": "香港", "pinyin": "Xiānggǎng", "meaning": "Hồng Kông"}
+    ]
+  },
+  {
+    "id": "co-gan",
+    "phrase": "l14-gan-tau",
+    "before": {"hanzi": "离", "pinyin": "Lí", "sandhi": []},
+    "after": {"hanzi": "近吗？", "pinyin": "jìn ma?", "sandhi": []},
+    "meaning": "Có gần {} không?",
+    "words": [
+      {"hanzi": "公司", "pinyin": "gōngsī", "meaning": "công ty"},
+      {"hanzi": "超市", "pinyin": "chāoshì", "meaning": "siêu thị"},
+      {"hanzi": "学校", "pinyin": "xuéxiào", "meaning": "trường học"},
+      {"hanzi": "医院", "pinyin": "yīyuàn", "meaning": "bệnh viện"},
+      {"hanzi": "公园", "pinyin": "gōngyuán", "meaning": "công viên"}
+    ]
+  },
+  {
+    "id": "thieu-mon",
+    "phrase": "l15-thieu-nuoc",
+    "before": {"hanzi": "少了", "pinyin": "Shǎo le", "sandhi": []},
+    "after": {"hanzi": "。", "pinyin": ".", "sandhi": []},
+    "meaning": "Thiếu {}.",
+    "words": [
+      {"hanzi": "筷子", "pinyin": "kuàizi", "meaning": "đũa"},
+      {"hanzi": "勺子", "pinyin": "sháozi", "meaning": "thìa"},
+      {"hanzi": "米饭", "pinyin": "mǐfàn", "meaning": "cơm"},
+      {"hanzi": "餐巾纸", "pinyin": "cānjīnzhǐ", "meaning": "giấy ăn"}
+    ]
+  },
+  {
+    "id": "ngon-that",
+    "phrase": "l16-nau-ngon",
+    "before": {"hanzi": "", "pinyin": "", "sandhi": []},
+    "after": {"hanzi": "真好吃！", "pinyin": "zhēn hǎochī!", "sandhi": []},
+    "meaning": "{} ngon thật!",
+    "words": [
+      {"hanzi": "饺子", "pinyin": "jiǎozi", "meaning": "sủi cảo"},
+      {"hanzi": "面条", "pinyin": "miàntiáo", "meaning": "mì"},
+      {"hanzi": "火锅", "pinyin": "huǒguō", "meaning": "lẩu"},
+      {"hanzi": "包子", "pinyin": "bāozi", "meaning": "bánh bao"}
+    ]
+  },
+  {
+    "id": "chuc-ban",
+    "phrase": "l16-suc-khoe",
+    "before": {"hanzi": "祝您", "pinyin": "Zhù nín", "sandhi": []},
+    "after": {"hanzi": "！", "pinyin": "!", "sandhi": []},
+    "meaning": "Chúc cô {}!",
+    "words": [
+      {"hanzi": "工作顺利", "pinyin": "gōngzuò shùnlì", "meaning": "công việc thuận lợi"},
+      {"hanzi": "旅途愉快", "pinyin": "lǚtú yúkuài", "meaning": "chuyến đi vui vẻ"},
+      {"hanzi": "万事如意", "pinyin": "wànshì rúyì", "meaning": "vạn sự như ý"}
+    ]
+  }
+]

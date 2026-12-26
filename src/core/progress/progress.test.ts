@@ -1,16 +1,25 @@
 import { describe, expect, test } from 'vitest'
 import { createCards } from '../srs/scheduler'
 import { DEFAULT_SETTINGS, parseBackup, serializeBackup, type Snapshot } from './backup'
-import { currentStreak, dayKey, isLessonDone, partsOf, stageProgress, todayLesson, withPartDone } from './progress'
+import { currentStreak, dayKey, extraParts, isLessonDone, nextPathPart, PATH_PARTS, stageProgress, todayLesson, weekDays, withPartDone } from './progress'
 
 const a = { id: 'a', hasToneDrill: true }
 const b = { id: 'b', hasToneDrill: false }
-const doneAll = (lesson: typeof a) => ({ lessonId: lesson.id, done: partsOf(lesson) })
+const doneAll = (lesson: typeof a) => ({ lessonId: lesson.id, done: [...PATH_PARTS] })
 
 describe('tiến độ bài', () => {
-  test('bài có luyện thanh gồm 5 phần, không thì 4', () => {
-    expect(partsOf(a)).toHaveLength(5)
-    expect(partsOf(b)).not.toContain('thanh')
+  test('chỉ bài có luyện thanh mới có phần luyện thêm về thanh', () => {
+    expect(extraParts(a)).toContain('thanh')
+    expect(extraParts(b)).not.toContain('thanh')
+  })
+  test('đi qua ba chặng rồi tới đóng vai', () => {
+    expect(nextPathPart('a', [])).toBe('chang-1')
+    expect(nextPathPart('a', [{ lessonId: 'a', done: ['chang-1', 'chang-2', 'chang-3'] }])).toBe('hoi-thoai')
+    expect(nextPathPart('a', [doneAll(a)])).toBeUndefined()
+  })
+  test('tiến độ của bản cũ được tính là đã xong ba chặng', () => {
+    expect(nextPathPart('a', [{ lessonId: 'a', done: ['hoc', 'nghe', 'noi'] }])).toBe('hoi-thoai')
+    expect(nextPathPart('a', [{ lessonId: 'a', done: ['hoc', 'nghe'] }])).toBe('chang-1')
   })
   test('withPartDone không ghi trùng', () => {
     const once = withPartDone(undefined, 'a', 'nghe')
@@ -41,6 +50,13 @@ describe('currentStreak', () => {
   test('dayKey dùng giờ địa phương', () => expect(dayKey(now)).toBe('2026-03-01'))
 })
 
+test('weekDays bắt đầu từ thứ Hai, đánh dấu hôm nay', () => {
+  // 01/03/2026 là Chủ nhật.
+  const week = weekDays(['2026-02-23', '2026-03-01', '2026-03-02'], new Date(2026, 2, 1, 9))
+  expect(week.map((day) => day.isStudied)).toEqual([true, false, false, false, false, false, true])
+  expect(week.findIndex((day) => day.isToday)).toBe(6)
+})
+
 describe('sao lưu', () => {
   const now = new Date('2026-01-01T00:00:00.000Z')
   const data: Snapshot = {
@@ -48,6 +64,13 @@ describe('sao lưu', () => {
   }
   test('xuất rồi nhập ra đúng dữ liệu cũ', () => {
     expect(parseBackup(serializeBackup(data, now))).toEqual({ ok: true, data, exportedAt: now.toISOString() })
+  })
+  test('đọc được file sao lưu cũ, chưa có mục âm báo và kỷ lục', () => {
+    const old = JSON.parse(serializeBackup(data, now))
+    old.data.settings = { theme: 'dark', showHanzi: false }
+    expect(parseBackup(JSON.stringify(old))).toMatchObject({
+      ok: true, data: { settings: { theme: 'dark', showHanzi: false, sounds: true, bestSprint: 0, today: null } },
+    })
   })
   test.each([
     ['không phải JSON', 'abc', 'không phải JSON'],
