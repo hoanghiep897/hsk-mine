@@ -6,6 +6,7 @@ import { TabPage } from '../../ui/Shell'
 import { Switch } from '../../ui/Switch'
 import { MissingVoiceNotice, PlayFailureNotice, useVoiceStatus } from '../shared/audioMessages'
 import { HanziToggle } from '../shared/HanziToggle'
+import { InstallGuide, useInstallWay } from '../shared/InstallGuide'
 import { BackupSection } from './BackupSection'
 
 const THEMES: readonly { value: Settings['theme']; label: string }[] = [
@@ -32,6 +33,17 @@ function VoiceSection() {
         </>
       )}
       {(voice?.status === 'missing' || voice?.status === 'unsupported') && <MissingVoiceNotice status={voice.status} />}
+    </section>
+  )
+}
+
+function InstallSection() {
+  const way = useInstallWay()
+  if (way === 'da-cai') return null
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xl font-bold">Cài app vào máy</h2>
+      <InstallGuide way={way} />
     </section>
   )
 }
@@ -72,6 +84,7 @@ export function SettingsPage() {
           </div>
         </fieldset>
         <VoiceSection />
+        <InstallSection />
         <BackupSection />
       </div>
     </TabPage>

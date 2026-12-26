@@ -14,6 +14,7 @@ import { PlayFailureNotice } from '../shared/audioMessages'
 import { scoreRemark } from '../shared/GameScreen'
 import { learnedPhrases } from '../shared/learned'
 import { PhraseRow } from '../shared/PhraseRow'
+import { PlayAllButton } from '../shared/PlayAllButton'
 import { OverheardSession } from './OverheardSession'
 import { ShadowSession } from './ShadowSession'
 
@@ -47,8 +48,9 @@ function Transcript({ item, correct, onSpeak, onBack }: TranscriptProps) {
       </h2>
       <p className="mt-1 text-xl">{scoreRemark(correct, item.questions.length)}</p>
       <h3 className="mt-6 text-xl font-bold">Họ đã nói</h3>
+      <PlayAllButton player={player} lines={item.lines} />
       <PlayFailureNotice failure={player.failure} />
-      <ol className="mt-1">
+      <ol className="mt-3">
         {item.lines.map((line) => (
           <li key={line.id} className="border-t border-line pt-3">
             <span className="text-base text-muted">{nameOf(line.speaker)}</span>

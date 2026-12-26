@@ -7,7 +7,9 @@ import { Button, ButtonLink } from '../../ui/Button'
 import { Scene } from '../../ui/Scene'
 import { ExercisePage } from '../../ui/Shell'
 import { lessonPath } from '../shared/lessonParts'
+import { PlayFailureNotice } from '../shared/audioMessages'
 import { PhraseRow } from '../shared/PhraseRow'
+import { PlayAllButton } from '../shared/PlayAllButton'
 
 /** Kết tập: kể chuyện gì vừa xảy ra, rồi nhá hàng tập sau. */
 type Props = { lesson: Lesson; episode: Episode; swapLabel: string; onSwap: () => void }
@@ -48,8 +50,10 @@ export function DialogueDone({ lesson, episode, swapLabel, onSwap }: Props) {
       <Button variant="secondary" className="mt-6 w-full" onClick={onSwap}>
         {swapLabel}
       </Button>
-      <h3 className="mt-7 text-xl font-bold">Nghe lại cả đoạn</h3>
-      <ul className="mt-2 divide-y divide-line border-y border-line">
+      <h3 className="mt-7 text-xl font-bold">Nghe lại</h3>
+      <PlayFailureNotice failure={player.failure} />
+      <PlayAllButton player={player} lines={lesson.dialogue.lines} />
+      <ul className="mt-3 divide-y divide-line border-y border-line">
         {lesson.dialogue.lines.map((line) => (
           <PhraseRow key={line.id} phrase={line} player={player} />
         ))}

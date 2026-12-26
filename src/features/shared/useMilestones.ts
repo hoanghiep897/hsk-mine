@@ -6,7 +6,7 @@ import { isLessonDone } from '../../core/progress/progress'
 import { learnedPhrases } from './learned'
 
 export function useMilestones(): Milestone[] {
-  const { cards, days, lessons: progress, settings } = useLearner()
+  const { cards, days, openedAt, lessons: progress, settings } = useLearner()
   return useMemo(
     () =>
       milestones({
@@ -14,7 +14,8 @@ export function useMilestones(): Milestone[] {
         days,
         episodes: lessons.filter((lesson) => isLessonDone(lesson, progress)).length,
         bestSprint: settings.bestSprint,
+        now: openedAt,
       }),
-    [cards, days, progress, settings.bestSprint],
+    [cards, days, openedAt, progress, settings.bestSprint],
   )
 }

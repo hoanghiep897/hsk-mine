@@ -1,10 +1,9 @@
 import { usePlayer } from '../../app/usePlayer'
-import type { Phrase } from '../../core/content/schema'
 import { PlayFailureNotice } from './audioMessages'
-import { PhraseRow } from './PhraseRow'
+import { PhraseRow, type RowPhrase } from './PhraseRow'
 
 /** Nghe lại các câu vừa quên hoặc chọn sai, lúc còn nhớ là mình sai. */
-export function MissedPhrases({ title, phrases }: { title: string; phrases: readonly Phrase[] }) {
+export function MissedPhrases({ title, phrases }: { title: string; phrases: readonly RowPhrase[] }) {
   const player = usePlayer()
   if (phrases.length === 0) return null
   return (

@@ -8,7 +8,7 @@ import { PlayFailureNotice } from '../shared/audioMessages'
 import { FORGOTTEN_ONLY } from '../practice/NonstopPage'
 import { forgottenPhrases, learnedPhrases, TOTAL_PHRASES } from '../shared/learned'
 import { PhraseRow } from '../shared/PhraseRow'
-import { findPhrases, type Entry } from './findPhrases'
+import { findPhrases, type Entry, type EntryGroup } from './findPhrases'
 import { ShowCard } from './ShowCard'
 
 /** Nhiều hơn thế này thì danh sách dài quá, phần còn lại vẫn có trong lượt nghe. */
@@ -41,6 +41,30 @@ function EntryList({ entries, player, className }: { entries: readonly Entry[]; 
   )
 }
 
+/** Đang tìm thì hiện hết. Chưa tìm thì gập theo chủ đề, để kéo tới đúng chỗ cần mà không phải lướt cả sổ. */
+function PhraseGroup({ group: { title, entries }, player, isFolded }: { group: EntryGroup; player: Player; isFolded: boolean }) {
+  if (!isFolded) {
+    return (
+      <section className="mt-5">
+        <h2 className="text-xl font-bold">{title}</h2>
+        <EntryList entries={entries} player={player} className="mt-1 border-y border-line" />
+      </section>
+    )
+  }
+  return (
+    <details className="group border-b border-line">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+        <span role="heading" aria-level={2} className="flex-1 text-xl font-bold">
+          {title}
+        </span>
+        <span className="text-base text-muted">{entries.length} câu</span>
+        <Icon name="next" className="size-5 text-muted transition-transform group-open:rotate-90" />
+      </summary>
+      <EntryList entries={entries} player={player} className="border-t border-line" />
+    </details>
+  )
+}
+
 /** Tra nhanh khi cần nói ngay: tìm bằng tiếng Việt không dấu cũng được. Có cả câu chưa học. */
 export function PhrasebookPage() {
   const { cards } = useLearner()
@@ -53,7 +77,7 @@ export function PhrasebookPage() {
     <TabPage>
       <h1 className="text-4xl font-bold">Sổ câu</h1>
       <p className="mt-1">
-        Đã học {learnedCount}/{TOTAL_PHRASES} câu. Cần câu nào thì tìm rồi chạm để nghe.
+        Đã học {learnedCount}/{TOTAL_PHRASES} câu. Tìm câu cần nói, hoặc mở một chủ đề.
       </p>
       <label className="sticky top-0 z-10 -mx-5 mt-4 block bg-page px-5 py-2">
         <span className="sr-only">Tìm câu</span>
@@ -78,11 +102,8 @@ export function PhrasebookPage() {
           </ButtonLink>
         </section>
       )}
-      {groups.map(({ title, entries }) => (
-        <section key={title} className="mt-5">
-          <h2 className="text-xl font-bold">{title}</h2>
-          <EntryList entries={entries} player={player} className="mt-1 border-y border-line" />
-        </section>
+      {groups.map((group) => (
+        <PhraseGroup key={group.title} group={group} player={player} isFolded={query.trim() === ''} />
       ))}
       {groups.length === 0 && <p className="mt-6 text-xl">Không có câu nào khớp. Thử một từ ngắn hơn.</p>}
     </TabPage>

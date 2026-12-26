@@ -40,8 +40,9 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
 - Ôn tập: bấm nhầm mức nhớ thì có nút "Sửa lại" ở thẻ kế tiếp, hoặc ở màn kết quả nếu là thẻ cuối. Xong lượt thì hiện các câu vừa quên để nghe lại.
 - Dùng máy tính thì có phím tắt: số để chọn, Enter để đi tiếp, N để nghe. Gợi ý phím chỉ hiện khi dùng chuột.
 - Sao thưởng dựa trên số lần chọn sai, không phải điểm phát âm.
+- Đóng vai dở cũng được giữ 7 ngày, mở lại thì có nút "Nói tiếp từ câu…".
 - Hội thoại có hai cách: chọn câu trả lời, hoặc tự nói không gợi ý. Đóng xong một lần thì có thể đổi vai với người kia.
-- Mục Sổ câu: tìm câu, gõ không dấu, sai thứ tự từ, hoặc gõ tên bài cũng được. Khi tìm thì có cả câu ghép từ khung.
+- Mục Sổ câu: gập theo chủ đề; tìm câu, gõ không dấu, sai thứ tự từ, hoặc gõ tên bài cũng được. Khi tìm thì có cả câu ghép từ khung.
   Chạm một câu thì nghe được bản chậm, và "Đưa họ xem" hiện chữ Hán thật to cho người đối diện đọc.
 - Thử thách 60 giây và Bạn nói gì đây: chơi xong thì hiện các câu đã chọn sai để nghe lại.
 - Hình vẽ bằng SVG trong mã, âm báo tạo bằng WebAudio, nên không cần tải thêm file và chạy được offline.
@@ -57,14 +58,20 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
   Xem lời thoại xong thì có thể **Nói đuổi**: app đọc một câu, chừa một khoảng lặng dài hơn câu đó để người học nói lại, rồi tự sang câu sau. Không ghi âm, không chấm điểm.
 - **Câu hay quên:** câu từng nhớ rồi quên khi ôn được đưa lên đầu Sổ câu và nghe liên tục riêng được.
 - **Nghe số, giá, giờ:** số sinh ngẫu nhiên trong `src/core/practice/numbers.ts`, nên phần này luôn dùng giọng máy.
+  "Nghe giá khó hơn" là giá ba chữ số, tránh những số mà cách đọc 一 không thống nhất.
 - **Thử thách 60 giây**, **Nghe liên tục** (giữ màn hình sáng khi đang phát), **Luyện thanh**.
 
 ## Giữ thói quen mỗi ngày
 - Thẻ "Hôm nay" có tối đa ba việc: học một chặng, ôn thẻ, chơi một trò (app chọn sẵn, đổi theo ngày).
   Chỉ hiện việc làm được. Đủ việc rồi thì gợi ý chặng kế tiếp và hai trò khác cho người còn thời gian.
+- Nghỉ từ 5 ngày trở lên mà có thẻ tới hạn thì trang chủ mời ôn trước. Mốc "ngày liền" kế tiếp đếm từ chuỗi hiện tại,
+  mốc đã đạt thì giữ mãi.
+- Từ ngày học thứ hai, trang chủ mời thêm app vào màn hình chính (chỉ trên điện thoại, hoặc khi trình duyệt cho cài bằng nút).
+  Cách cài luôn có trong Cài đặt.
+- iPhone xuất file sao lưu bằng bảng chia sẻ, vì app trên màn hình chính không tải file xuống như thường được.
 - Cứ 7 ngày học chưa sao lưu thì trang chủ nhắc xuất file, bấm "Để sau" thì 3 ngày học nữa nhắc lại.
 - Danh sách tập gập theo từng phần, chỉ mở sẵn phần đang học. Đủ rồi thì app bảo nghỉ.
-  Việc đã xong lưu ở `settings.today`, sang ngày mới thì tính lại.
+  Việc đã xong lưu ở `settings.today`, sang ngày mới thì tính lại, kể cả khi app vẫn mở từ hôm trước.
 - Album: mỗi tập xong là một tấm bưu thiếp có màu. Cột mốc tính thẳng từ tiến độ, không lưu riêng.
   Vừa đạt mốc thì app báo ngay ở đầu màn hình.
 

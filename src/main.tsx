@@ -26,13 +26,15 @@ async function openProgress(): Promise<{ store: ProgressStore | null; initial: S
 const root = document.getElementById('root')
 if (!root) throw new Error('Thiếu phần tử #root')
 
+// Tạo trước khi chờ dữ liệu, để không lỡ lời mời cài app của trình duyệt.
+const services = createWebServices()
 const { store, initial } = await openProgress()
 // Xin trình duyệt đừng tự xóa dữ liệu. Bị từ chối cũng không ảnh hưởng việc học.
 void navigator.storage?.persist?.().catch((cause: unknown) => console.warn('Không xin được lưu lâu dài', cause))
 
 createRoot(root).render(
   <StrictMode>
-    <ServicesContext value={createWebServices()}>
+    <ServicesContext value={services}>
       <LearnerProvider initial={initial} store={store}>
         <UpdateBanner />
         <App />

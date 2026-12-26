@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { usePlayer } from '../../app/usePlayer'
+import { useSoundEffect } from '../../app/useEffects'
 import type { DrillSound } from '../../core/content/schema'
 import type { Question } from '../../core/practice/quiz'
 import { Button } from '../../ui/Button'
@@ -23,6 +24,7 @@ type Props = {
 
 export function ToneQuiz({ mode, title, closeTo, questions, tipOf, onDone }: Props) {
   const player = usePlayer()
+  const playEffect = useSoundEffect()
   const { play } = player
   const [index, setIndex] = useState(0)
   const [chosen, setChosen] = useState<DrillSound | null>(null)
@@ -35,12 +37,14 @@ export function ToneQuiz({ mode, title, closeTo, questions, tipOf, onDone }: Pro
 
   const choose = (option: DrillSound) => {
     setChosen(option)
+    playEffect(option === target ? 'dung' : 'sai')
     if (option === target) setCorrect(correct + 1)
   }
   const next = () => {
     if (index === questions.length - 1) return onDone(correct)
     setChosen(null)
     setIndex(index + 1)
+    scrollTo(0, 0)
   }
 
   return (

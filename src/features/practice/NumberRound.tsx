@@ -14,10 +14,11 @@ import { Keypad } from './Keypad'
 const PROMPTS: Readonly<Record<NumberKind, string>> = {
   so: 'Số mấy? Gõ số bạn nghe được.',
   gia: 'Bao nhiêu tệ? Gõ số tiền.',
+  'gia-lon': 'Bao nhiêu tệ? Gõ số tiền.',
   gio: 'Mấy giờ?',
 }
 
-type Props = { kind: NumberKind; title: string; questions: readonly NumberQuestion[]; onDone: (correct: number) => void }
+type Props = { kind: NumberKind; title: string; questions: readonly NumberQuestion[]; onDone: (missed: readonly SpokenNumber[]) => void }
 
 function Answer({ target, isPlaying }: { target: SpokenNumber; isPlaying: boolean }) {
   return (
@@ -40,7 +41,7 @@ export function NumberRound({ kind, title, questions, onDone }: Props) {
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
   const [given, setGiven] = useState<string | null>(null)
-  const [correct, setCorrect] = useState(0)
+  const [missed, setMissed] = useState<readonly SpokenNumber[]>([])
   const { target, options } = questions[index]
   const name = `so-${index}`
   const isCorrect = given === target.answer
@@ -50,12 +51,12 @@ export function NumberRound({ kind, title, questions, onDone }: Props) {
   const submit = (answer: string) => {
     const isRight = answer === target.answer
     setGiven(answer)
-    if (isRight) setCorrect(correct + 1)
+    if (!isRight) setMissed([...missed, target])
     playEffect(isRight ? 'dung' : 'sai')
     if (!isRight) void play(name, target)
   }
   const next = () => {
-    if (index === questions.length - 1) return onDone(correct)
+    if (index === questions.length - 1) return onDone(missed)
     setGiven(null)
     setTyped('')
     setIndex(index + 1)

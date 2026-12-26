@@ -138,7 +138,7 @@ describe('ProgressStore', () => {
     await store.addCards(createCards(['cu'], now))
     const next = {
       cards: createCards(['moi'], now), lessons: [{ lessonId: 'x', done: ['hoc' as const] }], days: ['2026-01-02'],
-      settings: { theme: 'dark' as const, showHanzi: false, sounds: false, bestSprint: 7, savedDays: 3, heard: ['chao-hoi'], today: { day: '2026-01-05', done: ['chang' as const] } },
+      settings: { theme: 'dark' as const, showHanzi: false, sounds: false, bestSprint: 7, savedDays: 3, isInstallHidden: true, heard: ['chao-hoi'], today: { day: '2026-01-05', done: ['chang' as const] } },
     }
     await store.replaceAll(next)
     expect(await store.load()).toEqual(next)

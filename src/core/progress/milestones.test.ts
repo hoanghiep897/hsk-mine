@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { milestones, newlyReached, visibleMilestones, nearestMilestone } from './milestones'
 import { longestStreak } from './progress'
 
-const none = { learned: 0, days: [], episodes: 0, bestSprint: 0 }
+const none = { learned: 0, days: [], episodes: 0, bestSprint: 0, now: new Date(2026, 2, 5, 12) }
 
 test('chuỗi dài nhất vẫn được giữ sau khi nghỉ, kể cả qua tháng', () => {
   expect(longestStreak(['2026-02-27', '2026-02-28', '2026-03-01', '2026-03-05'])).toBe(3)
@@ -30,4 +30,11 @@ test('mỗi loại chỉ hiện mốc đã đạt và một mốc kế tiếp', 
 
 test('người mới chưa có mốc nào để gợi ý', () => {
   expect(nearestMilestone(milestones(none))).toBeUndefined()
+})
+
+test('đứt chuỗi rồi thì mốc ngày liền kế tiếp đếm lại từ chuỗi hiện tại, mốc đã đạt vẫn giữ', () => {
+  const days = ['2026-02-01', '2026-02-02', '2026-02-03', '2026-02-04', '2026-03-05']
+  const items = milestones({ ...none, days })
+  expect(items.find((item) => item.id === 'ngay-3')?.isReached).toBe(true)
+  expect(items.find((item) => item.id === 'ngay-7')).toMatchObject({ value: 1, isReached: false })
 })

@@ -5,8 +5,11 @@ import { dayKey, LEG_PARTS, withPartDone, type LessonPart } from '../core/progre
 import { withTaskDone, type DailyTask } from '../core/progress/today'
 import { answerCard, createCards, nextMorning, type Answer, type ReviewCard } from '../core/srs/scheduler'
 import type { ProgressStore } from '../platform/storage/progressStore'
+import { useNow } from './useNow'
 
 type Learner = Snapshot & {
+  /** Lúc mở app hoặc gần nhất quay lại app. Đổi thì các màn tính lại thẻ tới hạn và việc hôm nay. */
+  openedAt: Date
   /** Có giá trị khi trình duyệt không lưu được dữ liệu. */
   saveError: string | null
   finishPart(lesson: Lesson, part: LessonPart): void
@@ -57,6 +60,7 @@ type Props = {
 
 export function LearnerProvider({ initial, store, children }: Props) {
   const [data, setData] = useState(initial)
+  const openedAt = useNow()
   const [saveError, setSaveError] = useState(store ? null : SAVE_ERROR)
   useTheme(data.settings.theme)
 
@@ -106,6 +110,7 @@ export function LearnerProvider({ initial, store, children }: Props) {
     }
     return {
       ...data,
+      openedAt,
       saveError,
       finishPart(lesson, part) {
         const now = new Date()
@@ -150,7 +155,7 @@ export function LearnerProvider({ initial, store, children }: Props) {
         return isSaved
       },
     }
-  }, [commit, data, save, saveError])
+  }, [commit, data, openedAt, save, saveError])
 
   return <LearnerContext value={learner}>{children}</LearnerContext>
 }

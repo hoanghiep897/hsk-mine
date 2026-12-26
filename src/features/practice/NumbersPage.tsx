@@ -3,18 +3,20 @@ import { Link } from 'react-router'
 import { useLearner } from '../../app/learner'
 import { usePlayer } from '../../app/usePlayer'
 import { useSoundEffect } from '../../app/useEffects'
-import { numberQuestions, sayNumber, type NumberKind, type NumberQuestion } from '../../core/practice/numbers'
+import { numberQuestions, sayNumber, type NumberKind, type NumberQuestion, type SpokenNumber } from '../../core/practice/numbers'
 import { Button } from '../../ui/Button'
 import { Icon } from '../../ui/icons'
 import { TabPage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { isClipPlaying } from '../shared/ListenButtons'
 import { GameScreen, scoreRemark } from '../shared/GameScreen'
+import { MissedPhrases } from '../shared/MissedPhrases'
 import { NumberRound } from './NumberRound'
 
 const KINDS: readonly { kind: NumberKind; title: string; detail: string }[] = [
   { kind: 'so', title: 'Nghe số', detail: 'Từ 1 đến 99, và số tròn trăm' },
   { kind: 'gia', title: 'Nghe giá tiền', detail: 'Như khi đi chợ, trả tiền taxi' },
+  { kind: 'gia-lon', title: 'Nghe giá khó hơn', detail: 'Ba chữ số, như 128 hay 205 tệ' },
   { kind: 'gio', title: 'Nghe giờ', detail: 'Giờ hẹn, giờ tàu chạy' },
 ]
 const COUNTING = Array.from({ length: 10 }, (_, index) => sayNumber(index + 1))
@@ -22,7 +24,7 @@ const COUNTING = Array.from({ length: 10 }, (_, index) => sayNumber(index + 1))
 type State =
   | { step: 'chon' }
   | { step: 'choi'; kind: NumberKind; questions: readonly NumberQuestion[] }
-  | { step: 'xong'; kind: NumberKind; correct: number; total: number }
+  | { step: 'xong'; kind: NumberKind; missed: readonly SpokenNumber[]; total: number }
 
 function CountingTable() {
   const player = usePlayer()
@@ -66,18 +68,19 @@ export function NumbersPage() {
         kind={kind}
         title={titleOf(kind)}
         questions={questions}
-        onDone={(correct) => {
+        onDone={(missed) => {
           playEffect('xong')
           finishTask('choi')
-          setState({ step: 'xong', kind, correct, total: questions.length })
+          setState({ step: 'xong', kind, missed, total: questions.length })
         }}
       />
     )
   }
   if (state.step === 'xong') {
+    const correct = state.total - state.missed.length
     return (
       <GameScreen
-        title={`Đúng ${state.correct}/${state.total}`}
+        title={`Đúng ${correct}/${state.total}`}
         mood="mung"
         actions={
           <>
@@ -88,7 +91,8 @@ export function NumbersPage() {
           </>
         }
       >
-        <p>{scoreRemark(state.correct, state.total)}</p>
+        <p>{scoreRemark(correct, state.total)}</p>
+        <MissedPhrases title="Nghe lại" phrases={state.missed} />
       </GameScreen>
     )
   }

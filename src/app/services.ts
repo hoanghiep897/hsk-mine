@@ -3,6 +3,8 @@ import { createAudioProvider } from '../platform/audio/audioProvider'
 import { createFilePlayer } from '../platform/audio/filePlayer'
 import { createSpeechEngine } from '../platform/audio/speechEngine'
 import type { AudioProvider, SpeechEngine } from '../platform/audio/types'
+import { createFileSaver, type FileSaver } from '../platform/files/fileSaver'
+import { createInstaller, type Installer } from '../platform/install/installer'
 import { createRecognizer, type Recognizer } from '../platform/recognition/recognizer'
 import { createScreenAwake, type ScreenAwake } from '../platform/screen/wakeLock'
 import { createSoundEffects, type SoundEffects } from '../platform/sfx/sfx'
@@ -16,6 +18,8 @@ export type Services = {
   recognizer: Recognizer
   effects: SoundEffects
   screen: ScreenAwake
+  install: Installer
+  files: FileSaver
 }
 
 export function createWebServices(): Services {
@@ -27,6 +31,8 @@ export function createWebServices(): Services {
     recognizer: createRecognizer(),
     effects: createSoundEffects(),
     screen: createScreenAwake(),
+    install: createInstaller(),
+    files: createFileSaver(),
   }
 }
 

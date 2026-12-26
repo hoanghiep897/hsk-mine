@@ -16,6 +16,8 @@ export const settingsSchema = z
     bestSprint: z.number().int().nonnegative().default(0),
     /** Đã học bao nhiêu ngày ở lần sao lưu gần nhất. */
     savedDays: z.number().int().nonnegative().default(0),
+    /** Đã đọc lời mời thêm app vào màn hình chính. */
+    isInstallHidden: z.boolean().default(false),
     /** Các đoạn Nghe lén đã trả lời xong, ghi theo mã bài. */
     heard: z.array(z.string()).default([]),
     /** Việc đã xong trong ngày học gần nhất. */
@@ -23,7 +25,7 @@ export const settingsSchema = z
   })
   .strict()
 export type Settings = Readonly<z.infer<typeof settingsSchema>>
-export const DEFAULT_SETTINGS: Settings = { theme: 'auto', showHanzi: true, sounds: true, bestSprint: 0, savedDays: 0, heard: [], today: null }
+export const DEFAULT_SETTINGS: Settings = { theme: 'auto', showHanzi: true, sounds: true, bestSprint: 0, savedDays: 0, isInstallHidden: false, heard: [], today: null }
 
 const snapshotSchema = z
   .object({

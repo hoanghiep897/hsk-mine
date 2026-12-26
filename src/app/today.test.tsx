@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
-import { act, screen } from '@testing-library/react'
+import { act, cleanup, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { lessons } from '../core/content/loadContent'
 import { dayKey, PATH_PARTS } from '../core/progress/progress'
 import type { Snapshot } from '../core/progress/backup'
 import { createCards } from '../core/srs/scheduler'
+import type { InstallWay } from '../platform/install/installer'
 import { EMPTY, openApp, setUpBrowser } from './testApp'
 
 setUpBrowser()
@@ -83,20 +84,65 @@ test('trang chủ chỉ mở sẵn phần đang học', () => {
 })
 
 test('học đủ bảy ngày mà chưa sao lưu thì trang chủ nhắc, xuất xong thì thôi', async () => {
-  const createObjectURL = vi.fn(() => 'blob:x')
-  vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }))
-  const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
   const days = Array.from({ length: 7 }, (_, index) => daysAgo(index + 1))
-  const { user, store } = openApp('/', { ...EMPTY, cards: oneCard, days })
+  // Lần đầu đóng bảng lưu mà không lưu, lần sau mới lưu.
+  const save = vi.fn<(file: File) => Promise<boolean>>().mockResolvedValueOnce(false).mockResolvedValue(true)
+  const { user, store } = openApp('/', { ...EMPTY, cards: oneCard, days }, { files: { save } })
   await user.click(button('Xuất file'))
-  expect(createObjectURL).toHaveBeenCalledTimes(1)
-  expect(click).toHaveBeenCalledTimes(1)
+  expect(has(/chưa được sao lưu/)).toBe(true)
+  await user.click(button('Xuất file'))
+  expect(save.mock.lastCall?.[0].name).toBe(`nghe-noi-${today}.json`)
   expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ savedDays: 7 }))
   expect(has(/chưa được sao lưu/)).toBe(false)
-  click.mockRestore()
 })
 
 test('chưa đủ bảy ngày thì không nhắc sao lưu', () => {
   openApp('/', { ...EMPTY, cards: oneCard, days: [daysAgo(1), daysAgo(2)] })
   expect(has(/chưa được sao lưu/)).toBe(false)
+})
+
+test('để app mở qua đêm: quay lại thì việc hôm nay và thẻ tới hạn được tính lại', async () => {
+  vi.useFakeTimers({ now: new Date(2026, 5, 1, 21), toFake: ['Date'] })
+  const due = new Date(2026, 5, 2, 4).toISOString()
+  const cards = createCards([lessons[0].phrases[0].id], new Date()).map((card) => ({ ...card, due }))
+  openApp('/', { ...EMPTY, cards, settings: { ...EMPTY.settings, today: { day: '2026-06-01', done: ['chang'] } } })
+  expect(has('Hôm nay vậy là đủ rồi!')).toBe(true)
+  vi.setSystemTime(new Date(2026, 5, 2, 7))
+  act(() => void document.dispatchEvent(new Event('visibilitychange')))
+  expect(has('Hôm nay vậy là đủ rồi!')).toBe(false)
+  expect(link(/Ôn 2 thẻ/)).toBeTruthy()
+})
+
+test('nghỉ lâu quay lại thì được mời ôn trước, nghỉ một hai hôm thì không', () => {
+  openApp('/', { ...EMPTY, cards: oneCard, days: [daysAgo(8), daysAgo(9)] })
+  expect(has('Mừng bạn quay lại!')).toBe(true)
+  expect(has(/Đã 8 ngày rồi/)).toBe(true)
+  expect(screen.getAllByRole('link', { name: 'Ôn 1 thẻ' })[0].getAttribute('href')).toBe('#/on-tap')
+  cleanup()
+  openApp('/', { ...EMPTY, cards: oneCard, days: [daysAgo(2)] })
+  expect(has('Mừng bạn quay lại!')).toBe(false)
+})
+
+const installOn = (way: InstallWay) => ({ install: { way: () => way, subscribe: () => () => undefined, install: vi.fn().mockResolvedValue(undefined) } })
+const twoDays = { ...EMPTY, days: [daysAgo(0), daysAgo(1)] }
+
+test('mời cài app từ ngày thứ hai, đã hiểu thì thôi', async () => {
+  openApp('/', { ...EMPTY, days: [today] }, installOn('iphone'))
+  expect(has('Cho app ra màn hình chính')).toBe(false)
+  cleanup()
+  const { user, store } = openApp('/', twoDays, installOn('iphone'))
+  expect(has(/Thêm vào MH chính/)).toBe(true)
+  await user.click(button('Đã hiểu'))
+  expect(has('Cho app ra màn hình chính')).toBe(false)
+  expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ isInstallHidden: true }))
+})
+
+test('trình duyệt cho cài thẳng thì có nút Cài app, đã cài rồi thì không nhắc', async () => {
+  const services = installOn('nut')
+  const { user } = openApp('/cai-dat', EMPTY, services)
+  await user.click(button('Cài app'))
+  expect(services.install.install).toHaveBeenCalledTimes(1)
+  cleanup()
+  openApp('/cai-dat', EMPTY, installOn('da-cai'))
+  expect(has('Cài app vào máy')).toBe(false)
 })

@@ -1,8 +1,8 @@
-import { longestStreak } from './progress'
+import { currentStreak, longestStreak } from './progress'
 
 export type MilestoneKind = 'cau' | 'ngay' | 'tap' | 'thu-thach'
 export type Milestone = { id: string; kind: MilestoneKind; title: string; value: number; target: number; isReached: boolean }
-export type MilestoneInput = { learned: number; days: readonly string[]; episodes: number; bestSprint: number }
+export type MilestoneInput = { learned: number; days: readonly string[]; episodes: number; bestSprint: number; now: Date }
 
 const TARGETS: Readonly<Record<MilestoneKind, readonly number[]>> = {
   cau: [10, 30, 60, 120, 160],
@@ -19,16 +19,18 @@ const TITLES: Readonly<Record<MilestoneKind, (target: number) => string>> = {
 const KINDS = Object.keys(TARGETS) as MilestoneKind[]
 
 /** Cột mốc tính thẳng từ tiến độ, không lưu riêng nên không bao giờ lệch. */
-export function milestones({ learned, days, episodes, bestSprint }: MilestoneInput): Milestone[] {
+export function milestones({ learned, days, episodes, bestSprint, now }: MilestoneInput): Milestone[] {
   const values: Readonly<Record<MilestoneKind, number>> = {
     cau: learned, ngay: longestStreak(days), tap: episodes, 'thu-thach': bestSprint,
   }
+  // Mốc đã đạt thì giữ mãi, còn đang tiến tới mốc sau thì phải đếm từ chuỗi hiện tại.
+  const underWay = { ...values, ngay: currentStreak(days, now) }
   return KINDS.flatMap((kind) =>
     TARGETS[kind].map((target) => ({
       id: `${kind}-${target}`,
       kind,
       title: TITLES[kind](target),
-      value: Math.min(values[kind], target),
+      value: values[kind] >= target ? target : underWay[kind],
       target,
       isReached: values[kind] >= target,
     })),

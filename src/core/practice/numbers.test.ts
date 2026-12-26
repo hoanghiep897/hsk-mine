@@ -2,13 +2,14 @@ import { pinyin } from 'pinyin-pro'
 import { describe, expect, test } from 'vitest'
 import { hanziOnly, splitPinyin } from '../content/pinyin'
 import { validateSpoken } from '../content/validate'
-import { NUMBER_KINDS, NUMBER_ROUND, numberQuestions, sayNumber, sayPrice, sayTime, TIME_MINUTES } from './numbers'
+import { BIG_PRICES, NUMBER_KINDS, NUMBER_ROUND, numberQuestions, sayBigPrice, sayNumber, sayPrice, sayTime, TIME_MINUTES } from './numbers'
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index)
 const values = [...range(1, 99), ...range(1, 9).map((value) => value * 100)]
 const everything = [
   ...values.map(sayNumber),
   ...values.map(sayPrice),
+  ...BIG_PRICES.map(sayBigPrice),
   ...range(1, 12).flatMap((hour) => TIME_MINUTES.map((minute) => sayTime(hour, minute))),
 ]
 
@@ -30,6 +31,8 @@ describe('đọc số', () => {
     [sayNumber(200), '两百', 'liǎngbǎi'],
     [sayPrice(2), '两块', 'liǎng kuài'],
     [sayPrice(22), '二十二块', "èrshí'èr kuài"],
+    [sayBigPrice(128), '一百二十八块', 'yībǎi èrshíbā kuài'],
+    [sayBigPrice(205), '两百零五块', 'liǎngbǎi líng wǔ kuài'],
     [sayTime(2, 30), '两点半', 'liǎng diǎn bàn'],
     [sayTime(12, 15), '十二点一刻', "shí'èr diǎn yīkè"],
     [sayTime(3, 5), '三点零五分', 'sān diǎn líng wǔ fēn'],

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, screen, within } from '@testing-library/react'
+import { act, cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { lessons, overheard, situations } from '../core/content/loadContent'
@@ -47,6 +47,8 @@ test('nghe giá tiền: gõ đúng được tính điểm, gõ sai thì hiện �
     await user.click(button(index === 9 ? 'Xem kết quả' : 'Tiếp'))
   }
   expect(has('Đúng 9/10')).toBe(true)
+  expect(has('Nghe lại 1 câu')).toBe(true)
+  expect(has(first.pinyin)).toBe(true)
 }, 15_000)
 
 test('nghe giờ: chọn một trong bốn đáp án', async () => {
@@ -155,11 +157,17 @@ test('nghe lén: phát lần lượt cả đoạn, không hiện chữ cho tới
   expect(has(lines[0].pinyin)).toBe(true)
   expect(store.addDay).toHaveBeenCalled()
 
+  // Có chữ rồi thì nghe liền cả đoạn để dò theo.
+  play.mockClear()
+  await user.click(button('Nghe cả đoạn'))
+  await act(() => vi.advanceTimersByTimeAsync(3_000))
+  expect(play.mock.calls.map(([clip]) => clip)).toEqual(lines)
+
   // Nói đuổi: nghe từng câu, mỗi câu chừa một khoảng để nói.
   play.mockClear()
   await user.click(button('Nói đuổi'))
   expect(play).toHaveBeenCalledTimes(1)
-  expect(has('Bạn nói theo')).toBe(true)
+  expect(await screen.findByText('Bạn nói theo')).toBeTruthy()
   await user.click(button('Tạm dừng'))
   await act(() => vi.advanceTimersByTimeAsync(5_000))
   expect(play).toHaveBeenCalledTimes(1)
@@ -209,3 +217,43 @@ test.each([['tiền bao nhiêu', /Bao nhiêu tiền/], ['khach san', /Tôi đã 
     expect(screen.getAllByRole('button', { name: expected }).length).toBeGreaterThan(0)
   },
 )
+
+test('đóng vai dở rồi mở lại app: nói tiếp từ đúng câu, đúng cách đang chơi', async () => {
+  const path = '/bai/chao-hoi/hoi-thoai'
+  const { lines } = lessons[0].dialogue
+  const first = openApp(path)
+  await first.user.click(button(/Khó hơn/))
+  await first.user.click(button('Tiếp'))
+  cleanup()
+
+  const { user } = openApp(path)
+  await user.click(button(`Nói tiếp từ câu 2/${lines.length}`))
+  expect(has(lines[0].pinyin)).toBe(true)
+  expect(button('Xem câu mẫu')).toBeTruthy()
+  for (let index = 1; index < lines.length; index++) await user.click(button(/^(Tiếp|Tôi nói rồi)$/))
+  cleanup()
+
+  // Đóng hết đoạn thì không còn gì dở.
+  openApp(path)
+  expect(screen.queryByRole('button', { name: /Nói tiếp từ câu/ })).toBeNull()
+})
+
+test.each(['{hỏng', JSON.stringify({ savedAt: Date.now(), index: 99, mode: 'chon', isSwapped: false }), JSON.stringify({ savedAt: 0, index: 1, mode: 'chon', isSwapped: false })])(
+  'đóng vai: bản lưu hỏng, quá dài hoặc quá cũ thì bỏ qua (%s)',
+  (saved) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    localStorage.setItem('nghe-noi:hoi-thoai-do:chao-hoi', saved)
+    openApp('/bai/chao-hoi/hoi-thoai')
+    expect(screen.queryByRole('button', { name: /Nói tiếp từ câu/ })).toBeNull()
+    expect(button(/Bắt đầu, có gợi ý/)).toBeTruthy()
+    warn.mockRestore()
+  },
+)
+
+test('sổ câu gập theo chủ đề, đang tìm thì mở hết', async () => {
+  const { user } = openApp('/so-cau')
+  expect(document.querySelectorAll('details')).toHaveLength(lessons.length)
+  expect(document.querySelectorAll('details[open]')).toHaveLength(0)
+  await user.type(screen.getByRole('searchbox'), 'xin')
+  expect(document.querySelectorAll('details')).toHaveLength(0)
+})

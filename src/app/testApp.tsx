@@ -28,7 +28,7 @@ export function setUpBrowser() {
 }
 
 /** Mở app ở một địa chỉ, với thiết bị và kho dữ liệu giả. */
-export function openApp(path: string, initial: Snapshot = EMPTY) {
+export function openApp(path: string, initial: Snapshot = EMPTY, overrides: Partial<Services> = {}) {
   location.hash = `#${path}`
   const play = vi.fn<AudioProvider['play']>().mockResolvedValue({ status: 'ended' })
   const ok = () => vi.fn().mockResolvedValue(undefined)
@@ -44,6 +44,9 @@ export function openApp(path: string, initial: Snapshot = EMPTY) {
     recognizer: { isSupported: () => false, listen: vi.fn() },
     effects,
     screen: { keepOn },
+    install: { way: () => 'khac', subscribe: () => () => undefined, install: () => Promise.resolve() },
+    files: { save: () => Promise.resolve(true) },
+    ...overrides,
   }
   render(
     <ServicesContext value={services}>

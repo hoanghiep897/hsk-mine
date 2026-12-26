@@ -1,11 +1,12 @@
 import type { Sandhi } from '../content/schema'
 import { shuffle, type Random } from './quiz'
 
-/** so: số trơn. gia: số tiền. gio: giờ. */
-export const NUMBER_KINDS = ['so', 'gia', 'gio'] as const
+/** so: số trơn. gia: số tiền. gia-lon: số tiền ba chữ số. gio: giờ. */
+export const NUMBER_KINDS = ['so', 'gia', 'gia-lon', 'gio'] as const
 export type NumberKind = (typeof NUMBER_KINDS)[number]
 
 export type SpokenNumber = {
+  id: string
   /** Cách viết bằng chữ số, cũng là đáp án: "25", "3:15". */
   answer: string
   meaning: string
@@ -68,6 +69,7 @@ const spell = ({ syllables }: Word) =>
 function build(answer: string, meaning: string, words: readonly Word[]): SpokenNumber {
   const text = words.map(spell).join(' ')
   return {
+    id: `so-${text}`,
     answer,
     meaning,
     hanzi: words.map((item) => item.hanzi).join(''),
@@ -84,6 +86,23 @@ export function sayNumber(value: number): SpokenNumber {
 export function sayPrice(value: number): SpokenNumber {
   const count = value < 100 ? countWord(value, 4) : numberWord(value)
   return build(String(value), `${value} tệ`, [count, word('块', 'kuài')])
+}
+
+/**
+ * Giá ba chữ số, như 128 hay 205 tệ. Không có số 1 ở hàng chục và số lẻ 01, vì người bản xứ đọc 一 ở đó không giống nhau.
+ */
+export const BIG_PRICES = Array.from({ length: 900 }, (_, index) => index + 100).filter((value) => {
+  const rest = value % 100
+  return rest > 1 && Math.floor(rest / 10) !== 1
+})
+
+export function sayBigPrice(value: number): SpokenNumber {
+  const rest = value % 100
+  // 百 cũng là thanh 3, đứng trước 五 và 九 thì đọc thành thanh 2.
+  const isRising = rest >= 10 && [5, 9].includes(Math.floor(rest / 10))
+  const hundred: Word = { hanzi: '百', syllables: [isRising ? { text: 'bǎi', spoken: 'bái', rule: '3-3' } : { text: 'bǎi' }] }
+  const tail = rest < 10 ? [word('零', 'líng'), wordsBelow100(rest)] : [wordsBelow100(rest)]
+  return build(String(value), `${value} tệ`, [joinWords(countWord(Math.floor(value / 100), 3), hundred), ...tail, word('块', 'kuài')])
 }
 
 export const TIME_MINUTES = [0, 5, 10, 15, 20, 30, 45] as const
@@ -113,6 +132,14 @@ function pickValues(random: Random): number[] {
   return [...pick(range(1, 10), 2), ...pick(range(11, 19), 2), ...pick(range(20, 99), 4), ...pick(HUNDREDS, 2)]
 }
 
+/** Vài số có 零 ở giữa, còn lại là số bất kỳ. */
+function pickBigPrices(random: Random): number[] {
+  const hasZero = (value: number) => value % 100 < 10
+  const pick = (values: readonly number[], count: number) => shuffle(values, random).slice(0, count)
+  const chosen = [...pick(BIG_PRICES.filter(hasZero), 3), ...pick(BIG_PRICES.filter((value) => !hasZero(value)), NUMBER_ROUND - 3)]
+  return shuffle(chosen, random)
+}
+
 function pickTimes(random: Random): SpokenNumber[] {
   const hours = shuffle(range(1, 12), random).slice(0, NUMBER_ROUND)
   const times = hours.map((hour, index) => sayTime(hour, TIME_MINUTES[index % TIME_MINUTES.length]))
@@ -131,6 +158,7 @@ function timeOptions(target: SpokenNumber, random: Random): SpokenNumber[] {
 
 export function numberQuestions(kind: NumberKind, random: Random = Math.random): NumberQuestion[] {
   if (kind === 'gio') return pickTimes(random).map((target) => ({ target, options: timeOptions(target, random) }))
+  if (kind === 'gia-lon') return pickBigPrices(random).map((value) => ({ target: sayBigPrice(value), options: [] }))
   const say = kind === 'so' ? sayNumber : sayPrice
   return shuffle(pickValues(random), random).map((value) => ({ target: say(value), options: [] }))
 }

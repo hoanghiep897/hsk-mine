@@ -8,7 +8,7 @@ import { Avatar } from '../../ui/Character'
 import { ExercisePage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { OptionButton, optionState } from '../shared/OptionButton'
-import { useConversation } from './useConversation'
+import { useConversation } from '../shared/useConversation'
 
 type Props = { item: Overheard; closeTo: string; onDone: (correct: number) => void }
 
@@ -31,7 +31,7 @@ function Speakers({ item, speaking, isCompact }: { item: Overheard; speaking: st
 export function OverheardSession({ item, closeTo, onDone }: Props) {
   const player = usePlayer()
   const playEffect = useSoundEffect()
-  const { speaker, isPlaying, playAll, halt } = useConversation(player, item.lines)
+  const { current, isPlaying, playAll, halt } = useConversation(player, item.lines)
   const [questions] = useState(() => overheardQuestions(item))
   /** null là đang nghe lần đầu, chưa hỏi. */
   const [index, setIndex] = useState<number | null>(null)
@@ -76,7 +76,7 @@ export function OverheardSession({ item, closeTo, onDone }: Props) {
       <PlayFailureNotice failure={player.failure} />
       {question === null && <h2 className="mb-6 text-center text-3xl font-bold">{item.title}</h2>}
       <div className={question === null ? 'space-y-4' : 'flex items-center justify-between gap-1'}>
-        <Speakers item={item} speaking={speaker} isCompact={question !== null} />
+        <Speakers item={item} speaking={current?.speaker ?? null} isCompact={question !== null} />
         <div className="flex justify-center gap-1">
           <Button
             variant="secondary"

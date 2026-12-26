@@ -86,6 +86,14 @@ export function currentStreak(days: readonly string[], now: Date): number {
   return count(start, 0)
 }
 
+const DAY_MS = 86_400_000
+
+/** Số ngày kể từ buổi học gần nhất. 0 khi chưa học buổi nào. */
+export function daysAway(days: readonly string[], now: Date): number {
+  const last = days.toSorted().at(-1)
+  return last ? Math.max(0, (Date.parse(dayKey(now)) - Date.parse(last)) / DAY_MS) : 0
+}
+
 /** Chuỗi ngày học dài nhất từ trước tới nay. */
 export function longestStreak(days: readonly string[]): number {
   const studied = new Set(days)

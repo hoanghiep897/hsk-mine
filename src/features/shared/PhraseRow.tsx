@@ -5,8 +5,10 @@ import type { Utterance } from '../../core/content/schema'
 import { Icon } from '../../ui/icons'
 import { isClipPlaying } from './ListenButtons'
 
+export type RowPhrase = Pick<Utterance, 'id' | 'hanzi' | 'pinyin' | 'meaning' | 'audio'>
+
 type Props = {
-  phrase: Pick<Utterance, 'id' | 'hanzi' | 'pinyin' | 'meaning' | 'audio'>
+  phrase: RowPhrase
   player: Player
   onPress?: () => void
   /** Phần mở thêm dưới câu. */

@@ -17,6 +17,7 @@ const EMPTY: Snapshot = { cards: [], lessons: [], days: [], settings: DEFAULT_SE
 const lesson = findLesson('chao-hoi')!
 
 beforeEach(() => {
+  localStorage.clear()
   vi.stubGlobal('scrollTo', () => undefined)
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }))
   Element.prototype.scrollIntoView = () => undefined
@@ -47,6 +48,8 @@ function open(path: string, { services = {}, initial = EMPTY }: { services?: Par
     recognizer: { isSupported: () => false, listen: vi.fn() },
     effects: { play: vi.fn() },
     screen: { keepOn: () => () => undefined },
+    install: { way: () => 'khac', subscribe: () => () => undefined, install: () => Promise.resolve() },
+    files: { save: () => Promise.resolve(true) },
     ...services,
   }
   render(

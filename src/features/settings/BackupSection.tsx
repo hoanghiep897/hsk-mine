@@ -11,12 +11,12 @@ type Pending = { data: Snapshot; exportedAt: string }
 
 export function BackupSection() {
   const { cards, days, restore } = useLearner()
-  const download = useBackupExport()
+  const exportBackup = useBackupExport()
   const [message, setMessage] = useState<Message | null>(null)
   const [pending, setPending] = useState<Pending | null>(null)
 
-  const exportFile = () => {
-    download()
+  const exportFile = async () => {
+    if (!(await exportBackup())) return
     setMessage({ text: 'Đã tạo file sao lưu. Hãy cất ở nơi an toàn, ví dụ iCloud hoặc Google Drive.', tone: 'info' })
   }
 
@@ -54,10 +54,10 @@ export function BackupSection() {
     <section className="space-y-3">
       <h2 className="text-xl font-bold">Sao lưu</h2>
       <p>
-        Tiến độ chỉ nằm trên máy này. Safari có thể xóa dữ liệu của trang web sau 7 ngày không mở, nên hãy thêm app vào
-        màn hình chính và thỉnh thoảng xuất file.
+        Tiến độ chỉ nằm trên máy này. Safari có thể xóa dữ liệu của trang web sau 7 ngày không mở, nên hãy cài app và
+        thỉnh thoảng xuất file.
       </p>
-      <Button variant="secondary" className="w-full" onClick={exportFile}>
+      <Button variant="secondary" className="w-full" onClick={() => void exportFile()}>
         Xuất file sao lưu
       </Button>
       <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-2xl bg-sunken px-5 text-lg font-bold focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-brand">

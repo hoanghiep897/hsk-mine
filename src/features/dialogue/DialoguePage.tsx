@@ -11,6 +11,7 @@ import { PlayFailureNotice } from '../shared/audioMessages'
 import { lessonPath } from '../shared/lessonParts'
 import { CurrentBubble, PastBubble } from './Bubble'
 import { DialogueDone } from './DialogueDone'
+import { findDialogueDraft, removeDialogueDraft, saveDialogueDraft, type DialogueDraft } from './dialogueDraft'
 import { LearnerTurn, type TurnMode } from './LearnerTurn'
 
 const TITLE = 'Đóng vai Minh'
@@ -25,6 +26,7 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
   /** Đổi vai: người học nói lời của người kia. */
   const [isSwapped, setIsSwapped] = useState(false)
   const [index, setIndex] = useState<number | null>(null)
+  const [draft] = useState(() => findDialogueDraft(lesson.id, dialogue.lines.length))
   /** Người học đã chọn hoặc xem câu của lượt này. */
   const [isRevealed, setIsRevealed] = useState(false)
   const current = useRef<HTMLDivElement>(null)
@@ -46,6 +48,11 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
     setIndex(0)
     scrollTo(0, 0)
   }
+  const resume = ({ index: at, mode: chosenMode, isSwapped: shouldSwap }: DialogueDraft) => {
+    setMode(chosenMode)
+    setIsSwapped(shouldSwap)
+    setIndex(at)
+  }
   if (index !== null && !line) {
     return (
       <DialogueDone
@@ -61,7 +68,8 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
     const target = (index ?? 0) + 1
     setIsRevealed(false)
     setIndex(target)
-    if (target < dialogue.lines.length) return
+    if (target < dialogue.lines.length) return saveDialogueDraft(lesson.id, { index: target, mode, isSwapped })
+    removeDialogueDraft(lesson.id)
     scrollTo(0, 0)
     finishPart(lesson, 'hoi-thoai')
   }
@@ -76,9 +84,14 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
         isCountHidden
         footer={
           <div className="space-y-2">
+            {draft && (
+              <Button className="w-full" onClick={() => resume(draft)}>
+                Nói tiếp từ câu {draft.index + 1}/{dialogue.lines.length}
+              </Button>
+            )}
             {/* Đã đóng một lần thì mời tự nói, vì nhớ ra câu có ích hơn chọn câu. */}
-            <Button className="w-full" onClick={() => start(hasPlayed ? 'tu-noi' : 'chon')}>
-              {hasPlayed ? 'Tự nói, không gợi ý' : 'Bắt đầu, có gợi ý'}
+            <Button variant={draft ? 'secondary' : 'primary'} className="w-full" onClick={() => start(hasPlayed ? 'tu-noi' : 'chon')}>
+              {hasPlayed ? 'Tự nói, không gợi ý' : draft ? 'Bắt đầu lại, có gợi ý' : 'Bắt đầu, có gợi ý'}
             </Button>
             {hasPlayed ? (
               <div className="grid grid-cols-2 gap-2">
@@ -116,7 +129,7 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
       step={index}
       total={dialogue.lines.length}
       isCountHidden
-      confirmExit={index > 0 ? 'Đoạn hội thoại sẽ phải bắt đầu lại từ câu đầu.' : undefined}
+      confirmExit={index > 0 ? 'Bạn quay lại lúc nào cũng được, app nhớ bạn đang ở câu này.' : undefined}
       footer={
         <Button className="w-full" disabled={!canGoOn} onClick={next}>
           {!isLearnerTurn ? 'Tiếp' : canGoOn ? 'Tôi nói rồi' : 'Chọn câu trả lời'}

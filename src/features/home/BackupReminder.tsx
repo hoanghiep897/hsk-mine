@@ -14,7 +14,7 @@ export function BackupReminder() {
       <h2 className="text-lg font-bold">{count} ngày học chưa được sao lưu</h2>
       <p className="text-base text-muted">Tiến độ chỉ nằm trên máy này. Cất một file vào iCloud hoặc Google Drive cho chắc.</p>
       <div className="mt-3 flex gap-2">
-        <Button variant="secondary" className="flex-1" onClick={exportFile}>
+        <Button variant="secondary" className="flex-1" onClick={() => void exportFile()}>
           Xuất file
         </Button>
         <Button variant="quiet" onClick={() => updateSettings({ savedDays: snoozedMark(days.length) })}>

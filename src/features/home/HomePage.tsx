@@ -3,7 +3,7 @@ import { useLearner } from '../../app/learner'
 import { findEpisode, findLesson, lessons, stages } from '../../core/content/loadContent'
 import type { Lesson, Stage } from '../../core/content/schema'
 import {
-  currentStreak, doneParts, isLessonDone, nextPathPart, PATH_PARTS, todayLesson, weekDays,
+  currentStreak, daysAway, doneParts, isLessonDone, nextPathPart, PATH_PARTS, todayLesson, weekDays,
 } from '../../core/progress/progress'
 import { nearestMilestone } from '../../core/progress/milestones'
 import { dueCards, REVIEW_ROUND } from '../../core/srs/scheduler'
@@ -17,6 +17,8 @@ import { learnedPhrases, TOTAL_PHRASES } from '../shared/learned'
 import { useMilestones } from '../shared/useMilestones'
 import { useStepsLeft } from '../leg/drafts'
 import { BackupReminder } from './BackupReminder'
+import { InstallCard } from './InstallCard'
+import { LONG_BREAK_DAYS, WelcomeBack } from './WelcomeBack'
 import { TodayCard } from './TodayCard'
 import { lessonPath, pathPartPath, pathPartTitle } from '../shared/lessonParts'
 
@@ -198,10 +200,11 @@ function StoryDone({ dueCount }: { dueCount: number }) {
 }
 
 export function HomePage() {
-  const { cards, lessons: progress, saveError } = useLearner()
+  const { cards, days, lessons: progress, saveError } = useLearner()
   const voice = useVoiceStatus()
   const today = todayLesson(lessons, progress)
   const due = dueCards(cards, new Date()).length
+  const away = daysAway(days, new Date())
   const learnedCount = learnedPhrases(cards).length
   return (
     <TabPage>
@@ -223,6 +226,7 @@ export function HomePage() {
           <MissingVoiceNotice status={voice.status} />
         </div>
       )}
+      {away >= LONG_BREAK_DAYS && due > 0 && <WelcomeBack daysAway={away} dueCount={due} />}
       {today ? (
         <ContinueCard lesson={today} />
       ) : (
@@ -230,6 +234,7 @@ export function HomePage() {
       )}
       <TodayCard />
       <Week />
+      <InstallCard />
       <BackupReminder />
       <AlbumCard />
       <div className="mt-4">
