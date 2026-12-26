@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, screen, within } from '@testing-library/react'
+import { act, cleanup, screen, within } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { findEpisode, findLesson, lessons, toneSets } from '../core/content/loadContent'
@@ -115,6 +115,19 @@ test('thoát ra rồi quay lại thì học tiếp từ chỗ cũ', async () => 
   await user.click(screen.getByRole('link', { name: /Lời chào đầu tiên/ }))
   expect(has('Mẹo nhỏ')).toBe(true)
 })
+
+test('tải lại trang giữa chặng thì trang chủ báo đang dở và học tiếp từ chỗ cũ', async () => {
+  const first = openApp('/bai/chao-hoi/chang/1')
+  for (let step = 0; step < 3; step++) await answerStep(first.user, first.play)
+  cleanup()
+  const { user, play } = openApp('/')
+  expect(has(/Còn \d+ bước/)).toBe(true)
+  await user.click(screen.getByRole('link', { name: /Học tiếp/ }))
+  expect(has('Mẹo nhỏ')).toBe(true)
+  for (let step = 0; step < 60 && !has(/Bạn vừa học/); step++) await answerStep(user, play)
+  expect(has(/Bạn vừa học/)).toBe(true)
+  expect(localStorage.length).toBe(0)
+}, 15_000)
 
 test('tắt âm báo thì không kêu', async () => {
   const { user, play, effects } = openApp('/bai/chao-hoi/chang/1', { ...EMPTY, settings: { ...DEFAULT_SETTINGS, sounds: false } })

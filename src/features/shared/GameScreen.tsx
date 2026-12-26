@@ -12,8 +12,8 @@ export function GameScreen({ title, mood, children, actions }: Props) {
       <div className="flex min-h-[70dvh] flex-col items-center justify-center text-center">
         <Avatar id="minh" mood={mood} className="size-32" />
         <h1 className="mt-5 text-4xl font-bold">{title}</h1>
-        <div className="mt-2 space-y-2 text-xl">{children}</div>
-        <div className="mt-7 flex w-full flex-col gap-2">
+        <div className="mt-2 w-full space-y-2 text-xl">{children}</div>
+        <div data-enter className="mt-7 flex w-full flex-col gap-2">
           {actions}
           <ButtonLink to="/luyen-tap" variant="quiet">
             Quay lại

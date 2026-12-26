@@ -34,7 +34,9 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
   Cách xếp bước nằm ở `src/core/practice/leg.ts`. Lời truyện nằm ở `content/story.json`.
 - Trả lời sai thì gặp lại câu đó cuối chặng. Không trừ điểm, không bắt học lại từ đầu.
 - "Không tiện nói" bỏ các bước nói trong phần còn lại của chặng.
-- Chặng học dở được giữ trong bộ nhớ: quay lại thì học tiếp, tắt app thì học lại từ đầu chặng.
+- Chặng học dở được giữ trên máy 7 ngày (`localStorage`): tải lại trang hay tắt app thì vẫn học tiếp từ đúng bước. Trang chủ ghi còn mấy bước.
+- Ôn tập: bấm nhầm mức nhớ thì có nút "Sửa lại" ở thẻ kế tiếp. Xong lượt thì hiện các câu vừa quên để nghe lại.
+- Dùng máy tính thì có phím tắt: số để chọn, Enter để đi tiếp, N để nghe. Gợi ý phím chỉ hiện khi dùng chuột.
 - Sao thưởng dựa trên số lần chọn sai, không phải điểm phát âm.
 - Hội thoại có hai cách: chọn câu trả lời, hoặc tự nói không gợi ý. Đóng xong một lần thì có thể đổi vai với người kia.
 - Mục Sổ câu: tìm câu, gõ không dấu cũng được.

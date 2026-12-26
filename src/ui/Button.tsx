@@ -23,7 +23,7 @@ export function Button({
   ...rest
 }: Look & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button type="button" className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest}>
+    <button type="button" data-variant={variant} className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest}>
       {icon && <Icon name={icon} />}
       {children}
     </button>
@@ -32,7 +32,7 @@ export function Button({
 
 export function ButtonLink({ variant = 'primary', icon, className = '', children, ...rest }: Look & LinkProps) {
   return (
-    <Link className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest}>
+    <Link data-variant={variant} className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest}>
       {icon && <Icon name={icon} />}
       {children}
     </Link>

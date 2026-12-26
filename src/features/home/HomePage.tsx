@@ -15,6 +15,7 @@ import { TabPage } from '../../ui/Shell'
 import { MissingVoiceNotice, useVoiceStatus } from '../shared/audioMessages'
 import { learnedPhrases, TOTAL_PHRASES } from '../shared/learned'
 import { useMilestones } from '../shared/useMilestones'
+import { useStepsLeft } from '../leg/drafts'
 import { BackupReminder } from './BackupReminder'
 import { TodayCard } from './TodayCard'
 import { lessonPath, pathPartPath, pathPartTitle } from '../shared/lessonParts'
@@ -38,7 +39,8 @@ function ContinueCard({ lesson }: { lesson: Lesson }) {
   const { lessons: progress } = useLearner()
   const episode = findEpisode(lesson.id)
   const next = nextPathPart(lesson.id, progress) ?? PATH_PARTS[0]
-  const isFirstTime = progress.length === 0
+  const stepsLeft = useStepsLeft(lesson.id, PATH_PARTS.indexOf(next))
+  const isFirstTime = progress.length === 0 && stepsLeft === null
   return (
     <section className="overflow-hidden rounded-3xl bg-brand text-on-brand">
       <Scene place={episode.place} partner={episode.partner} className="aspect-[400/220]" />
@@ -57,6 +59,7 @@ function ContinueCard({ lesson }: { lesson: Lesson }) {
           <span>
             {isFirstTime ? 'Bắt đầu' : 'Học tiếp'}
             <span className="block text-base font-medium">{pathPartTitle(episode, next)}</span>
+            {stepsLeft !== null && <span className="block text-base font-medium">Còn {stepsLeft} bước</span>}
           </span>
           <Icon name="next" />
         </Link>

@@ -4,6 +4,7 @@ import { usePlayer, type Player } from '../../app/usePlayer'
 import { useSoundEffect } from '../../app/useEffects'
 import { findPhrase } from '../../core/content/loadContent'
 import type { Phrase } from '../../core/content/schema'
+import { whenLabel } from '../../core/progress/whenLabel'
 import {
   ANSWERS, dueCards, previewIntervals, reviewRound, shouldRepeatInSession, type Answer, type ReviewCard,
 } from '../../core/srs/scheduler'
@@ -13,6 +14,7 @@ import { PlayFailureNotice } from '../shared/audioMessages'
 import { BigListenButton } from '../shared/BigListenButton'
 import { GameScreen } from '../shared/GameScreen'
 import { isClipPlaying, ListenButtons } from '../shared/ListenButtons'
+import { PhraseRow } from '../shared/PhraseRow'
 import { RecordPanel } from '../shared/RecordPanel'
 import { HanVietList, UtteranceView } from '../shared/PhraseDetails'
 
@@ -55,6 +57,7 @@ function AnswerButtons({ card, onAnswer }: { card: ReviewCard; onAnswer: (answer
         {ANSWERS.map((answer) => (
           <Button
             key={answer}
+            data-choice
             variant={answer === 'nho' ? 'primary' : 'secondary'}
             className="flex-col gap-0.5! px-1!"
             onClick={() => onAnswer(answer)}
@@ -68,13 +71,25 @@ function AnswerButtons({ card, onAnswer }: { card: ReviewCard; onAnswer: (answer
   )
 }
 
-function Session({ initial, onDone }: { initial: readonly ReviewCard[]; onDone: (count: number) => void }) {
-  const { answer } = useLearner()
+type Progress = {
+  queue: readonly ReviewCard[]
+  answered: number
+  isRevealed: boolean
+  /** Các câu đã bấm Quên trong lượt này. */
+  missedIds: readonly string[]
+}
+type Result = Pick<Progress, 'answered' | 'missedIds'>
+
+type SessionProps = { initial: readonly ReviewCard[]; onDone: (result: Result) => void }
+
+function Session({ initial, onDone }: SessionProps) {
+  const { answer, undoAnswer } = useLearner()
   const player = usePlayer()
   const { play } = player
-  const [queue, setQueue] = useState(initial)
-  const [answered, setAnswered] = useState(0)
-  const [isRevealed, setIsRevealed] = useState(false)
+  const [progress, setProgress] = useState<Progress>({ queue: initial, answered: 0, isRevealed: false, missedIds: [] })
+  /** Trạng thái ngay trước câu trả lời gần nhất, để sửa khi bấm nhầm. */
+  const [previous, setPrevious] = useState<{ progress: Progress; answer: Answer } | null>(null)
+  const { queue, answered, isRevealed } = progress
   const card = queue[0]
   const phrase = findPhrase(card.phraseId)
 
@@ -85,19 +100,30 @@ function Session({ initial, onDone }: { initial: readonly ReviewCard[]; onDone: 
   if (!phrase) return null
 
   const reveal = () => {
-    setIsRevealed(true)
+    setProgress({ ...progress, isRevealed: true })
     if (card.direction === 'noi') void play(phrase.id, phrase)
   }
   const submit = (value: Answer) => {
     player.stop()
     const next = answer(card, value)
     const rest = queue.slice(1)
-    const remaining = shouldRepeatInSession(next, new Date()) ? [...rest, next] : rest
-    if (remaining.length === 0) return onDone(answered + 1)
-    setAnswered(answered + 1)
-    setIsRevealed(false)
-    setQueue(remaining)
+    const after: Progress = {
+      queue: shouldRepeatInSession(next, new Date()) ? [...rest, next] : rest,
+      answered: answered + 1,
+      isRevealed: false,
+      missedIds: value === 'quen' ? [...new Set([...progress.missedIds, phrase.id])] : progress.missedIds,
+    }
+    if (after.queue.length === 0) return onDone(after)
+    setPrevious({ progress, answer: value })
+    setProgress(after)
     scrollTo(0, 0)
+  }
+  const undo = () => {
+    if (!previous) return
+    player.stop()
+    undoAnswer(previous.progress.queue[0])
+    setProgress(previous.progress)
+    setPrevious(null)
   }
 
   return (
@@ -121,9 +147,34 @@ function Session({ initial, onDone }: { initial: readonly ReviewCard[]; onDone: 
       {isRevealed ? (
         <Back card={card} phrase={phrase} player={player} />
       ) : (
-        <Front card={card} phrase={phrase} player={player} />
+        <>
+          <Front card={card} phrase={phrase} player={player} />
+          {previous && (
+            <Button variant="quiet" className="self-center text-base!" onClick={undo}>
+              Vừa bấm “{ANSWER_LABELS[previous.answer]}”. Sửa lại
+            </Button>
+          )}
+        </>
       )}
     </ExercisePage>
+  )
+}
+
+/** Nghe lại các câu vừa quên, lúc còn nhớ là mình quên. */
+function MissedPhrases({ ids }: { ids: readonly string[] }) {
+  const player = usePlayer()
+  const phrases = ids.flatMap((id) => findPhrase(id) ?? [])
+  if (phrases.length === 0) return null
+  return (
+    <section className="mt-6 text-left text-lg">
+      <h2 className="text-xl font-bold">Vừa quên {phrases.length} câu</h2>
+      <PlayFailureNotice failure={player.failure} />
+      <ul className="divide-y divide-line">
+        {phrases.map((phrase) => (
+          <PhraseRow key={phrase.id} phrase={phrase} player={player} />
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -136,13 +187,13 @@ export function ReviewPage() {
   const known = cards.filter((card) => findPhrase(card.phraseId))
   // Chốt danh sách lúc bắt đầu lượt, để câu trả lời không làm xáo hàng đợi.
   const [round, setRound] = useState<Round>(() => ({ cards: reviewRound(known, new Date()), number: 1 }))
-  const [reviewed, setReviewed] = useState<number | null>(null)
+  const [reviewed, setReviewed] = useState<Result | null>(null)
 
   if (round.cards.length > 0 && reviewed === null) {
-    const finish = (count: number) => {
+    const finish = (result: Result) => {
       playEffect('xong')
       finishTask('on')
-      setReviewed(count)
+      setReviewed(result)
     }
     return <Session key={round.number} initial={round.cards} onDone={finish} />
   }
@@ -156,7 +207,7 @@ export function ReviewPage() {
   }
   return (
     <GameScreen
-      title={reviewed === null ? 'Chưa có thẻ cần ôn' : `Xong ${reviewed} lượt ôn`}
+      title={reviewed === null ? 'Chưa có thẻ cần ôn' : `Xong ${reviewed.answered} lượt ôn`}
       mood={reviewed === null ? 'vui' : 'mung'}
       actions={
         left > 0 ? (
@@ -170,9 +221,10 @@ export function ReviewPage() {
         {left > 0
           ? `Còn ${left} thẻ. Nghỉ một chút rồi ôn tiếp cũng được.`
           : upcoming
-            ? `Thẻ tiếp theo tới hạn lúc ${new Date(upcoming).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}.`
+            ? `Thẻ tiếp theo tới hạn ${whenLabel(new Date(upcoming), new Date())}.`
             : 'Học xong một chặng thì thẻ sẽ xuất hiện ở đây.'}
       </p>
+      {reviewed && <MissedPhrases ids={reviewed.missedIds} />}
     </GameScreen>
   )
 }

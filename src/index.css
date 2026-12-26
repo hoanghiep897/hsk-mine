@@ -203,6 +203,42 @@
   }
 }
 
+/* Gợi ý phím tắt, chỉ hiện khi dùng chuột. Phần sau dấu gạch chéo rỗng để trình đọc màn hình bỏ qua. */
+@media (hover: hover) and (pointer: fine) {
+  main,
+  footer {
+    counter-reset: choice;
+  }
+  [data-choice] {
+    counter-increment: choice;
+  }
+  [data-choice]::before,
+  [data-listen]::after,
+  [data-enter] [data-variant='primary']::after {
+    border: 1px solid currentColor;
+    border-radius: 0.375rem;
+    padding: 0 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    opacity: 0.7;
+  }
+  [data-choice]::before {
+    content: counter(choice) / '';
+  }
+  [data-listen]::after {
+    content: 'N' / '';
+  }
+  [data-listen].rounded-full::after {
+    position: absolute;
+    bottom: 0.2rem;
+    border: 0;
+  }
+  [data-enter] [data-variant='primary']:not([data-choice])::after {
+    content: 'Enter' / '';
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tone-draw path,
   .blink,

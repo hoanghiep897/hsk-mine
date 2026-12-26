@@ -22,6 +22,7 @@ import { LessonRoute } from '../features/shared/LessonRoute'
 import { MilestoneToast } from '../features/shared/MilestoneToast'
 import { SpeakingPage } from '../features/speaking/SpeakingPage'
 import { LessonTonesPage, TonesPage } from '../features/tones/TonesPage'
+import { useShortcuts } from './useShortcuts'
 
 /** Trang mới luôn mở từ đầu trang, không giữ vị trí cuộn của trang trước. */
 function ScrollToTop() {
@@ -36,6 +37,7 @@ function ScrollToTop() {
 /** HashRouter chạy được trong Capacitor và khi mở offline mà không cần cấu hình máy chủ. */
 export function App() {
   const [drafts] = useState(createLegDrafts)
+  useShortcuts()
   return (
     <LegDraftsContext value={drafts}>
       <HashRouter>

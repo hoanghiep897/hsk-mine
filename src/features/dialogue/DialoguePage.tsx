@@ -76,13 +76,14 @@ export function DialoguePage({ lesson }: { lesson: Lesson }) {
         isCountHidden
         footer={
           <div className="space-y-2">
-            <Button className="w-full" onClick={() => start('chon')}>
-              Bắt đầu, có gợi ý
+            {/* Đã đóng một lần thì mời tự nói, vì nhớ ra câu có ích hơn chọn câu. */}
+            <Button className="w-full" onClick={() => start(hasPlayed ? 'tu-noi' : 'chon')}>
+              {hasPlayed ? 'Tự nói, không gợi ý' : 'Bắt đầu, có gợi ý'}
             </Button>
             {hasPlayed ? (
               <div className="grid grid-cols-2 gap-2">
-                <Button variant="secondary" onClick={() => start('tu-noi')}>
-                  Tự nói
+                <Button variant="secondary" onClick={() => start('chon')}>
+                  Có gợi ý
                 </Button>
                 <Button variant="secondary" onClick={() => start('chon', true)}>
                   Đổi vai

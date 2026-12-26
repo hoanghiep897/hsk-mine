@@ -112,7 +112,7 @@ export function ExercisePage({ title, closeTo, step, total, children, footer, to
         </div>
       </header>
       <main className={`${COLUMN} flex flex-1 flex-col overflow-x-clip py-6`}>{children}</main>
-      {footer && <footer className={`sticky bottom-0 border-t has-[[data-footer-slot]:empty]:hidden ${tone ? FOOTER_TONES[tone] : 'border-line bg-page'}`}>
+      {footer && <footer data-enter className={`sticky bottom-0 border-t has-[[data-footer-slot]:empty]:hidden ${tone ? FOOTER_TONES[tone] : 'border-line bg-page'}`}>
         <div className={`${COLUMN} pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]`}>{footer}</div>
       </footer>}
       {isLeaving && confirmExit && (

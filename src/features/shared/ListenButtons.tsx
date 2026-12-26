@@ -14,6 +14,7 @@ export function ListenButtons({ player, name, clip, variant = 'secondary' }: Pro
     <div className="flex gap-3">
       <Button
         variant={variant}
+        data-listen
         icon={player.playing === name ? 'stop' : 'play'}
         className="flex-1 px-3! whitespace-nowrap"
         onClick={() => toggle(name, 'normal')}

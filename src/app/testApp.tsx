@@ -12,6 +12,7 @@ export const EMPTY: Snapshot = { cards: [], lessons: [], days: [], settings: DEF
 /** Giả lập các thứ jsdom thiếu. Gọi một lần ở đầu file test. */
 export function setUpBrowser() {
   beforeEach(() => {
+    localStorage.clear()
     vi.stubGlobal('scrollTo', () => Promise.resolve())
     vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }))
     Element.prototype.scrollIntoView = () => undefined

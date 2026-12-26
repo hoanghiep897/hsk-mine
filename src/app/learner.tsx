@@ -13,6 +13,8 @@ type Learner = Snapshot & {
   /** Xong một chặng: thêm thẻ ôn cho các câu vừa học. Câu trả lời sai thì tới hạn ngay. */
   finishLeg(lesson: Lesson, legIndex: number, phraseIds: readonly string[], missedIds: readonly string[]): void
   answer(card: ReviewCard, answer: Answer): ReviewCard
+  /** Trả thẻ về như trước khi trả lời, dùng khi bấm nhầm. */
+  undoAnswer(card: ReviewCard): void
   /** Xong một việc trong ngày. Lượt ôn và trò luyện tập cũng tính là có học hôm đó. */
   finishTask(task: DailyTask): void
   updateSettings(changes: Partial<Settings>): void
@@ -29,6 +31,8 @@ export function useLearner(): Learner {
 
 const SAVE_ERROR = 'Không lưu được tiến độ trên máy này. Bộ nhớ có thể đã đầy hoặc bạn đang mở tab ẩn danh.'
 const addDay = (days: readonly string[], day: string) => (days.includes(day) ? [...days] : [...days, day])
+
+const withCard = (cards: readonly ReviewCard[], card: ReviewCard) => cards.map((item) => (item.id === card.id ? card : item))
 
 /** Áp giao diện sáng/tối; 'auto' đi theo máy. */
 function useTheme(theme: Settings['theme']) {
@@ -124,11 +128,15 @@ export function LearnerProvider({ initial, store, children }: Props) {
         const next = answerCard(card, answer, now)
         commit({
           ...current,
-          cards: current.cards.map((item) => (item.id === next.id ? next : item)),
+          cards: withCard(current.cards, next),
           days: addDay(current.days, day),
         })
         void save((target) => Promise.all([target.saveCard(next), target.addDay(day)]))
         return next
+      },
+      undoAnswer(card) {
+        commit({ ...latest.current, cards: withCard(latest.current.cards, card) })
+        void save((target) => target.saveCard(card))
       },
       finishTask: (task) => recordTask(task, new Date()),
       updateSettings(changes) {

@@ -127,7 +127,37 @@ test('ôn tập: trả lời Quên thì thẻ quay lại trong cùng lượt', a
   await user.click(button('Xem đáp án'))
   await user.click(button(/^Dễ/))
   expect(screen.getByText('Xong 2 lượt ôn')).toBeTruthy()
+  expect(screen.getByText('Vừa quên 1 câu')).toBeTruthy()
   expect(store.saveCard).toHaveBeenCalledTimes(2)
+})
+
+test('ôn tập: bấm nhầm thì sửa lại được, lịch ôn trở về như cũ', async () => {
+  const cards = createCards([lesson.phrases[0].id], new Date(Date.now() - 1000))
+  const { user, store } = open('/on-tap', { initial: { ...EMPTY, cards } })
+  await user.click(button('Xem đáp án'))
+  await user.click(button(/^Quên/))
+  await user.click(button(/Sửa lại/))
+  const restored = store.saveCard.mock.lastCall?.[0]
+  expect(cards).toContainEqual(restored)
+  // Thẻ cũ hiện lại kèm đáp án, và lượt Quên không còn được tính.
+  for (let index = 0; index < cards.length; index++) {
+    if (index > 0) await user.click(button('Xem đáp án'))
+    await user.click(button(/^Dễ/))
+  }
+  expect(screen.getByText(`Xong ${cards.length} lượt ôn`)).toBeTruthy()
+  expect(screen.queryByText(/Vừa quên/)).toBeNull()
+})
+
+test('phím tắt: Enter đi tiếp, số để chọn, N để nghe', async () => {
+  const cards = createCards([lesson.phrases[0].id], new Date(Date.now() - 1000)).slice(0, 1)
+  const { user, play } = open('/on-tap', { initial: { ...EMPTY, cards } })
+  await user.keyboard('{Enter}')
+  expect(button(/^Quên/)).toBeTruthy()
+  const before = play.mock.calls.length
+  await user.keyboard('n')
+  expect(play.mock.calls.length).toBe(before + 1)
+  await user.keyboard('4')
+  expect(screen.getByText('Xong 1 lượt ôn')).toBeTruthy()
 })
 
 test('đóng vai: chọn sai được báo nghĩa, chọn đúng rồi mới đi tiếp', async () => {

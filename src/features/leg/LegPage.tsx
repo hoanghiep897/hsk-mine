@@ -11,7 +11,7 @@ import { ExercisePage, TabPage } from '../../ui/Shell'
 import { PlayFailureNotice } from '../shared/audioMessages'
 import { learnedPhrases } from '../shared/learned'
 import { lessonPath } from '../shared/lessonParts'
-import { LegDraftsContext, type Item, type LegDraft } from './drafts'
+import { legKey, LegDraftsContext, type Item, type LegDraft } from './drafts'
 import { LegDone } from './LegDone'
 import { FooterContext, type FooterTone } from './StepFooter'
 import { GuessStep } from './steps/GuessStep'
@@ -63,7 +63,7 @@ function LegSession({ lesson, legIndex }: { lesson: Lesson; legIndex: number }) 
   const episode = findEpisode(lesson.id)
   const leg = episode.legs[legIndex]
   const drafts = useContext(LegDraftsContext)
-  const draftKey = `${lesson.id}/${legIndex}`
+  const draftKey = legKey(lesson.id, legIndex)
   const [state, setState] = useState<LegDraft>(() => {
     const known = learnedPhrases(cards).filter((phrase) => !leg.phrases.includes(phrase.id))
     const steps = buildLeg({ lesson, leg, known, toneSets })
@@ -114,7 +114,7 @@ function LegSession({ lesson, legIndex }: { lesson: Lesson; legIndex: number }) 
       total={queue.length}
       isCountHidden
       tone={tone}
-      confirmExit={index > 0 ? 'Bạn quay lại lúc nào cũng được. Nếu chưa tắt app thì học tiếp từ đúng chỗ này.' : undefined}
+      confirmExit={index > 0 ? 'Bạn quay lại lúc nào cũng được, app sẽ học tiếp từ đúng chỗ này.' : undefined}
       footer={<div ref={setFooter} data-footer-slot />}
     >
       <PlayFailureNotice failure={player.failure} />

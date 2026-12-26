@@ -15,6 +15,7 @@ export function Keypad({ value, onChange }: Props) {
         </output>
         <button
           type="button"
+          data-key="Backspace"
           disabled={value === ''}
           onClick={() => onChange(value.slice(0, -1))}
           className="min-h-14 w-18 font-bold text-brand disabled:opacity-40"
@@ -27,6 +28,7 @@ export function Keypad({ value, onChange }: Props) {
           <button
             key={digit}
             type="button"
+            data-key={digit}
             onClick={() => press(digit)}
             className="min-h-16 rounded-2xl bg-surface text-3xl font-bold transition-transform active:scale-95"
           >

@@ -22,9 +22,10 @@ export function OptionButton({ state, onChoose, children }: Props) {
   return (
     <button
       type="button"
+      data-choice
       disabled={state !== 'open'}
       onClick={onChoose}
-      className={`flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 px-4 py-2 text-left text-xl font-medium ${LOOKS[state]}`}
+      className={`relative flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 px-4 py-2 text-left text-xl font-medium ${LOOKS[state]}`}
     >
       <span className="flex-1">{children}</span>
       {state === 'correct' && (
