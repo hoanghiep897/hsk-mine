@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { toneOf } from '../../../core/content/pinyin'
 import type { DrillSound } from '../../../core/content/schema'
+import { toneHint } from '../../../core/practice/toneMix'
+import { Button } from '../../../ui/Button'
 import { Pinyin, TONE_NAMES } from '../../../ui/Pinyin'
 import { BigListenButton } from '../../shared/BigListenButton'
 import { OptionButton, optionState } from '../../shared/OptionButton'
@@ -26,22 +28,33 @@ export function ToneStep({ step, player, onResult, onNext }: StepProps<'thanh'>)
         <BigListenButton player={player} name={target.id} clip={target} isCompact={chosen !== null} />
       </div>
       {chosen && (
-        <div className="mb-5 flex items-end justify-between gap-3">
+        <div className="mb-5 flex items-end justify-between gap-3 short:mb-2">
           <Pinyin pinyin={target.pinyin} sandhi={[]} isPlaying={player.playing === target.id} />
           <p className="text-xl">{target.meaning}</p>
         </div>
       )}
-      <div className="mt-auto space-y-3">
+      <div className="mt-auto space-y-3 short:space-y-2">
         {options.filter((option) => !chosen || option === target || option === chosen).map((option) => (
           <OptionButton key={option.id} state={optionState(option, target, chosen)} onChoose={() => choose(option)}>
             <ToneOption sound={option} />
           </OptionButton>
         ))}
+        {chosen && chosen !== target && (
+          <div className="flex items-center gap-2">
+            <span className="text-base text-muted">So sánh:</span>
+            {options.filter((option) => option === target || option === chosen).map((sound) => (
+              <Button key={sound.id} variant="secondary" icon="play" className="flex-1 px-2! short:min-h-11!" onClick={() => void play(`so-${sound.id}`, sound)}>
+                {sound.pinyin}
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
       {chosen && (
         <VerdictFooter
           isCorrect={chosen === target}
           title={chosen === target ? 'Tai tốt đấy!' : `Đây là ${TONE_NAMES[toneOf(target.pinyin)].toLowerCase()}`}
+          detail={toneHint([toneOf(target.pinyin), toneOf(chosen.pinyin)])}
           onNext={onNext}
         />
       )}

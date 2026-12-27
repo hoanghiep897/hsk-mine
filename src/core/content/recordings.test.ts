@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import recordings from '../../../content/recordings.json'
-import { lessons, overheard, pairSets, toneSets } from './loadContent'
+import { lessons, letterRules, messages, overheard, pairSets, toneSets } from './loadContent'
 import { linkRecordings, missingFiles, recordingKey, unknownFiles } from './recordings'
 
 const NO_AUDIO = { normal: null, slow: null }
@@ -33,7 +33,8 @@ test('mọi câu trong app đều có tên trong bảng thu âm', () => {
   const keys = new Set(recordings.map(({ hanzi, pinyin }) => recordingKey(hanzi, pinyin)))
   const spoken = [
     ...lessons.flatMap((lesson) => [...lesson.phrases, ...lesson.dialogue.lines, ...lesson.intro.flatMap((card) => card.examples)]),
-    ...overheard.flatMap((item) => item.lines),
+    ...[...overheard, ...messages].flatMap((item) => item.lines),
+    ...letterRules.flatMap((rule) => rule.examples),
     ...[...toneSets, ...pairSets].flatMap((set) => set.sounds),
   ]
   expect(spoken.filter(({ hanzi, pinyin }) => !keys.has(recordingKey(hanzi, pinyin)))).toEqual([])

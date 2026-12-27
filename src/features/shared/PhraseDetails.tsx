@@ -10,9 +10,9 @@ export function UtteranceView({ item, isPlaying, size }: { item: Spoken; isPlayi
   return (
     <div>
       <Pinyin pinyin={item.pinyin} sandhi={item.sandhi} isPlaying={isPlaying} size={size} />
-      <p className="mt-3 text-xl font-medium">{item.meaning}</p>
+      <p className="mt-3 text-xl font-medium short:mt-1">{item.meaning}</p>
       {settings.showHanzi && (
-        <p lang="zh-CN" className="mt-1 text-base text-muted">
+        <p lang="zh-CN" className="mt-1 text-base text-muted short:mt-0">
           {item.hanzi}
         </p>
       )}

@@ -1,4 +1,4 @@
-export type Effect = 'dung' | 'sai' | 'xong'
+export type Effect = 'dung' | 'sai' | 'xong' | 'chuong'
 
 export interface SoundEffects {
   play(effect: Effect): void
@@ -21,6 +21,12 @@ const TUNES: Readonly<Record<Effect, readonly Note[]>> = {
     { hertz: 659, at: 0.13, length: 0.14 },
     { hertz: 784, at: 0.26, length: 0.14 },
     { hertz: 1047, at: 0.39, length: 0.4 },
+  ],
+  chuong: [
+    { hertz: 784, at: 0, length: 0.18 },
+    { hertz: 988, at: 0.16, length: 0.18 },
+    { hertz: 784, at: 0.32, length: 0.18 },
+    { hertz: 988, at: 0.48, length: 0.36 },
   ],
 }
 /** Nhỏ hơn giọng đọc để không lấn át câu tiếng Trung. */

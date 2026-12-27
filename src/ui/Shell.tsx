@@ -1,17 +1,28 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { Button } from './Button'
+import { dropDoubleTap } from './doubleTap'
 import { Icon, type IconName } from './icons'
 import { onPlainClick, useLeave, useSystemBack } from './navigation'
 
-const NAV: readonly { to: string; label: string; icon: IconName }[] = [
-  { to: '/', label: 'Học', icon: 'home' },
-  { to: '/luyen-tap', label: 'Luyện tập', icon: 'cards' },
+type NavItem = { to: string; label: string; icon: IconName }
+const HOME: NavItem = { to: '/', label: 'Học', icon: 'home' }
+const PRACTICE: NavItem = { to: '/luyen-tap', label: 'Luyện tập', icon: 'cards' }
+const NAV: readonly NavItem[] = [
+  HOME,
+  PRACTICE,
   { to: '/so-cau', label: 'Sổ câu', icon: 'book' },
   { to: '/cai-dat', label: 'Cài đặt', icon: 'settings' },
 ]
 
-const COLUMN = 'mx-auto w-full max-w-lg px-5'
+/** Mục đang sáng ở thanh đáy. Trang con thì sáng mục chứa nó: các trò và phần ôn thuộc Luyện tập, tập truyện và album thuộc Học. */
+function sectionOf(pathname: string): string {
+  const own = NAV.find(({ to }) => to === pathname)
+  if (own) return own.to
+  return pathname === '/album' || pathname.startsWith('/thu-suc/') || pathname.startsWith('/bai/') ? HOME.to : PRACTICE.to
+}
+
+const COLUMN = 'mx-auto w-full max-w-lg px-5 sideways:max-w-3xl sideways:pr-[max(1.25rem,env(safe-area-inset-right))] sideways:pl-[max(1.25rem,env(safe-area-inset-left))]'
 
 /** Từ Học sang mục khác rồi bấm back thì về Học, dù đã xem qua mấy mục. Bấm mục đang mở thì cuộn lên đầu. */
 function useOpenTab(): (to: string) => void {
@@ -23,10 +34,12 @@ function useOpenTab(): (to: string) => void {
 /** Màn hình chính, có thanh điều hướng ở dưới. */
 export function TabPage({ children }: { children: ReactNode }) {
   const openTab = useOpenTab()
-  const isHome = useLocation().pathname === '/'
+  const { pathname } = useLocation()
+  const isHome = pathname === HOME.to
+  const section = sectionOf(pathname)
   return (
     <div className="flex min-h-dvh flex-col">
-      <main className={`${COLUMN} flex-1 pt-[max(1.5rem,env(safe-area-inset-top))] pb-8`}>{children}</main>
+      <main className={`${COLUMN} flex-1 overflow-x-clip pt-[max(1.5rem,env(safe-area-inset-top))] pb-8`}>{children}</main>
       <nav className="sticky bottom-0 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
         <ul className="mx-auto flex max-w-lg">
           {NAV.map(({ to, label, icon }) => (
@@ -34,9 +47,7 @@ export function TabPage({ children }: { children: ReactNode }) {
               <NavLink
                 to={to}
                 onClick={isHome && to !== '/' ? undefined : onPlainClick(() => openTab(to))}
-                className={({ isActive }) =>
-                  `flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm font-medium ${isActive ? 'text-brand' : 'text-muted'}`
-                }
+                className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-center text-sm leading-tight font-medium sideways:min-h-12 sideways:flex-row sideways:gap-2 ${to === section ? 'text-brand' : 'text-muted'}`}
               >
                 <Icon name={icon} />
                 {label}
@@ -141,7 +152,7 @@ export function ExercisePage({ title, closeTo, onClose, step, total, children, f
         </div>
       </header>
       <main className={`${COLUMN} flex flex-1 flex-col overflow-x-clip py-6 short:py-3`}>{children}</main>
-      {footer && <footer data-enter className={`sticky bottom-0 border-t has-[[data-footer-slot]:empty]:hidden ${tone ? FOOTER_TONES[tone] : 'border-line bg-page'}`}>
+      {footer && <footer data-enter onClickCapture={dropDoubleTap} className={`sticky bottom-0 border-t has-[[data-footer-slot]:empty]:hidden ${tone ? FOOTER_TONES[tone] : 'border-line bg-page'}`}>
         <div className={`${COLUMN} pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]`}>{footer}</div>
       </footer>}
       {isLeaving && question && (

@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { milestones, newlyReached, visibleMilestones, nearestMilestone } from './milestones'
 import { longestStreak } from './progress'
 
-const none = { learned: 0, days: [], episodes: 0, bestSprint: 0, now: new Date(2026, 2, 5, 12) }
+const none = { learned: 0, days: [], episodes: 0, bestSprint: 0, endings: 0, now: new Date(2026, 2, 5, 12) }
 
 test('chuỗi dài nhất vẫn được giữ sau khi nghỉ, kể cả qua tháng', () => {
   expect(longestStreak(['2026-02-27', '2026-02-28', '2026-03-01', '2026-03-05'])).toBe(3)
@@ -25,7 +25,11 @@ test('báo mốc vừa đạt, nhưng im lặng khi vừa nhập file sao lưu',
 
 test('mỗi loại chỉ hiện mốc đã đạt và một mốc kế tiếp', () => {
   const ids = visibleMilestones(milestones({ ...none, learned: 35 })).map((item) => item.id)
-  expect(ids).toEqual(['cau-10', 'cau-30', 'cau-60', 'ngay-3', 'tap-1', 'thu-thach-10'])
+  expect(ids).toEqual(['cau-10', 'cau-30', 'cau-60', 'ngay-3', 'tap-1', 'thu-thach-10', 'ket-cuc-1'])
+})
+
+test('gặp kết cục đầu tiên thì có mốc', () => {
+  expect(newlyReached(milestones(none), milestones({ ...none, endings: 1 }))?.title).toBe('Kết cục đầu tiên')
 })
 
 test('người mới chưa có mốc nào để gợi ý', () => {

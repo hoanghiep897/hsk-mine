@@ -1,0 +1,687 @@
+{
+  "id": "xem-hang",
+  "stage": "cong-tac",
+  "order": 18,
+  "title": "Xem hàng ở xưởng",
+  "goal": "Hỏi chất liệu, so sánh hai mẫu, hỏi số lượng và xin hàng mẫu.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "So sánh bằng 比",
+      "body": "Đặt 比 (bǐ) giữa hai thứ rồi nói tính từ: A 比 B 大 là A to hơn B. Không cần từ nào cho chữ “hơn”.",
+      "examples": [
+        {
+          "hanzi": "比这个大",
+          "pinyin": "bǐ zhège dà",
+          "sandhi": [],
+          "meaning": "to hơn cái này",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "比那个便宜",
+          "pinyin": "bǐ nàge piányi",
+          "sandhi": [],
+          "meaning": "rẻ hơn cái kia",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Được hay không được",
+      "body": "Lặp lại chữ đó với 不 ở giữa là thành câu hỏi, không cần 吗. Chữ 不 lúc này đọc nhẹ.",
+      "examples": [
+        {
+          "hanzi": "能不能",
+          "pinyin": "néng bu néng",
+          "sandhi": [],
+          "meaning": "có được không",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "好不好",
+          "pinyin": "hǎo bu hǎo",
+          "sandhi": [],
+          "meaning": "được không",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l18-hang-mau",
+      "hanzi": "我想看一下样品。",
+      "pinyin": "Wǒ xiǎng kàn yīxià yàngpǐn.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Tôi muốn xem hàng mẫu.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "看",
+          "reading": "khán",
+          "hint": "xem"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ",
+          "hint": "một chút"
+        },
+        {
+          "hanzi": "样品",
+          "reading": "dạng phẩm",
+          "hint": "hàng mẫu"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-chat-lieu",
+      "hanzi": "这是什么材料？",
+      "pinyin": "Zhè shì shénme cáiliào?",
+      "sandhi": [],
+      "meaning": "Cái này làm bằng gì?",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "什么",
+          "reading": "thập ma",
+          "hint": "cái gì"
+        },
+        {
+          "hanzi": "材料",
+          "reading": "tài liệu",
+          "hint": "chất liệu"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": "材料 đúng là “tài liệu”, nhưng trong xưởng thì nghĩa là chất liệu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-chat-luong",
+      "hanzi": "质量很好。",
+      "pinyin": "Zhìliàng hěn hǎo.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "hén",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Chất lượng rất tốt.",
+      "hanviet": [
+        {
+          "hanzi": "质量",
+          "reading": "chất lượng"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận",
+          "hint": "rất"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": "Nghe gần giống chữ “chất lượng” của ta.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-to-hon",
+      "hanzi": "这个比那个大。",
+      "pinyin": "Zhège bǐ nàge dà.",
+      "sandhi": [],
+      "meaning": "Cái này to hơn cái kia.",
+      "hanviet": [
+        {
+          "hanzi": "这个",
+          "reading": "giá cá"
+        },
+        {
+          "hanzi": "比",
+          "reading": "tỉ",
+          "hint": "so với"
+        },
+        {
+          "hanzi": "那个",
+          "reading": "na cá"
+        },
+        {
+          "hanzi": "大",
+          "reading": "đại"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-mau-nay-hon",
+      "hanzi": "我更喜欢这个颜色。",
+      "pinyin": "Wǒ gèng xǐhuan zhège yánsè.",
+      "sandhi": [],
+      "meaning": "Tôi thích màu này hơn.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "更",
+          "reading": "cánh",
+          "hint": "càng, hơn"
+        },
+        {
+          "hanzi": "喜欢",
+          "reading": "hỉ hoan"
+        },
+        {
+          "hanzi": "这个",
+          "reading": "giá cá"
+        },
+        {
+          "hanzi": "颜色",
+          "reading": "nhan sắc",
+          "hint": "màu"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-lam-nho-hon",
+      "hanzi": "能不能做小一点？",
+      "pinyin": "Néng bu néng zuò xiǎo yīdiǎn?",
+      "sandhi": [
+        {
+          "index": 5,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Làm nhỏ hơn một chút được không?",
+      "hanviet": [
+        {
+          "hanzi": "能不能",
+          "reading": "năng bất năng"
+        },
+        {
+          "hanzi": "做",
+          "reading": "tố",
+          "hint": "làm"
+        },
+        {
+          "hanzi": "小",
+          "reading": "tiểu"
+        },
+        {
+          "hanzi": "一点",
+          "reading": "nhất điểm"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": "Đổi 小 thành 大, 长 (cháng, dài) hoặc 短 (duǎn, ngắn).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-it-nhat",
+      "hanzi": "最少要买多少？",
+      "pinyin": "Zuì shǎo yào mǎi duōshao?",
+      "sandhi": [],
+      "meaning": "Phải mua ít nhất bao nhiêu?",
+      "hanviet": [
+        {
+          "hanzi": "最少",
+          "reading": "tối thiểu"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu",
+          "hint": "phải"
+        },
+        {
+          "hanzi": "买",
+          "reading": "mãi"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": "最少 chính là “tối thiểu”.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-mot-ngay-lam",
+      "hanzi": "一天能做多少个？",
+      "pinyin": "Yī tiān néng zuò duōshao gè?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Một ngày làm được bao nhiêu cái?",
+      "hanviet": [
+        {
+          "hanzi": "一天",
+          "reading": "nhất thiên"
+        },
+        {
+          "hanzi": "能",
+          "reading": "năng"
+        },
+        {
+          "hanzi": "做",
+          "reading": "tố"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu"
+        },
+        {
+          "hanzi": "个",
+          "reading": "cá"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-chup-hinh",
+      "hanzi": "可以拍照吗？",
+      "pinyin": "Kěyǐ pāizhào ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Chụp ảnh được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "拍照",
+          "reading": "phách chiếu",
+          "hint": "chụp ảnh"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": "Trong xưởng hay bảo tàng thì nên hỏi trước khi chụp.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l18-mang-mau-ve",
+      "hanzi": "可以带一个样品回去吗？",
+      "pinyin": "Kěyǐ dài yī gè yàngpǐn huíqù ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Mang một cái mẫu về được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "带",
+          "reading": "đái",
+          "hint": "mang"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        },
+        {
+          "hanzi": "样品",
+          "reading": "dạng phẩm"
+        },
+        {
+          "hanzi": "回去",
+          "reading": "hồi khứ",
+          "hint": "về"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "xem-hang",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Trong xưởng",
+    "situation": "Xưởng của quản lý Trần làm đồ gia dụng. Bà ấy đặt lên bàn một chiếc hộp nhỏ.",
+    "roles": [
+      {
+        "id": "tran",
+        "name": "Quản lý Trần"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l18-d1",
+        "role": "tran",
+        "hanzi": "您好！欢迎来我们工厂！",
+        "pinyin": "Nín hǎo! Huānyíng lái wǒmen gōngchǎng!",
+        "sandhi": [],
+        "meaning": "Xin chào! Chào mừng đến xưởng chúng tôi!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l18-d2",
+        "role": "ban",
+        "hanzi": "您好，陈经理！我想看一下样品。",
+        "pinyin": "Nín hǎo, Chén jīnglǐ! Wǒ xiǎng kàn yīxià yàngpǐn.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "Wó",
+            "rule": "3-3"
+          },
+          {
+            "index": 8,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Xin chào quản lý Trần! Tôi muốn xem hàng mẫu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l18-d3",
+        "role": "tran",
+        "hanzi": "好的，请看，这是新的。",
+        "pinyin": "Hǎo de, qǐng kàn, zhè shì xīn de.",
+        "sandhi": [],
+        "meaning": "Vâng, mời xem, đây là mẫu mới.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l18-d4",
+        "role": "ban",
+        "hanzi": "质量很好。这是什么材料？",
+        "pinyin": "Zhìliàng hěn hǎo. Zhè shì shénme cáiliào?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "hén",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chất lượng rất tốt. Cái này làm bằng gì?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l18-d5",
+        "role": "tran",
+        "hanzi": "是竹子，很轻。",
+        "pinyin": "Shì zhúzi, hěn qīng.",
+        "sandhi": [],
+        "meaning": "Bằng tre, rất nhẹ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l18-d6",
+        "role": "ban",
+        "hanzi": "能不能做小一点？",
+        "pinyin": "Néng bu néng zuò xiǎo yīdiǎn?",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Làm nhỏ hơn một chút được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l18-d7",
+        "role": "tran",
+        "hanzi": "没问题，一个星期可以做好。",
+        "pinyin": "Méi wèntí, yī gè xīngqī kěyǐ zuòhǎo.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 7,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Không vấn đề gì, một tuần là làm xong.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l18-d8",
+        "role": "ban",
+        "hanzi": "太好了！可以带一个样品回去吗？",
+        "pinyin": "Tài hǎo le! Kěyǐ dài yī gè yàngpǐn huíqù ma?",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "Ké",
+            "rule": "3-3"
+          },
+          {
+            "index": 6,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Tốt quá! Mang một cái mẫu về được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

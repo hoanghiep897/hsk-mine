@@ -1,5 +1,6 @@
 import { splitPinyin } from '../content/pinyin'
 import type { DrillSound, IntroCard, Lesson, Phrase, StoryLeg, ToneSet } from '../content/schema'
+import { pickDistractors } from './distractors'
 import { shuffle, type Random } from './quiz'
 
 /** Một bước nhỏ trong chặng. */
@@ -98,7 +99,7 @@ export function buildLeg(input: LegInput): Step[] {
   const listen = (phrase: Phrase, isWarmUp = false): Step => ({
     kind: 'nghe',
     phrase,
-    options: pickOptions(phrase, isWarmUp ? [...known.slice(-RECENT_COUNT), ...outside] : pool, LISTEN_OPTIONS, random),
+    options: shuffle([phrase, ...pickDistractors(phrase, isWarmUp ? [...known, ...outside] : pool, LISTEN_OPTIONS - 1, random)], random),
     isWarmUp,
   })
   const tips = leg.tips.map((index): Step => ({ kind: 'meo', card: lesson.intro[index] }))

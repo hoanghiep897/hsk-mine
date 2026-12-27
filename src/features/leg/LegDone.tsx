@@ -27,9 +27,9 @@ function Stars({ count }: { count: number }) {
   )
 }
 
-type Props = { lesson: Lesson; episode: Episode; legIndex: number; phrases: readonly Phrase[]; missCount: number }
+type Props = { lesson: Lesson; episode: Episode; legIndex: number; phrases: readonly Phrase[]; missCount: number; isReplay: boolean }
 
-export function LegDone({ lesson, episode, legIndex, phrases, missCount }: Props) {
+export function LegDone({ lesson, episode, legIndex, phrases, missCount, isReplay }: Props) {
   const { lessons, days } = useLearner()
   const player = usePlayer()
   const playEffect = useFeedback()
@@ -56,7 +56,7 @@ export function LegDone({ lesson, episode, legIndex, phrases, missCount }: Props
         </div>
       }
     >
-      <Scene place={episode.place} partner={episode.partner} minhMood="mung" partnerMood="mung" className="h-44 rounded-3xl" />
+      <Scene place={episode.place} partner={episode.partner} minhMood="mung" partnerMood="mung" className="h-44 rounded-3xl sideways:hidden" />
       <div className="-mt-7">
         <Stars count={stars} />
       </div>
@@ -64,7 +64,7 @@ export function LegDone({ lesson, episode, legIndex, phrases, missCount }: Props
       <p className="mt-1 text-center text-xl">
         {streak > 1 ? `Bạn đã học ${streak} ngày liền.` : 'Hôm nay của bạn đã được thắp lửa.'}
       </p>
-      <h3 className="mt-7 text-xl font-bold">Bạn vừa học {phrases.length} câu</h3>
+      <h3 className="mt-7 text-xl font-bold">Bạn vừa {isReplay ? 'ôn lại' : 'học'} {phrases.length} câu</h3>
       <ul className="mt-2 divide-y divide-line border-y border-line">
         {phrases.map((phrase) => (
           <PhraseRow key={phrase.id} phrase={phrase} player={player} />

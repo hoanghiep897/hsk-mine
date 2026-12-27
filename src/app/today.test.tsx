@@ -3,9 +3,10 @@ import { act, cleanup, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { lessons } from '../core/content/loadContent'
-import { dayKey, PATH_PARTS } from '../core/progress/progress'
+import { PATH_PARTS } from '../core/progress/progress'
+import { calendarKey, dayKey } from '../core/progress/studyDay'
 import type { Snapshot } from '../core/progress/backup'
-import { createCards } from '../core/srs/scheduler'
+import { answerCard, createCards } from '../core/srs/scheduler'
 import type { InstallWay } from '../platform/install/installer'
 import { EMPTY, openApp, setUpBrowser } from './testApp'
 
@@ -20,11 +21,21 @@ const oneCard = createCards([lessons[0].phrases[0].id], past).slice(0, 1)
 const storyDone = lessons.map((lesson) => ({ lessonId: lesson.id, done: [...PATH_PARTS] }))
 const daysAgo = (count: number) => dayKey(new Date(Date.now() - count * 86_400_000))
 
+test('thẻ của câu đã gỡ khỏi bài không bị đếm là cần ôn', () => {
+  const cards = [...oneCard, ...createCards(['cau-da-go'], past)]
+  openApp('/luyen-tap', { ...EMPTY, cards })
+  expect(has('1 thẻ cần ôn')).toBe(true)
+  cleanup()
+  openApp('/luyen-tap', { ...EMPTY, cards: cards.slice(1) })
+  expect(has('Chưa có thẻ cần ôn')).toBe(true)
+})
+
 test('ôn xong thẻ thì việc ôn hôm nay được đánh dấu, đủ việc thì app bảo nghỉ', async () => {
-  const { user, store } = openApp('/on-tap', { ...EMPTY, cards: oneCard, lessons: storyDone })
+  const settings = { ...EMPTY.settings, today: { day: today, done: ['chang' as const, 'choi' as const] } }
+  const { user, store } = openApp('/on-tap', { ...EMPTY, cards: oneCard, lessons: storyDone, settings })
   await user.click(button('Xem đáp án'))
   await user.click(button(/^Dễ/))
-  expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ today: { day: today, done: ['on'] } }))
+  expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ today: { day: today, done: ['chang', 'choi', 'on'] } }))
   // Lượt trả lời cuối và việc "đã ôn" lưu liền nhau, không được ghi đè lên nhau.
   expect(has(/Chưa có thẻ|Thẻ tiếp theo tới hạn/)).toBe(true)
   await user.click(link('Về trang chủ'))
@@ -76,6 +87,21 @@ test('đủ việc hôm nay mà còn thời gian thì có gợi ý học thêm',
   expect(screen.getAllByRole('link', { name: /^Chơi: / })).toHaveLength(2)
 })
 
+test('chơi thêm thì không mời lại đúng trò vừa chơi hôm nay', () => {
+  const cards = createCards(lessons.slice(0, 4).flatMap(({ phrases }) => phrases.map(({ id }) => id)), new Date(Date.now() + 86_400_000))
+  const suggested = (played: string[]) => {
+    const settings = { ...EMPTY.settings, today: { day: today, done: ['chang' as const, 'choi' as const], played } }
+    openApp('/', { ...EMPTY, cards, settings, lessons: storyDone.slice(0, 4) })
+    const paths = screen.getAllByRole('link', { name: /^Chơi: / }).map((item) => item.getAttribute('href')!.slice(1))
+    cleanup()
+    return paths
+  }
+  const first = suggested([])
+  const second = suggested(first)
+  expect(second).toHaveLength(2)
+  expect(second.filter((path) => first.includes(path))).toEqual([])
+})
+
 test('trang chủ chỉ mở sẵn phần đang học', () => {
   openApp('/', { ...EMPTY, lessons: storyDone.slice(0, 3) })
   const open = [...document.querySelectorAll('details[open]')].map((item) => item.querySelector('[role=heading]')?.textContent)
@@ -91,7 +117,7 @@ test('học đủ bảy ngày mà chưa sao lưu thì trang chủ nhắc, xuất
   await user.click(button('Xuất file'))
   expect(has(/chưa được sao lưu/)).toBe(true)
   await user.click(button('Xuất file'))
-  expect(save.mock.lastCall?.[0].name).toBe(`nghe-noi-${today}.json`)
+  expect(save.mock.lastCall?.[0].name).toBe(`nghe-noi-${calendarKey(new Date())}.json`)
   expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ savedDays: 7 }))
   expect(has(/chưa được sao lưu/)).toBe(false)
 })
@@ -105,7 +131,7 @@ test('để app mở qua đêm: quay lại thì việc hôm nay và thẻ tới 
   vi.useFakeTimers({ now: new Date(2026, 5, 1, 21), toFake: ['Date'] })
   const due = new Date(2026, 5, 2, 4).toISOString()
   const cards = createCards([lessons[0].phrases[0].id], new Date()).map((card) => ({ ...card, due }))
-  openApp('/', { ...EMPTY, cards, settings: { ...EMPTY.settings, today: { day: '2026-06-01', done: ['chang'] } } })
+  openApp('/', { ...EMPTY, cards, settings: { ...EMPTY.settings, today: { day: '2026-06-01', done: ['chang', 'choi'] } } })
   expect(has('Hôm nay vậy là đủ rồi!')).toBe(true)
   vi.setSystemTime(new Date(2026, 5, 2, 7))
   act(() => void document.dispatchEvent(new Event('visibilitychange')))
@@ -181,4 +207,113 @@ test('mở từ link trong Zalo thì nhắc chuyển sang trình duyệt ngay t�
   openApp('/', EMPTY, installOn('trong-app'))
   expect(has('Hãy mở app bằng trình duyệt')).toBe(true)
   expect(has('Cho app ra màn hình chính')).toBe(false)
+})
+
+test('thẻ dồn quá 60 thì việc ôn đứng đầu, ôn một lượt rồi app vẫn nhắc ôn thêm', () => {
+  const manyCards = createCards(lessons.slice(0, 4).flatMap(({ phrases }) => phrases.map(({ id }) => id)), past)
+  openApp('/', { ...EMPTY, cards: manyCards })
+  const tasks = screen.getAllByRole('link').map((item) => item.textContent)
+  expect(tasks.findIndex((text) => /^Ôn 20 thẻ/.test(text))).toBeLessThan(tasks.indexOf('Học một chặng truyện'))
+  expect(has(/Đang dồn 80 thẻ/)).toBe(true)
+
+  cleanup()
+  openApp('/', { ...EMPTY, cards: manyCards, settings: { ...EMPTY.settings, today: { day: today, done: ['chang', 'on', 'choi'] } } })
+  expect(has(/Còn 80 thẻ đang dồn/)).toBe(true)
+  expect(link('Ôn thêm 20 thẻ').getAttribute('href')).toBe('#/on-tap')
+})
+
+test('thẻ chưa dồn thì học truyện trước', () => {
+  openApp('/', { ...EMPTY, cards: oneCard })
+  const tasks = screen.getAllByRole('link').map((item) => item.textContent)
+  expect(tasks.indexOf('Học một chặng truyện')).toBeLessThan(tasks.indexOf('Ôn 1 thẻ'))
+  expect(has(/Đang dồn/)).toBe(false)
+})
+
+test('hết truyện thì mỗi ngày đóng vai lại một tập, không nhắc học câu mới', () => {
+  const manyCards = createCards(lessons.slice(0, 4).flatMap(({ phrases }) => phrases.map(({ id }) => id)), past)
+  openApp('/', { ...EMPTY, cards: manyCards, lessons: storyDone })
+  expect(link(/^Đóng vai lại: /).getAttribute('href')).toMatch(/^#\/bai\/.+\/hoi-thoai$/)
+  expect(has(/học câu mới/)).toBe(false)
+  expect(has('Học một chặng truyện')).toBe(false)
+})
+
+test('ôn một lượt mà còn hơn 40 thẻ thì việc ôn chưa xong, thêm một lượt mới xong', async () => {
+  const cards = createCards(lessons.slice(0, 5).flatMap(({ phrases }) => phrases.map(({ id }) => id)), past).map((card) => answerCard(card, 'kho', past))
+  const due = cards.map((card) => ({ ...card, due: past.toISOString() }))
+  const { user, store } = openApp('/on-tap', { ...EMPTY, cards: due, lessons: storyDone })
+  const round = async () => {
+    for (let count = 0; count < 20; count++) {
+      await user.click(button('Xem đáp án'))
+      await user.click(button(/^Dễ/))
+    }
+  }
+  const reviewDone = expect.objectContaining({ today: { day: today, done: ['on'] } })
+  await round()
+  expect(has(/Còn 80 thẻ tới hạn. Thêm một lượt nữa/)).toBe(true)
+  expect(screen.queryByRole('link', { name: 'Về trang chủ' })).toBeNull()
+  expect(store.saveSettings).not.toHaveBeenCalledWith(reviewDone)
+  await user.click(button('Ôn tiếp'))
+  await round()
+  expect(has(/Còn 60 thẻ, để mai ôn cũng được/)).toBe(true)
+  expect(link('Về trang chủ')).toBeTruthy()
+  expect(store.saveSettings).toHaveBeenCalledWith(reviewDone)
+})
+
+test('mới ôn một lượt thì trang chủ nói còn một lượt nữa', () => {
+  const ids = lessons.slice(0, 4).flatMap(({ phrases }) => phrases.map(({ id }) => id))
+  const cards = createCards(ids, past).map((card, index) => ({ ...answerCard(card, 'nho', past), due: past.toISOString(), ...(index < 5 && { reps: 2, lastReview: new Date().toISOString() }) }))
+  openApp('/', { ...EMPTY, cards })
+  expect(has(/thẻ tới hạn, thêm một lượt là xong phần hôm nay/)).toBe(true)
+  expect(link(/^Ôn thêm 20 thẻ/)).toBeTruthy()
+})
+
+test('trang chủ cho biết hôm nay và cả tuần học bao lâu, chưa học thì không hiện', () => {
+  vi.useFakeTimers({ now: new Date(2026, 0, 7, 20), toFake: ['Date'] })
+  openApp('/', { ...EMPTY, lessons: storyDone.slice(0, 1) }, { clock: { read: () => ({ '2026-01-07': 25 * 60_000, '2026-01-05': 60 * 60_000 }) } })
+  expect(has('Hôm nay 25 phút, cả tuần 1 giờ 25 phút')).toBe(true)
+  cleanup()
+  openApp('/', { ...EMPTY, lessons: storyDone.slice(0, 1) })
+  expect(has(/cả tuần/)).toBe(false)
+})
+
+test('đã học mà chưa đặt mục tiêu thì có lối vào, đặt rồi thì thôi', () => {
+  const clock = { read: () => ({ [today]: 12 * 60_000 }) }
+  openApp('/', { ...EMPTY, lessons: storyDone.slice(0, 1) }, { clock })
+  expect(screen.getByRole('link', { name: 'Đặt mục tiêu mỗi ngày' }).getAttribute('href')).toBe('#/cai-dat')
+  cleanup()
+  openApp('/', { ...EMPTY, settings: { ...EMPTY.settings, goal: '15' }, lessons: storyDone.slice(0, 1) }, { clock })
+  expect(screen.queryByRole('link', { name: 'Đặt mục tiêu mỗi ngày' })).toBeNull()
+})
+
+test('đặt mục tiêu phút thì trang chủ đếm tới mục tiêu, đủ thì khen', async () => {
+  const { user, store } = openApp('/cai-dat')
+  await user.click(screen.getByRole('radio', { name: '45' }))
+  expect(store.saveSettings).toHaveBeenLastCalledWith(expect.objectContaining({ goal: '45' }))
+  cleanup()
+  vi.useFakeTimers({ now: new Date(2026, 0, 7, 20), toFake: ['Date'] })
+  const openHome = (minutes: number) => {
+    const settings = { ...EMPTY.settings, goal: '45' as const }
+    openApp('/', { ...EMPTY, settings, lessons: storyDone.slice(0, 1) }, { clock: { read: () => ({ '2026-01-07': minutes * 60_000 }) } })
+  }
+  openHome(20)
+  expect(has(/Hôm nay 20\/45 phút/)).toBe(true)
+  expect(has(/Đủ mục tiêu/)).toBe(false)
+  cleanup()
+  openHome(46)
+  expect(has(/Đủ mục tiêu/)).toBe(true)
+})
+
+test('xong ba việc mà chưa đủ mục tiêu phút thì báo còn bao lâu, không bảo nghỉ', () => {
+  const cards = createCards(lessons[0].phrases.map((phrase) => phrase.id), new Date(Date.now() + 86_400_000))
+  const settings = { ...EMPTY.settings, goal: '30' as const, today: { day: today, done: ['chang' as const, 'choi' as const] } }
+  openApp('/', { ...EMPTY, cards, settings, lessons: storyDone.slice(0, 1) }, { clock: { read: () => ({ [today]: 12 * 60_000 }) } })
+  expect(has(/Còn 18 phút nữa là đủ mục tiêu/)).toBe(true)
+  expect(has(/Nghỉ được rồi/)).toBe(false)
+})
+
+test('sáng thứ Hai có dòng tổng kết tuần trước', () => {
+  vi.useFakeTimers({ now: new Date(2026, 0, 12, 9), toFake: ['Date'] })
+  const clock = { read: () => ({ '2026-01-06': 80 * 60_000 }) }
+  openApp('/', { ...EMPTY, days: ['2026-01-06', '2026-01-11'], lessons: storyDone.slice(0, 1) }, { clock })
+  expect(has(/Tuần trước: học 2 ngày, 1 giờ 20 phút/)).toBe(true)
 })

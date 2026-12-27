@@ -1,10 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { findPhrase } from '../core/content/loadContent'
 import type { Lesson } from '../core/content/schema'
 import type { Settings, Snapshot } from '../core/progress/backup'
-import { dayKey, LEG_PARTS, withPartDone, type LessonPart } from '../core/progress/progress'
+import { LEG_PARTS, withPartDone, withPathDone, type LessonPart } from '../core/progress/progress'
+import { dayKey } from '../core/progress/studyDay'
 import { withTaskDone, type DailyTask } from '../core/progress/today'
-import { answerCard, createCards, nextMorning, type Answer, type ReviewCard } from '../core/srs/scheduler'
+import { answerCard, cardsToReviewSoon, createCards, createKnownCards, isReviewEnough, nextMorning, type Answer, type Direction, type ReviewCard } from '../core/srs/scheduler'
 import type { ProgressStore } from '../platform/storage/progressStore'
+import { useFreshData } from './useFreshData'
 import { useNow } from './useNow'
 
 type Learner = Snapshot & {
@@ -15,11 +18,19 @@ type Learner = Snapshot & {
   finishPart(lesson: Lesson, part: LessonPart): void
   /** Xong một chặng: thêm thẻ ôn cho các câu vừa học. Câu trả lời sai thì tới hạn ngay. */
   finishLeg(lesson: Lesson, legIndex: number, phraseIds: readonly string[], missedIds: readonly string[]): void
+  /** Bỏ qua các tập đã biết: coi như học xong, thẻ ôn rải ra nhiều ngày. */
+  skipLessons(lessons: readonly Lesson[]): void
   answer(card: ReviewCard, answer: Answer): ReviewCard
   /** Trả thẻ về như trước khi trả lời, dùng khi bấm nhầm. */
   undoAnswer(card: ReviewCard): void
   /** Xong một việc trong ngày. Lượt ôn và trò luyện tập cũng tính là có học hôm đó. */
   finishTask(task: DailyTask): void
+  /** Chơi xong một trò. path là đường dẫn của trò đó. */
+  finishGame(path: string): void
+  /** Xong một lượt ôn. Thẻ còn dồn nhiều thì việc ôn hôm nay chưa xong, cần thêm một lượt. */
+  finishReview(): void
+  /** Câu vừa sai khi chơi: dời thẻ về sáng mai. Câu không có thẻ thì bỏ qua. */
+  reviewSoon(phraseIds: readonly string[], direction: Direction): void
   updateSettings(changes: Partial<Settings>): void
   restore(snapshot: Snapshot): Promise<boolean>
 }
@@ -34,6 +45,9 @@ export function useLearner(): Learner {
 
 const SAVE_ERROR = 'Không lưu được tiến độ trên máy này. Bộ nhớ có thể đã đầy hoặc bạn đang mở tab ẩn danh.'
 const addDay = (days: readonly string[], day: string) => (days.includes(day) ? [...days] : [...days, day])
+
+/** Bỏ thẻ của câu đã bị gỡ khỏi bài, để số thẻ cần ôn ở mọi màn khớp với lượt ôn. Dữ liệu đã lưu vẫn giữ nguyên. */
+const withKnownPhrase = (cards: readonly ReviewCard[]) => cards.filter((card) => findPhrase(card.phraseId))
 
 const withCard = (cards: readonly ReviewCard[], card: ReviewCard) => cards.map((item) => (item.id === card.id ? card : item))
 
@@ -67,11 +81,15 @@ export function LearnerProvider({ initial, store, children }: Props) {
   const [saveError, setSaveError] = useState(store ? null : SAVE_ERROR)
   useTheme(data.settings.theme)
 
+  /** Số lần ghi chưa xong. Ghi lỗi thì không trừ đi, vì phần đó chỉ còn trong bộ nhớ. */
+  const unsaved = useRef(0)
   const save = useCallback(
     async (write: (target: ProgressStore) => Promise<unknown>): Promise<boolean> => {
       if (!store) return false
+      unsaved.current += 1
       try {
         await write(store)
+        unsaved.current -= 1
         return true
       } catch (cause) {
         console.error('Lỗi khi lưu tiến độ', cause)
@@ -88,11 +106,13 @@ export function LearnerProvider({ initial, store, children }: Props) {
     latest.current = next
     setData(next)
   }, [])
+  const hasUnsaved = useCallback(() => unsaved.current > 0, [])
+  useFreshData({ store, latest, hasUnsaved, onChange: commit })
 
   const learner = useMemo<Learner>(() => {
-    const recordTask = (task: DailyTask, now: Date) => {
+    const recordTask = (task: DailyTask, now: Date, game?: string) => {
       const day = dayKey(now)
-      const settings = { ...latest.current.settings, today: withTaskDone(latest.current.settings.today, task, now) }
+      const settings = { ...latest.current.settings, today: withTaskDone(latest.current.settings.today, task, now, game) }
       commit({ ...latest.current, settings, days: addDay(latest.current.days, day) })
       void save((target) => Promise.all([target.saveSettings(settings), target.addDay(day)]))
     }
@@ -113,6 +133,7 @@ export function LearnerProvider({ initial, store, children }: Props) {
     }
     return {
       ...data,
+      cards: withKnownPhrase(data.cards),
       openedAt,
       saveError,
       finishPart(lesson, part) {
@@ -128,6 +149,14 @@ export function LearnerProvider({ initial, store, children }: Props) {
           missedIds.includes(card.phraseId) ? card : { ...answerCard(card, 'nho', now), due: later },
         )
         complete(lesson, LEG_PARTS[legIndex], cards, now)
+      },
+      skipLessons(skipped) {
+        const current = latest.current
+        const cards = createKnownCards(skipped.flatMap(({ phrases }) => phrases.map(({ id }) => id)), current.cards, new Date())
+        const progress = skipped.map(({ id }) => withPathDone(current.lessons.find((item) => item.lessonId === id), id))
+        const ids = new Set(skipped.map(({ id }) => id))
+        commit({ ...current, cards: [...current.cards, ...cards], lessons: [...current.lessons.filter(({ lessonId }) => !ids.has(lessonId)), ...progress] })
+        void save((target) => Promise.all([target.addCards(cards), ...progress.map((item) => target.saveLesson(item))]))
       },
       answer(card, answer) {
         const now = new Date()
@@ -147,6 +176,17 @@ export function LearnerProvider({ initial, store, children }: Props) {
         void save((target) => target.saveCard(card))
       },
       finishTask: (task) => recordTask(task, new Date()),
+      finishGame: (path) => recordTask('choi', new Date(), path),
+      finishReview() {
+        const now = new Date()
+        if (isReviewEnough(withKnownPhrase(latest.current.cards), now)) recordTask('on', now)
+      },
+      reviewSoon(phraseIds, direction) {
+        const sooner = cardsToReviewSoon(latest.current.cards, phraseIds, direction, new Date())
+        if (sooner.length === 0) return
+        commit({ ...latest.current, cards: sooner.reduce(withCard, latest.current.cards) })
+        void save((target) => Promise.all(sooner.map((card) => target.saveCard(card))))
+      },
       updateSettings(changes) {
         const settings = { ...latest.current.settings, ...changes }
         commit({ ...latest.current, settings })

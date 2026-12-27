@@ -1,7 +1,8 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs'
 import { z } from 'zod'
+import { dayKey, DAY_START_HOUR, studyMorning } from '../progress/studyDay'
 
-export const directionSchema = z.enum(['nghe', 'noi'])
+const directionSchema = z.enum(['nghe', 'noi'])
 /** nghe: nghe câu rồi nhớ nghĩa. noi: thấy nghĩa tiếng Việt rồi nói tiếng Trung. */
 export type Direction = z.infer<typeof directionSchema>
 
@@ -37,6 +38,7 @@ const GRADES: Readonly<Record<Answer, Grade>> = {
 const DIRECTIONS: readonly Direction[] = ['nghe', 'noi']
 const DAY_MS = 86_400_000
 const MINUTE_MS = 60_000
+const HOUR_MS = 60 * MINUTE_MS
 /** Thẻ tới hạn lại trong khoảng này thì hỏi lại ngay trong lượt ôn. */
 const SAME_SESSION_MS = 20 * MINUTE_MS
 
@@ -75,14 +77,9 @@ function fromFsrs(base: Pick<ReviewCard, 'id' | 'phraseId' | 'direction'>, card:
   }
 }
 
-/** Ngày học mới bắt đầu lúc 4 giờ sáng. */
-const DAY_START_HOUR = 4
-const morningOf = (date: Date, daysLater = 0) =>
-  new Date(date.getFullYear(), date.getMonth(), date.getDate() + daysLater, DAY_START_HOUR)
-
 /** Vừa luyện xong thì chưa cần ôn ngay: hẹn sang sáng hôm sau. */
 export function nextMorning(now: Date): Date {
-  return morningOf(now, 1)
+  return studyMorning(now, 1)
 }
 
 /**
@@ -92,8 +89,18 @@ export function nextMorning(now: Date): Date {
 function openAt(card: ReviewCard): Date {
   const due = new Date(card.due)
   if (card.scheduledDays < 1) return due
-  const morning = morningOf(due)
-  return morning < due ? morning : due
+  return studyMorning(due)
+}
+
+/**
+ * Các thẻ được dời sớm về sáng mai, vì vừa sai câu đó khi chơi. Không đổi độ nhớ đã tính, vì trong trò chơi có thể chỉ là
+ * bấm vội; lượt ôn mới là chỗ quyết định.
+ */
+export function cardsToReviewSoon(cards: readonly ReviewCard[], phraseIds: readonly string[], direction: Direction, now: Date): ReviewCard[] {
+  const due = nextMorning(now).toISOString()
+  return cards
+    .filter((card) => card.direction === direction && phraseIds.includes(card.phraseId) && card.due > due)
+    .map((card) => ({ ...card, due }))
 }
 
 /** Lúc có thẻ kế tiếp để ôn. undefined nghĩa là chưa có thẻ nào. */
@@ -109,12 +116,31 @@ export function createCards(phraseIds: readonly string[], now: Date): ReviewCard
   )
 }
 
+/** Câu đã biết từ trước: mỗi ngày chỉ đưa ra chừng này thẻ, để bỏ qua cả mấy phần liền cũng không dồn thẻ. */
+const KNOWN_FIRST_DAY = 2
+const KNOWN_PER_DAY = 12
+
+/** Thẻ cho các câu người học đã biết sẵn: tính như trả lời "Dễ" một lần, xếp tiếp sau các thẻ đã hẹn. */
+export function createKnownCards(phraseIds: readonly string[], cards: readonly ReviewCard[], now: Date): ReviewCard[] {
+  const existing = new Set(cards.map(({ id }) => id))
+  const firstDay = studyMorning(now, KNOWN_FIRST_DAY).toISOString()
+  const waiting = cards.filter(({ due }) => due >= firstDay).length
+  return createCards(phraseIds, now)
+    .filter(({ id }) => !existing.has(id))
+    .map((card, index) => ({
+      ...answerCard(card, 'de', now),
+      due: studyMorning(now, KNOWN_FIRST_DAY + Math.floor((waiting + index) / KNOWN_PER_DAY)).toISOString(),
+    }))
+}
+
 /**
  * ts-fsrs đếm ngày theo giờ UTC. Ở Việt Nam, tối hôm trước và 6 giờ sáng hôm sau trùng ngày UTC nên bị tính là ôn
- * trong cùng một ngày. Vì vậy đưa giờ địa phương vào trước khi tính, xong thì đổi lại.
+ * trong cùng một ngày. Vì vậy đưa giờ địa phương vào trước khi tính, xong thì đổi lại. Lùi thêm 4 giờ để ôn quá nửa đêm
+ * vẫn được tính vào ngày hôm trước.
  */
-const toLocalClock = (date: Date) => new Date(date.getTime() - date.getTimezoneOffset() * MINUTE_MS)
-const fromLocalClock = (date: Date) => new Date(date.getTime() + date.getTimezoneOffset() * MINUTE_MS)
+const clockShift = (date: Date) => date.getTimezoneOffset() * MINUTE_MS + DAY_START_HOUR * HOUR_MS
+const toLocalClock = (date: Date) => new Date(date.getTime() - clockShift(date))
+const fromLocalClock = (date: Date) => new Date(date.getTime() + clockShift(date))
 
 export function answerCard(card: ReviewCard, answer: Answer, now: Date): ReviewCard {
   const current = toFsrs(card)
@@ -158,6 +184,25 @@ export function reviewRound(cards: readonly ReviewCard[], now: Date): ReviewCard
   const later = listening.slice(LISTENING_LEAD)
   const mixed = Array.from({ length: Math.max(later.length, speaking.length) }, (_, index) => [speaking[index], later[index]])
   return [...listening.slice(0, LISTENING_LEAD), ...mixed.flat().filter(Boolean)].slice(0, REVIEW_ROUND)
+}
+
+/** Còn quá hai lượt nữa thì hôm nay cần ôn thêm. Mỗi ngày chỉ một lượt thì học hết nửa khóa là dồn cả trăm thẻ. */
+const TOO_MANY_LEFT = 2 * REVIEW_ROUND
+
+/** Số thẻ đã ôn hôm nay. Thẻ của chặng vừa học xong cũng ghi giờ hôm nay, nhưng mới tính là một lần nhớ. */
+function reviewedToday(cards: readonly ReviewCard[], now: Date): number {
+  const today = dayKey(now)
+  return cards.filter(({ lastReview, reps }) => reps > 1 && lastReview !== null && dayKey(new Date(lastReview)) === today).length
+}
+
+/** Còn ít thẻ thì một lượt là đủ, còn nhiều thì hai lượt. Không bao giờ đòi hơn, để người nghỉ lâu quay lại không nản. */
+export function isReviewEnough(cards: readonly ReviewCard[], now: Date): boolean {
+  return dueCards(cards, now).length <= TOO_MANY_LEFT || reviewedToday(cards, now) > REVIEW_ROUND
+}
+
+/** Đã ôn một lượt hôm nay mà vẫn cần thêm lượt nữa. */
+export function needsSecondRound(cards: readonly ReviewCard[], now: Date): boolean {
+  return reviewedToday(cards, now) > 0 && !isReviewEnough(cards, now)
 }
 
 /** Câu từng nhớ rồi lại quên khi ôn, quên nhiều nhất đứng trước. */

@@ -1,0 +1,656 @@
+{
+  "id": "tau-cao-toc",
+  "stage": "cong-tac",
+  "order": 17,
+  "title": "Đi tàu cao tốc",
+  "goal": "Mua vé, hỏi giờ chạy, tìm đúng ke và chỗ ngồi.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Từ đâu tới đâu: 从…到…",
+      "body": "从 (cóng) là “từ”, 到 (dào) là “tới”. Dùng cho cả nơi chốn lẫn giờ giấc.",
+      "examples": [
+        {
+          "hanzi": "从上海到杭州",
+          "pinyin": "cóng Shànghǎi dào Hángzhōu",
+          "sandhi": [],
+          "meaning": "từ Thượng Hải tới Hàng Châu",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "从八点到九点",
+          "pinyin": "cóng bā diǎn dào jiǔ diǎn",
+          "sandhi": [
+            {
+              "index": 4,
+              "spoken": "jiú",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "từ tám giờ tới chín giờ",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Chữ 车 ở nhà ga",
+      "body": "车 (chē) là “xa” trong “xa lộ”. Tàu hỏa, tàu cao tốc, taxi đều là một loại 车.",
+      "examples": [
+        {
+          "hanzi": "火车",
+          "pinyin": "huǒchē",
+          "sandhi": [],
+          "meaning": "tàu hỏa",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "高铁",
+          "pinyin": "gāotiě",
+          "sandhi": [],
+          "meaning": "tàu cao tốc",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l17-mua-ve",
+      "hanzi": "我要买一张票。",
+      "pinyin": "Wǒ yào mǎi yī zhāng piào.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Tôi muốn mua một vé.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "买",
+          "reading": "mãi",
+          "hint": "mua"
+        },
+        {
+          "hanzi": "一张",
+          "reading": "nhất trương",
+          "hint": "một tờ"
+        },
+        {
+          "hanzi": "票",
+          "reading": "phiếu",
+          "hint": "vé"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": "张 dùng để đếm những thứ mỏng và phẳng: vé, giấy, ảnh.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-di-hang-chau",
+      "hanzi": "我要去杭州。",
+      "pinyin": "Wǒ yào qù Hángzhōu.",
+      "sandhi": [],
+      "meaning": "Tôi muốn đi Hàng Châu.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "去",
+          "reading": "khứ",
+          "hint": "đi"
+        },
+        {
+          "hanzi": "杭州",
+          "reading": "Hàng Châu"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": "Thay 杭州 bằng nơi bạn muốn tới.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-may-gio-chay",
+      "hanzi": "几点出发？",
+      "pinyin": "Jǐ diǎn chūfā?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Jí",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Mấy giờ khởi hành?",
+      "hanviet": [
+        {
+          "hanzi": "几",
+          "reading": "kỷ"
+        },
+        {
+          "hanzi": "点",
+          "reading": "điểm"
+        },
+        {
+          "hanzi": "出发",
+          "reading": "xuất phát"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-mat-bao-lau",
+      "hanzi": "要坐多长时间？",
+      "pinyin": "Yào zuò duō cháng shíjiān?",
+      "sandhi": [],
+      "meaning": "Ngồi tàu mất bao lâu?",
+      "hanviet": [
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "坐",
+          "reading": "tọa",
+          "hint": "ngồi"
+        },
+        {
+          "hanzi": "多",
+          "reading": "đa"
+        },
+        {
+          "hanzi": "长",
+          "reading": "trường",
+          "hint": "dài"
+        },
+        {
+          "hanzi": "时间",
+          "reading": "thời gian"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": "坐 là “ngồi”: tiếng Trung nói ngồi tàu, ngồi xe, ngồi máy bay.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-ke-may",
+      "hanzi": "在几号站台？",
+      "pinyin": "Zài jǐ hào zhàntái?",
+      "sandhi": [],
+      "meaning": "Ở ke số mấy?",
+      "hanviet": [
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "几号",
+          "reading": "kỷ hiệu",
+          "hint": "số mấy"
+        },
+        {
+          "hanzi": "站台",
+          "reading": "trạm đài",
+          "hint": "sân ga"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": "Cửa soát vé vào ga là 检票口 (jiǎnpiàokǒu).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-cho-cua-toi",
+      "hanzi": "这是我的座位。",
+      "pinyin": "Zhè shì wǒ de zuòwèi.",
+      "sandhi": [],
+      "meaning": "Đây là chỗ của tôi.",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "座位",
+          "reading": "tọa vị",
+          "hint": "chỗ ngồi"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": "Vừa nói vừa chìa vé có số ghế thì đỡ phải giải thích.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-co-ai-ngoi",
+      "hanzi": "这个座位有人吗？",
+      "pinyin": "Zhège zuòwèi yǒu rén ma?",
+      "sandhi": [],
+      "meaning": "Ghế này có ai ngồi chưa?",
+      "hanviet": [
+        {
+          "hanzi": "这个",
+          "reading": "giá cá"
+        },
+        {
+          "hanzi": "座位",
+          "reading": "tọa vị"
+        },
+        {
+          "hanzi": "有人",
+          "reading": "hữu nhân",
+          "hint": "có người"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-ga-tiep-theo",
+      "hanzi": "下一站是哪里？",
+      "pinyin": "Xià yī zhàn shì nǎlǐ?",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "yí",
+          "rule": "yi-4"
+        },
+        {
+          "index": 4,
+          "spoken": "ná",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Ga tiếp theo là ga nào?",
+      "hanviet": [
+        {
+          "hanzi": "下",
+          "reading": "hạ",
+          "hint": "tiếp theo"
+        },
+        {
+          "hanzi": "一站",
+          "reading": "nhất trạm"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "哪里",
+          "reading": "na lý"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": "Tàu điện ngầm cũng hỏi y như vậy.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-xuong-o-day",
+      "hanzi": "我在这里下车。",
+      "pinyin": "Wǒ zài zhèlǐ xià chē.",
+      "sandhi": [],
+      "meaning": "Tôi xuống ở đây.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "这里",
+          "reading": "giá lý"
+        },
+        {
+          "hanzi": "下车",
+          "reading": "hạ xa",
+          "hint": "xuống xe"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l17-tau-tre",
+      "hanzi": "我的车晚点了。",
+      "pinyin": "Wǒ de chē wǎndiǎn le.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "wán",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tàu của tôi bị trễ.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "车",
+          "reading": "xa"
+        },
+        {
+          "hanzi": "晚点",
+          "reading": "vãn điểm",
+          "hint": "trễ giờ"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "tau-cao-toc",
+      "stage": "cong-tac",
+      "note": "晚点 dùng cho tàu và máy bay. Người đi muộn thì nói 迟到 (chídào).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Quầy vé",
+    "situation": "Ga tàu đông nghịt. Bạn đứng trước quầy vé, tay cầm hộ chiếu.",
+    "roles": [
+      {
+        "id": "nhan-vien",
+        "name": "Nhân viên"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l17-d1",
+        "role": "nhan-vien",
+        "hanzi": "您好，您要去哪里？",
+        "pinyin": "Nín hǎo, nín yào qù nǎlǐ?",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "ná",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, anh/chị muốn đi đâu?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l17-d2",
+        "role": "ban",
+        "hanzi": "我要去杭州，买一张票。",
+        "pinyin": "Wǒ yào qù Hángzhōu, mǎi yī zhāng piào.",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Tôi muốn đi Hàng Châu, mua một vé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l17-d3",
+        "role": "nhan-vien",
+        "hanzi": "今天还是明天？",
+        "pinyin": "Jīntiān háishi míngtiān?",
+        "sandhi": [],
+        "meaning": "Hôm nay hay ngày mai ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l17-d4",
+        "role": "ban",
+        "hanzi": "明天上午。几点出发？",
+        "pinyin": "Míngtiān shàngwǔ. Jǐ diǎn chūfā?",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "Jí",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Sáng mai. Mấy giờ khởi hành?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l17-d5",
+        "role": "nhan-vien",
+        "hanzi": "九点出发，十点到。",
+        "pinyin": "Jiǔ diǎn chūfā, shí diǎn dào.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chín giờ chạy, mười giờ tới.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l17-d6",
+        "role": "ban",
+        "hanzi": "好的。在几号站台？",
+        "pinyin": "Hǎo de. Zài jǐ hào zhàntái?",
+        "sandhi": [],
+        "meaning": "Vâng. Ở ke số mấy ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l17-d7",
+        "role": "nhan-vien",
+        "hanzi": "三号站台。请给我护照。",
+        "pinyin": "Sān hào zhàntái. Qǐng gěi wǒ hùzhào.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Ke số ba. Cho tôi xin hộ chiếu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l17-d8",
+        "role": "ban",
+        "hanzi": "给您。谢谢！",
+        "pinyin": "Gěi nín. Xièxie!",
+        "sandhi": [],
+        "meaning": "Đây ạ. Cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

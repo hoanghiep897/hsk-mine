@@ -24,9 +24,11 @@ function Round({ phrases, onEnd }: RoundProps) {
   const playEffect = useFeedback()
   const { play } = player
   const [isAsking, setIsAsking] = useState(false)
-  const left = useCountdown(SPRINT_SECONDS, isAsking)
+  // Máy không đọc được thì không tính giờ, vì không có gì để nghe.
+  const left = useCountdown(SPRINT_SECONDS, isAsking || player.failure !== null)
   const [score, setScore] = useState(0)
-  const [question, setQuestion] = useState(() => sprintQuestion(phrases, null))
+  const [question, setQuestion] = useState(() => sprintQuestion(phrases, []))
+  const [asked, setAsked] = useState<readonly Phrase[]>([])
   const [wrong, setWrong] = useState<readonly Phrase[]>([])
   const [missed, setMissed] = useState<readonly Phrase[]>([])
 
@@ -45,7 +47,9 @@ function Round({ phrases, onEnd }: RoundProps) {
     // Chọn sai rồi mới đúng thì không được điểm.
     if (wrong.length === 0) setScore(score + 1)
     setWrong([])
-    setQuestion(sprintQuestion(phrases, question.target))
+    const nextAsked = [...asked, question.target]
+    setAsked(nextAsked)
+    setQuestion(sprintQuestion(phrases, nextAsked))
   }
   return (
     <ExercisePage
@@ -81,7 +85,7 @@ function Round({ phrases, onEnd }: RoundProps) {
 }
 
 export function SprintPage() {
-  const { cards, settings, updateSettings, finishTask } = useLearner()
+  const { cards, settings, updateSettings, finishGame, reviewSoon } = useLearner()
   const playEffect = useFeedback()
   const [phrases] = useState(() => learnedPhrases(cards))
   const [isPlaying, setIsPlaying] = useState(false)
@@ -97,7 +101,8 @@ export function SprintPage() {
           setResult({ score, isRecord, missed })
           playEffect('xong')
           if (isRecord) updateSettings({ bestSprint: score })
-          finishTask('choi')
+          reviewSoon(missed.map(({ id }) => id), 'nghe')
+          finishGame('/thu-thach')
         }}
       />
     )
@@ -124,7 +129,7 @@ export function SprintPage() {
         </p>
       )}
       {!result && isReady && settings.bestSprint > 0 && <p className="text-muted">Kỷ lục: {settings.bestSprint} câu</p>}
-      {result && <MissedPhrases title="Nghe lại" phrases={result.missed} />}
+      {result && <MissedPhrases title="Nghe lại" phrases={result.missed} isReviewedSoon />}
     </GameScreen>
   )
 }

@@ -16,6 +16,8 @@ const PROMPTS: Readonly<Record<NumberKind, string>> = {
   gia: 'Bao nhiêu tệ? Gõ số tiền.',
   'gia-lon': 'Bao nhiêu tệ? Gõ số tiền.',
   gio: 'Mấy giờ?',
+  ngay: 'Thứ mấy, hay ngày mấy?',
+  'dien-thoai': 'Bốn số cuối là gì? Gõ từng số.',
 }
 
 type Props = { kind: NumberKind; title: string; questions: readonly NumberQuestion[]; onClose: () => void; onDone: (missed: readonly SpokenNumber[]) => void }
@@ -117,7 +119,7 @@ export function NumberRound({ kind, title, questions, onClose, onDone }: Props) 
         </div>
       ) : (
         <div className="mt-auto">
-          <Keypad value={typed} onChange={setTyped} />
+          <Keypad value={typed} onChange={setTyped} {...(kind === 'dien-thoai' && { maxDigits: target.answer.length, canStartWithZero: true })} />
         </div>
       )}
     </ExercisePage>

@@ -8,6 +8,7 @@ import { DEFAULT_SETTINGS, type Snapshot } from '../core/progress/backup'
 import { createCards, previewIntervals } from '../core/srs/scheduler'
 import { TONE_NAMES } from '../ui/Pinyin'
 import { toneOf } from '../core/content/pinyin'
+import { toneHint } from '../core/practice/toneMix'
 import { EMPTY, openApp, setUpBrowser } from './testApp'
 
 const lesson = findLesson('chao-hoi')!
@@ -24,7 +25,7 @@ const lastHanzi = (play: Play) => play.mock.calls.at(-1)![0].hanzi
 
 /** Trả lời đúng bước đang hiện. isWrong: cố ý chọn sai ở bước nghe. */
 async function answerStep(user: UserEvent, play: Play, isWrong = false) {
-  if (has('Câu mới')) {
+  if (has(/^Câu (mới|đã học)$/)) {
     const target = phrases.find((phrase) => phrase.hanzi === lastHanzi(play))!
     await user.click(button(target.meaning))
   } else if (has(/vừa nghe thấy gì/) || has(/Nhớ câu cũ/)) {
@@ -55,7 +56,7 @@ async function answerStep(user: UserEvent, play: Play, isWrong = false) {
 
 async function finish(user: UserEvent, play: Play, wrongTimes = 0) {
   let wrongLeft = wrongTimes
-  for (let step = 0; step < 60 && !has(/Bạn vừa học/); step++) {
+  for (let step = 0; step < 60 && !has(/Bạn vừa (học|ôn lại)/); step++) {
     const isWrong = wrongLeft > 0 && has(/vừa nghe thấy gì/)
     if (isWrong) wrongLeft -= 1
     await answerStep(user, play, isWrong)
@@ -96,6 +97,16 @@ test('bấm Không tiện nói thì không gặp bước nói nữa', async () =
   }
   expect(has(/Bạn vừa học/)).toBe(true)
 }, 15_000)
+
+test('học lại chặng cũ thì không gọi đó là câu mới', async () => {
+  const { user, play } = openApp('/bai/chao-hoi/chang/1', { ...EMPTY, cards: createCards(leg.phrases, new Date()) })
+  for (let step = 0; step < 5 && !has('Câu đã học'); step++) await answerStep(user, play)
+  expect(has('Câu đã học')).toBe(true)
+  expect(has('Câu mới')).toBe(false)
+  const target = phrases.find((phrase) => phrase.hanzi === lastHanzi(play))!
+  await user.click(button(target.meaning))
+  expect(has('Bạn vẫn nhớ!')).toBe(true)
+})
 
 test('thoát giữa chặng thì hỏi lại', async () => {
   const { user } = openApp('/bai/chao-hoi/chang/1')
@@ -189,6 +200,17 @@ test('thử thách: hết giờ thì chốt điểm và lưu kỷ lục', async 
   expect(store.saveSettings).toHaveBeenCalledWith({ ...DEFAULT_SETTINGS, bestSprint: 3 })
 })
 
+test('thử thách: máy không đọc được thì đồng hồ đứng yên', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  const { play } = openApp('/thu-thach', learned())
+  play.mockResolvedValue({ status: 'failed', reason: 'no-voice' })
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await user.click(button('Bắt đầu'))
+  await act(() => vi.advanceTimersByTimeAsync(20_000))
+  expect(has('Máy chưa có giọng tiếng Trung')).toBe(true)
+  expect(Number.parseInt(screen.getByRole('timer').textContent, 10)).toBeGreaterThanOrEqual(59)
+})
+
 test('thử thách: chưa đủ câu thì nói cần học thêm', () => {
   openApp('/thu-thach')
   expect(has(/Cần học ít nhất 6 câu/)).toBe(true)
@@ -205,4 +227,68 @@ test('luyện tập: báo số thẻ cần ôn và dẫn tới thử thách', as
   expect(has(`${learned().cards.length} thẻ cần ôn`)).toBe(true)
   await user.click(screen.getByRole('link', { name: /Thử thách 60 giây/ }))
   expect(button('Bắt đầu')).toBeTruthy()
+})
+
+test('chặng đầu tiên cho nghe thử và chỉ cách khi máy im tiếng, các chặng sau thì không', async () => {
+  const { user, play } = openApp('/bai/chao-hoi/chang/1')
+  await user.click(await screen.findByRole('button', { name: 'Bật tiếng, nghe thử' }))
+  expect(play).toHaveBeenCalledTimes(1)
+  expect(screen.getByText('Không nghe thấy gì?')).toBeTruthy()
+  cleanup()
+  openApp('/bai/chao-hoi/chang/2', { ...EMPTY, cards: createCards(['l01-xin-chao'], new Date()) })
+  expect(await screen.findByRole('button', { name: 'Bắt đầu' })).toBeTruthy()
+  expect(screen.queryByText('Không nghe thấy gì?')).toBeNull()
+})
+
+test('nghe liên tục, tập nói: đọc nghĩa Việt, chờ người học nói, rồi mới đọc câu Trung', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  const { play, playMeaning, store } = openApp('/nghe-lien-tuc', learned())
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await user.click(screen.getByRole('radio', { name: 'Tập nói' }))
+  expect(store.saveSettings.mock.lastCall?.[0]).toMatchObject({ nonstop: 'noi' })
+  await user.click(button('Phát'))
+  const asked = phrases.find((phrase) => phrase.meaning === playMeaning.mock.lastCall?.[0])!
+  expect(has(asked.meaning)).toBe(true)
+  await act(() => vi.advanceTimersByTimeAsync(1500))
+  expect(play).not.toHaveBeenCalled()
+  await act(() => vi.advanceTimersByTimeAsync(1000 + asked.hanzi.length * 350))
+  expect(lastHanzi(play)).toBe(asked.hanzi)
+})
+
+test('nghe liên tục, tắt đọc nghĩa thì chỉ còn tiếng Trung', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  const { play, playMeaning } = openApp('/nghe-lien-tuc', learned())
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await user.click(screen.getByRole('switch', { name: /Đọc cả nghĩa/ }))
+  await user.click(button('Phát'))
+  await act(() => vi.advanceTimersByTimeAsync(2600))
+  expect(play).toHaveBeenCalledTimes(2)
+  expect(playMeaning).not.toHaveBeenCalled()
+})
+
+test('chặng có câu hỏi thanh: chọn sai thì được mách cách phân biệt và nghe so sánh hai âm', async () => {
+  const { user, play } = openApp('/bai/chao-hoi/chang/1')
+  for (let step = 0; step < 60 && !has(/thanh mấy/); step++) await answerStep(user, play)
+  const target = sounds.find((sound) => sound.hanzi === lastHanzi(play))!
+  const wrongTone = ([1, 2, 3, 4] as const).find((tone) => tone !== toneOf(target.pinyin) && screen.queryByRole('button', { name: TONE_NAMES[tone] }))!
+  const wrong = toneSets.find((set) => set.sounds.includes(target))!.sounds.find((sound) => toneOf(sound.pinyin) === wrongTone)!
+  await user.click(button(TONE_NAMES[wrongTone]))
+  expect(has(toneHint([toneOf(target.pinyin), wrongTone])!)).toBe(true)
+  await user.click(button(wrong.pinyin))
+  expect(lastHanzi(play)).toBe(wrong.hanzi)
+  await user.click(button(target.pinyin))
+  expect(lastHanzi(play)).toBe(target.hanzi)
+})
+
+test('nghe nhầm câu thì nghe được cả câu đúng lẫn câu vừa chọn', async () => {
+  const { user, play } = openApp('/bai/chao-hoi/chang/1')
+  for (let step = 0; step < 60 && !has(/vừa nghe thấy gì/); step++) await answerStep(user, play)
+  const target = lastHanzi(play)
+  const wrong = lesson.phrases.find((phrase) => phrase.hanzi !== target && screen.queryByRole('button', { name: phrase.meaning }))!
+  await user.click(button(wrong.meaning))
+  expect(has('Câu bạn chọn nghe thế này:')).toBe(true)
+  await user.click(button(new RegExp(wrong.hanzi)))
+  expect(lastHanzi(play)).toBe(wrong.hanzi)
+  await user.click(button('Nghe'))
+  expect(lastHanzi(play)).toBe(target)
 })

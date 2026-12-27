@@ -3,6 +3,7 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 /* Máy nhỏ, hoặc trình duyệt còn thanh địa chỉ: thu gọn để câu hỏi và mọi đáp án nằm trong một màn hình. */
 @custom-variant short (@media (max-height: 640px));
+@custom-variant sideways (@media (max-height: 480px) and (orientation: landscape));
 
 :root {
   --page: #eef3fb;
@@ -72,6 +73,8 @@
   --color-tone-3: var(--tone-3);
   --color-tone-4: var(--tone-4);
   --color-tone-5: var(--tone-5);
+  /* Màn gọi điện luôn tối, ở cả hai giao diện. */
+  --color-call: #16233f;
 }
 
 @layer base {
@@ -207,6 +210,18 @@
   transform-origin: left;
   animation: turn-bar linear both;
 }
+/* Vòng sóng lan ra quanh người đang gọi. */
+.ringing {
+  animation: ringing 1200ms ease-out infinite;
+}
+@keyframes ringing {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 22px rgb(255 255 255 / 0);
+  }
+}
 @keyframes turn-bar {
   from {
     transform: scaleX(0);
@@ -286,7 +301,8 @@
   .step-in,
   .pop-in,
   .shake,
-  .pop {
+  .pop,
+  .ringing {
     animation: none;
   }
 }

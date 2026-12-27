@@ -9,6 +9,7 @@ import { HanziToggle } from '../shared/HanziToggle'
 import { lessonPath } from '../shared/lessonParts'
 import { isClipPlaying, ListenButtons } from '../shared/ListenButtons'
 import { PartDone } from '../shared/PartDone'
+import { LetterTips } from '../shared/LetterTips'
 import { HanVietList, UtteranceView } from '../shared/PhraseDetails'
 import { TipCard } from '../shared/TipCard'
 
@@ -20,6 +21,7 @@ function PhraseStep({ phrase, player }: { phrase: Phrase; player: Player }) {
       <UtteranceView item={phrase} isPlaying={isClipPlaying(player, phrase.id)} />
       {phrase.note && <p className="text-lg leading-relaxed">{phrase.note}</p>}
       <HanVietList phrase={phrase} />
+      <LetterTips pinyin={phrase.pinyin} />
       {phrase.review.status === 'can-kiem-tra' && (
         <p className="text-base text-muted">Câu này đang chờ người bản xứ kiểm tra.</p>
       )}

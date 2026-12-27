@@ -2,12 +2,18 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pinyin } from 'pinyin-pro'
 import type { ZodType } from 'zod'
+import { rulesIn } from '../src/core/content/letters'
 import { hanziOnly, splitPinyin, stripTone, toneOf } from '../src/core/content/pinyin'
 import {
   lessonSchema,
+  lettersSchema,
+  callsSchema,
+  missionsSchema,
   overheardSchema,
   pairDrillSchema,
+  aboutSchema,
   patternsSchema,
+  repliesSchema,
   situationsSchema,
   stagesSchema,
   storySchema,
@@ -15,8 +21,10 @@ import {
   type AudioRef,
   type Lesson,
 } from '../src/core/content/schema'
-import { buildSentence } from '../src/core/practice/patterns'
-import { findDuplicates, validateEpisode, validateLesson, validateSituations, validateSpoken, type Issue } from '../src/core/content/validate'
+import { validateCalls, validateMissions } from '../src/core/content/validateMissions'
+import { NO_WORD } from '../src/core/practice/aboutMe'
+import { buildSentence, NO_AUDIO } from '../src/core/practice/patterns'
+import { findDuplicates, validateEpisode, validateLesson, validateReplies, validateSituations, validateSpoken, type Issue } from '../src/core/content/validate'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const LESSON_DIR = join(ROOT, 'content/lessons')
@@ -49,8 +57,8 @@ function checkAudio({ where, audio }: Checkable): Issue[] {
     .map((path) => ({ level: 'error', where, message: `thiếu file public/${path}` }))
 }
 
-/** Chữ nhiều âm mà pinyin-pro đọc sai: 空 trong 有空 (rảnh) là kòng. */
-const CONFIRMED_READINGS: ReadonlySet<string> = new Set(['空 kòng', '喂 wéi', '没 méi'])
+/** Chữ nhiều âm mà pinyin-pro đọc sai hoặc đọc kiểu sách vở: 空 trong 有空 (rảnh) là kòng, 谁 khi nói là shéi, 为 trong 因为 là wèi. */
+const CONFIRMED_READINGS: ReadonlySet<string> = new Set(['空 kòng', '喂 wéi', '没 méi', '只 zhǐ', '谁 shéi', '为 wèi'])
 
 /** So với pinyin-pro để dò lỗi gõ. Từ điển cũng có thể sai nên chỉ cảnh báo. */
 function crossCheck({ where, hanzi, pinyin: written }: Checkable): Issue[] {
@@ -81,9 +89,13 @@ function spokenItems(lesson: Lesson): Checkable[] {
 const stages = load('content/stages.json', stagesSchema) ?? []
 const tones = load('content/drills/tones.json', toneDrillSchema) ?? []
 const pairs = load('content/drills/pairs.json', pairDrillSchema) ?? []
+const letters = load('content/letters.json', lettersSchema) ?? []
 const story = load('content/story.json', storySchema) ?? []
 const situations = load('content/situations.json', situationsSchema) ?? []
-const overheard = load('content/overheard.json', overheardSchema) ?? []
+const replies = load('content/replies.json', repliesSchema) ?? []
+const overheard = [...(load('content/overheard.json', overheardSchema) ?? []), ...(load('content/messages.json', overheardSchema) ?? [])]
+const calls = load('content/calls.json', callsSchema) ?? []
+const missions = load('content/missions.json', missionsSchema) ?? []
 const patterns = load('content/patterns.json', patternsSchema) ?? []
 const lessons = readdirSync(LESSON_DIR)
   .filter((name) => name.endsWith('.json'))
@@ -101,6 +113,7 @@ for (const lesson of lessons) {
 }
 
 report(validateSituations(situations, lessons.flatMap((lesson) => lesson.phrases).map((phrase) => phrase.id)))
+report(validateReplies(replies, lessons.flatMap(({ phrases, dialogue }) => [...phrases, ...dialogue.lines]).map(({ id }) => id)))
 
 for (const set of tones) {
   if (set.sounds.map((sound) => toneOf(sound.pinyin)).join('') !== '1234') {
@@ -116,14 +129,33 @@ drillSounds.forEach((sound) => report(validateSpoken(sound.where, { ...sound, sa
 
 const overheardLines = overheard.flatMap((item) => item.lines).map((line) => ({ ...line, where: line.id }))
 overheardLines.forEach((line) => report(validateSpoken(line.where, line)))
-for (const { lesson, questions } of overheard) {
+for (const { lesson, questions, lines, words = [] } of overheard) {
   const where = `overheard/${lesson}`
+  for (const word of words) {
+    const item = { ...word, sandhi: [], audio: { normal: null, slow: null }, where: `${where}/${word.hanzi}` }
+    report([...validateSpoken(item.where, item), ...crossCheck(item)])
+    if (!lines.some(({ hanzi }) => hanzi.includes(word.hanzi))) report([{ level: 'error', where: item.where, message: 'từ không có trong đoạn' }])
+  }
   if (!lessons.some((item) => item.id === lesson)) report([{ level: 'error', where, message: 'bài không tồn tại' }])
   const hasRepeat = questions.some(({ answer, wrong }) => new Set([answer, ...wrong]).size !== wrong.length + 1)
   if (hasRepeat) report([{ level: 'error', where, message: 'có câu hỏi trùng đáp án' }])
+  const strays = questions.filter((question) => !lines.some(({ id }) => id === question.line))
+  report(strays.map(({ line }) => ({ level: 'error', where, message: `câu có đáp án "${line}" không nằm trong đoạn` })))
 }
 
-const everything: Checkable[] = [...lessons.flatMap(spokenItems), ...drillSounds, ...overheardLines]
+const sayable = [...lessons.flatMap(({ phrases, dialogue }) => [...phrases, ...dialogue.lines]), ...overheardLines]
+const sayableIds = sayable.map(({ id }) => id)
+report(validateMissions(missions, sayableIds))
+report(validateCalls(calls, sayableIds))
+
+const letterExamples = letters.flatMap((rule) => rule.examples.map((example) => ({ ...example, where: `letters/${rule.id}/${example.hanzi}` })))
+letterExamples.forEach((item) => report(validateSpoken(item.where, item)))
+for (const rule of letters) {
+  const strays = rule.examples.filter(({ pinyin: written }) => rulesIn(written, [rule]).length === 0)
+  report(strays.map(({ hanzi }) => ({ level: 'error', where: `letters/${rule.id}`, message: `ví dụ "${hanzi}" không có chữ này` })))
+}
+
+const everything: Checkable[] = [...lessons.flatMap(spokenItems), ...drillSounds, ...overheardLines, ...letterExamples]
 everything.forEach((item) => report([...checkAudio(item), ...crossCheck(item)]))
 
 const phraseIds = new Set(lessons.flatMap((lesson) => lesson.phrases).map((phrase) => phrase.id))
@@ -137,11 +169,23 @@ for (const pattern of patterns) {
   }
 }
 
+for (const line of load('content/about.json', aboutSchema) ?? []) {
+  if (line.question) {
+    const item = { ...line.question, audio: NO_AUDIO, where: `about/${line.id}/câu hỏi` }
+    report([...validateSpoken(item.where, item), ...crossCheck(item)])
+  }
+  for (const word of line.ask === null ? [NO_WORD] : line.words) {
+    const item = { ...buildSentence(line, word), where: `about/${line.id}/${word.hanzi}` }
+    report([...validateSpoken(item.where, item), ...crossCheck(item)])
+  }
+}
+
 const ids = [
   ...lessons.map((lesson) => lesson.id),
   ...lessons.flatMap((lesson) => [...lesson.phrases, ...lesson.dialogue.lines].map((item) => item.id)),
   ...drillSounds.map((sound) => sound.id),
   ...patterns.map((pattern) => pattern.id),
+  ...letters.map((rule) => `letters/${rule.id}`),
   ...overheardLines.map((line) => line.id),
 ]
 report(findDuplicates(ids).map((id) => ({ level: 'error', where: id, message: 'id bị trùng' })))

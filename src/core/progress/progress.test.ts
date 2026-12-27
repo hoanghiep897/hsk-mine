@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { createCards } from '../srs/scheduler'
 import { DEFAULT_SETTINGS, parseBackup, serializeBackup, type Snapshot } from './backup'
-import { currentStreak, dayKey, extraParts, isLessonDone, nextPathPart, PATH_PARTS, stageProgress, todayLesson, weekDays, withPartDone } from './progress'
+import { currentStreak, extraParts, isLessonDone, nextPathPart, PATH_PARTS, stageProgress, todayLesson, weekDays, withPartDone } from './progress'
 
 const a = { id: 'a', hasToneDrill: true }
 const b = { id: 'b', hasToneDrill: false }
@@ -38,7 +38,7 @@ describe('tiến độ bài', () => {
 })
 
 describe('currentStreak', () => {
-  const now = new Date(2026, 2, 1, 0, 30)
+  const now = new Date(2026, 2, 1, 9, 30)
   test('đếm qua ranh giới tháng', () => {
     expect(currentStreak(['2026-02-27', '2026-02-28', '2026-03-01'], now)).toBe(3)
   })
@@ -47,7 +47,6 @@ describe('currentStreak', () => {
     expect(currentStreak(['2026-02-27'], now)).toBe(0)
     expect(currentStreak([], now)).toBe(0)
   })
-  test('dayKey dùng giờ địa phương', () => expect(dayKey(now)).toBe('2026-03-01'))
 })
 
 test('weekDays bắt đầu từ thứ Hai, đánh dấu hôm nay', () => {
@@ -73,7 +72,7 @@ describe('sao lưu', () => {
     })
   })
   test.each([
-    ['không phải JSON', 'abc', 'không phải JSON'],
+    ['không phải JSON', 'abc', 'bị hỏng hoặc không phải'],
     ['của app khác', '{"app":"khac"}', 'không phải bản sao lưu'],
     ['hỏng', serializeBackup(data, now).replace('2026-01-01"', 'xx"'), 'bị hỏng'],
   ])('từ chối file %s', (_name, text, message) => {

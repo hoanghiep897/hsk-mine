@@ -1,0 +1,634 @@
+{
+  "id": "ke-chuyen",
+  "stage": "cong-tac",
+  "order": 20,
+  "title": "Kể chuyện đã qua",
+  "goal": "Kể nơi từng đi, so sánh hai nơi, nói lý do và rủ đi cùng.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Đã từng: 过",
+      "body": "Động từ + 过 (guo) nghĩa là đã từng làm. Chưa từng thì thêm 没 (méi) ở trước.",
+      "examples": [
+        {
+          "hanzi": "去过",
+          "pinyin": "qùguo",
+          "sandhi": [],
+          "meaning": "từng đi rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "没去过",
+          "pinyin": "méi qùguo",
+          "sandhi": [],
+          "meaning": "chưa từng đi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Vì và nên",
+      "body": "因为 (yīnwèi) là “vì”, 所以 (suǒyǐ) là “nên”. Nói một trong hai chữ cũng đủ.",
+      "examples": [
+        {
+          "hanzi": "因为下雨",
+          "pinyin": "yīnwèi xià yǔ",
+          "sandhi": [],
+          "meaning": "vì trời mưa",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "所以没去",
+          "pinyin": "suǒyǐ méi qù",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "suó",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "nên không đi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l20-da-di-chua",
+      "hanzi": "你去过越南吗？",
+      "pinyin": "Nǐ qùguo Yuènán ma?",
+      "sandhi": [],
+      "meaning": "Bạn đi Việt Nam bao giờ chưa?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "去过",
+          "reading": "khứ quá",
+          "hint": "từng đi"
+        },
+        {
+          "hanzi": "越南",
+          "reading": "Việt Nam"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-chua-di",
+      "hanzi": "我还没去过。",
+      "pinyin": "Wǒ hái méi qùguo.",
+      "sandhi": [],
+      "meaning": "Tôi chưa đi bao giờ.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "还没",
+          "reading": "hoàn một",
+          "hint": "vẫn chưa"
+        },
+        {
+          "hanzi": "去过",
+          "reading": "khứ quá"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-di-hai-lan",
+      "hanzi": "我去过两次。",
+      "pinyin": "Wǒ qùguo liǎng cì.",
+      "sandhi": [],
+      "meaning": "Tôi đi hai lần rồi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "去过",
+          "reading": "khứ quá"
+        },
+        {
+          "hanzi": "两次",
+          "reading": "lưỡng thứ",
+          "hint": "hai lần"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-chuyen-di",
+      "hanzi": "这次出差怎么样？",
+      "pinyin": "Zhè cì chūchāi zěnmeyàng?",
+      "sandhi": [],
+      "meaning": "Chuyến công tác này thế nào?",
+      "hanviet": [
+        {
+          "hanzi": "这次",
+          "reading": "giá thứ",
+          "hint": "lần này"
+        },
+        {
+          "hanzi": "出差",
+          "reading": "xuất sai",
+          "hint": "đi công tác"
+        },
+        {
+          "hanzi": "怎么样",
+          "reading": "chẩm ma dạng",
+          "hint": "thế nào"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": "差 ở đây đọc chāi, không phải chà.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-met-ma-vui",
+      "hanzi": "有点累，但是很开心。",
+      "pinyin": "Yǒudiǎn lèi, dànshì hěn kāixīn.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Yóu",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Hơi mệt, nhưng rất vui.",
+      "hanviet": [
+        {
+          "hanzi": "有点",
+          "reading": "hữu điểm",
+          "hint": "hơi"
+        },
+        {
+          "hanzi": "累",
+          "reading": "lụy",
+          "hint": "mệt"
+        },
+        {
+          "hanzi": "但是",
+          "reading": "đãn thị",
+          "hint": "nhưng"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "开心",
+          "reading": "khai tâm",
+          "hint": "vui"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-nong-hon",
+      "hanzi": "河内比上海热。",
+      "pinyin": "Hénèi bǐ Shànghǎi rè.",
+      "sandhi": [],
+      "meaning": "Hà Nội nóng hơn Thượng Hải.",
+      "hanviet": [
+        {
+          "hanzi": "河内",
+          "reading": "Hà Nội"
+        },
+        {
+          "hanzi": "比",
+          "reading": "tỉ",
+          "hint": "so với"
+        },
+        {
+          "hanzi": "上海",
+          "reading": "Thượng Hải"
+        },
+        {
+          "hanzi": "热",
+          "reading": "nhiệt",
+          "hint": "nóng"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": "Thành phố Hồ Chí Minh là 胡志明市 (Húzhìmíng Shì).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-vi-sao-hoc",
+      "hanzi": "你为什么学中文？",
+      "pinyin": "Nǐ wèishénme xué Zhōngwén?",
+      "sandhi": [],
+      "meaning": "Sao bạn học tiếng Trung?",
+      "hanviet": [
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "为什么",
+          "reading": "vị thập ma",
+          "hint": "vì sao"
+        },
+        {
+          "hanzi": "学",
+          "reading": "học"
+        },
+        {
+          "hanzi": "中文",
+          "reading": "Trung văn"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-vi-cong-viec",
+      "hanzi": "因为工作需要。",
+      "pinyin": "Yīnwèi gōngzuò xūyào.",
+      "sandhi": [],
+      "meaning": "Vì công việc cần.",
+      "hanviet": [
+        {
+          "hanzi": "因为",
+          "reading": "nhân vị",
+          "hint": "vì"
+        },
+        {
+          "hanzi": "工作",
+          "reading": "công tác",
+          "hint": "công việc"
+        },
+        {
+          "hanzi": "需要",
+          "reading": "nhu yếu",
+          "hint": "cần"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": "Nếu học vì thích thì nói 因为我喜欢 (yīnwèi wǒ xǐhuan).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-noi-tot",
+      "hanzi": "你的中文说得很好。",
+      "pinyin": "Nǐ de Zhōngwén shuō de hěn hǎo.",
+      "sandhi": [
+        {
+          "index": 6,
+          "spoken": "hén",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Bạn nói tiếng Trung rất tốt.",
+      "hanviet": [
+        {
+          "hanzi": "你的",
+          "reading": "nhĩ đích"
+        },
+        {
+          "hanzi": "中文",
+          "reading": "Trung văn"
+        },
+        {
+          "hanzi": "说",
+          "reading": "thuyết",
+          "hint": "nói"
+        },
+        {
+          "hanzi": "得",
+          "reading": "đắc"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": "Được khen thì đáp 哪里哪里 (nǎlǐ nǎlǐ), nghĩa là “đâu có đâu”.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l20-sang-nam",
+      "hanzi": "明年我们一起去越南吧。",
+      "pinyin": "Míngnián wǒmen yīqǐ qù Yuènán ba.",
+      "sandhi": [
+        {
+          "index": 4,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Sang năm chúng ta cùng đi Việt Nam nhé.",
+      "hanviet": [
+        {
+          "hanzi": "明年",
+          "reading": "minh niên",
+          "hint": "sang năm"
+        },
+        {
+          "hanzi": "我们",
+          "reading": "ngã môn"
+        },
+        {
+          "hanzi": "一起",
+          "reading": "nhất khởi",
+          "hint": "cùng nhau"
+        },
+        {
+          "hanzi": "去",
+          "reading": "khứ"
+        },
+        {
+          "hanzi": "越南",
+          "reading": "Việt Nam"
+        },
+        {
+          "hanzi": "吧",
+          "reading": "ba"
+        }
+      ],
+      "topic": "ke-chuyen",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Bên bờ sông",
+    "situation": "Tối thứ Sáu, bờ sông lộng gió. Tiểu Lan mua hai cốc trà nóng, đưa bạn một cốc.",
+    "roles": [
+      {
+        "id": "lan",
+        "name": "Tiểu Lan"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l20-d1",
+        "role": "lan",
+        "hanzi": "阿明！这次出差怎么样？",
+        "pinyin": "Ā Míng! Zhè cì chūchāi zěnmeyàng?",
+        "sandhi": [],
+        "meaning": "Minh ơi! Chuyến công tác này thế nào?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l20-d2",
+        "role": "ban",
+        "hanzi": "有点累，但是很开心。",
+        "pinyin": "Yǒudiǎn lèi, dànshì hěn kāixīn.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yóu",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Hơi mệt, nhưng rất vui.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l20-d3",
+        "role": "lan",
+        "hanzi": "你的中文说得很好！",
+        "pinyin": "Nǐ de Zhōngwén shuō de hěn hǎo!",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "hén",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bạn nói tiếng Trung rất tốt!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l20-d4",
+        "role": "ban",
+        "hanzi": "谢谢！你去过越南吗？",
+        "pinyin": "Xièxie! Nǐ qùguo Yuènán ma?",
+        "sandhi": [],
+        "meaning": "Cảm ơn! Bạn đi Việt Nam bao giờ chưa?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l20-d5",
+        "role": "lan",
+        "hanzi": "还没去过。河内冷吗？",
+        "pinyin": "Hái méi qùguo. Hénèi lěng ma?",
+        "sandhi": [],
+        "meaning": "Chưa đi bao giờ. Hà Nội có lạnh không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l20-d6",
+        "role": "ban",
+        "hanzi": "不冷，河内比上海热。",
+        "pinyin": "Bù lěng, Hénèi bǐ Shànghǎi rè.",
+        "sandhi": [],
+        "meaning": "Không lạnh, Hà Nội nóng hơn Thượng Hải.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l20-d7",
+        "role": "lan",
+        "hanzi": "明年我们一起去越南吧！",
+        "pinyin": "Míngnián wǒmen yīqǐ qù Yuènán ba!",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Sang năm chúng ta cùng đi Việt Nam nhé!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l20-d8",
+        "role": "ban",
+        "hanzi": "好啊，我带你去！",
+        "pinyin": "Hǎo a, wǒ dài nǐ qù!",
+        "sandhi": [],
+        "meaning": "Được chứ, tôi dẫn bạn đi!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

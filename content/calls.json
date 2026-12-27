@@ -1,0 +1,100 @@
+[
+  { "id": "hen-sang-mai", "caller": { "character": "lan", "name": "Tiểu Lan" }, "turns": [
+    { "them": "tn03-1", "want": "Chào lại Tiểu Lan", "say": "l01-xin-chao" },
+    { "them": "tn03-2", "want": "Có. Hỏi mấy giờ gặp", "say": "l03-d4" },
+    { "them": "l03-d5", "want": "Đồng ý, nhắc lại giờ gặp", "say": "l03-d6" },
+    { "them": "tn03-4", "want": "Hẹn mai gặp", "say": "l03-d8" }
+  ], "after": "Ghi vào lịch thôi: chín giờ sáng mai, gặp Tiểu Lan." },
+  { "id": "tai-xe-toi-roi", "caller": { "character": "tai-xe", "name": "Tài xế taxi" }, "turns": [
+    { "them": "tn06-1", "want": "Chào bác tài cho lịch sự", "say": "l01-chao-lich-su" },
+    { "them": "tn06-2", "want": "Xin bác chờ một chút", "say": "l02-cho-mot-chut" },
+    { "them": "tn06-3", "want": "Xin lỗi, rồi chạy ra ngay", "say": "l02-xin-loi" }
+  ], "after": "Bạn chạy ra tới nơi thì xe vẫn còn chờ. May quá!" },
+  { "id": "quan-ly-vuong-hen-gap", "caller": { "character": "vuong", "name": "Quản lý Vương" }, "turns": [
+    { "them": "tn07-1", "want": "Chào quản lý Vương, xưng họ, mong được giúp đỡ", "say": "l07-d2" },
+    { "them": "l07-d5", "want": "Có. Hỏi ba giờ chiều có tiện không", "say": "l07-d6" },
+    { "them": "l07-d7", "want": "Đồng ý, hẹn mai gặp", "say": "l07-d8" }
+  ], "after": "Ba giờ chiều mai, ở công ty của ông Vương. Nhớ mang danh thiếp." },
+  { "id": "hoi-tien-do", "caller": { "character": "vuong", "name": "Quản lý Vương" }, "turns": [
+    { "them": "tn08-1", "want": "Chào ông Vương cho lịch sự", "say": "l01-chao-lich-su" },
+    { "them": "l08-d1", "want": "Rất thuận lợi, đã xong tám mươi phần trăm", "say": "l08-d2" },
+    { "them": "l08-d3", "want": "Còn cần hai ngày nữa", "say": "l08-d4" },
+    { "them": "l08-d5", "want": "Nghe chưa rõ, hỏi lại có phải sáng thứ Sáu không", "say": "l08-d6" },
+    { "them": "l08-d7", "want": "Nhắc lại giờ họp để xác nhận", "say": "l08-d8" }
+  ], "after": "Hỏi lại cho chắc là đúng. Chín giờ sáng thứ Sáu, bạn không lo tới nhầm giờ." },
+  { "id": "phong-da-san-sang", "caller": { "character": "le-tan", "name": "Lễ tân khách sạn" }, "turns": [
+    { "them": "tn09-1", "want": "Vâng, cảm ơn", "say": "l09-d8" },
+    { "them": "l09-d5", "want": "Bạn ở hai đêm", "say": "l09-o-hai-dem" },
+    { "them": "tn09-2", "want": "Hỏi mật khẩu Wi-Fi", "say": "l09-mat-khau-mang" },
+    { "them": "tn09-3", "want": "Cảm ơn", "say": "l02-cam-on" }
+  ], "after": "Mật khẩu là số phòng. Bạn vào mạng, nhắn về nhà một tấm ảnh căn phòng." },
+  { "id": "thuoc-co-roi", "caller": { "character": "duoc-si", "name": "Dược sĩ" }, "turns": [
+    { "them": "tn10-1", "want": "Hỏi ngày uống mấy lần", "say": "l10-ngay-may-lan" },
+    { "them": "tn10-2", "want": "Nhắc lại cho chắc: uống sau khi ăn", "say": "l10-sau-an" },
+    { "them": "tn10-3", "want": "Vâng, cảm ơn", "say": "l09-d8" }
+  ], "after": "Bạn rót một cốc nước đầy, để ngay trên bàn cho khỏi quên." },
+  { "id": "ru-ca-phe", "caller": { "character": "lan", "name": "Tiểu Lan" }, "turns": [
+    { "them": "l11-d1", "want": "Bạn thích nghe nhạc, hỏi lại Tiểu Lan", "say": "l11-d2" },
+    { "them": "nl11-1", "want": "Rảnh. Hỏi bạn ấy muốn làm gì", "say": "nl11-2" },
+    { "them": "nl11-3", "want": "Đồng ý, hỏi mấy giờ gặp", "say": "nl11-4" },
+    { "them": "nl11-5", "want": "Chào tạm biệt", "say": "l01-tam-biet" }
+  ], "after": "Ba giờ chiều cuối tuần. Bạn nghĩ xem hôm đó nên mở bài nhạc nào." },
+  { "id": "song-yeu", "caller": { "character": "lan", "name": "Tiểu Lan" }, "turns": [
+    { "them": "tn13-1", "want": "A lô, xin chào", "say": "l13-nghe-may" },
+    { "them": "nl13-1", "want": "Sóng yếu, nhờ nói to lên", "say": "nl13-2" },
+    { "them": "nl13-3", "want": "Chưa đến, sẽ trễ nửa tiếng", "say": "nl13-4" },
+    { "them": "l02-khong-sao", "want": "Cảm ơn bạn ấy", "say": "l02-cam-on" }
+  ], "after": "Sóng chập chờn mà vẫn hiểu nhau. Giờ thì chạy nhanh lên!" },
+  { "id": "dang-ban", "caller": { "character": "vuong", "name": "Quản lý Vương" }, "turns": [
+    { "them": "tn08-1", "want": "Giờ bạn không tiện nói", "say": "l13-khong-tien" },
+    { "them": "l02-khong-sao", "want": "Lát nữa bạn gọi lại", "say": "l13-goi-lai" },
+    { "them": "tn08-4", "want": "Chào tạm biệt", "say": "l01-tam-biet" }
+  ], "after": "Cả phòng họp nhìn bạn, nhưng bạn xử lý gọn trong mười giây." },
+  { "id": "chu-nha-goi", "caller": { "character": "khach", "name": "Bà chủ nhà" }, "turns": [
+    { "them": "l14-d1", "want": "Vâng, hỏi có mấy phòng", "say": "l14-d2" },
+    { "them": "l14-d3", "want": "Hỏi một tháng bao nhiêu tiền", "say": "l14-d4" },
+    { "them": "nl14-2", "want": "Xin bớt một chút", "say": "l05-re-hon" },
+    { "them": "l14-d5", "want": "Hỏi có gần ga tàu điện ngầm không", "say": "l14-d6" },
+    { "them": "l14-d7", "want": "Tốt quá, hỏi khi nào dọn vào được", "say": "l14-d8" }
+  ], "after": "Một câu xin bớt mà đỡ được một nghìn tệ mỗi tháng." },
+  { "id": "do-an-toi-cua", "caller": { "character": "tai-xe", "name": "Người giao hàng" }, "turns": [
+    { "them": "l15-d1", "want": "Chào anh ấy, nói bạn ở tầng ba", "say": "l15-d2" },
+    { "them": "l15-d3", "want": "Nhờ để ở cửa", "say": "l15-de-o-cua" },
+    { "them": "tn15-3", "want": "Cảm ơn", "say": "l02-cam-on" }
+  ], "after": "Mở cửa ra, đồ ăn còn nóng nguyên." },
+  { "id": "moi-com-chu-nhat", "caller": { "character": "khach", "name": "Bà của Lan" }, "turns": [
+    { "them": "tn16-1", "want": "Chào bà cho lễ phép", "say": "l01-chao-lich-su" },
+    { "them": "tn16-2", "want": "Đồng ý, hỏi mấy giờ gặp", "say": "nl11-4" },
+    { "them": "l11-d5", "want": "Hứa sẽ tới đúng giờ", "say": "l07-den-dung-gio" },
+    { "them": "tn16-3", "want": "Vâng, cảm ơn", "say": "l09-d8" }
+  ], "after": "Chủ nhật này có cơm nhà. Nhớ mang theo một món quà nhỏ." },
+  { "id": "tau-tre", "caller": { "character": "lan", "name": "Tiểu Lan" }, "turns": [
+    { "them": "tn13-1", "want": "A lô, xin chào", "say": "l13-nghe-may" },
+    { "them": "nl13-3", "want": "Tàu của bạn bị trễ", "say": "l17-tau-tre" },
+    { "them": "l02-khong-sao", "want": "Lát nữa bạn gọi lại", "say": "l13-goi-lai" },
+    { "them": "l13-den-noi-bao", "want": "Chào tạm biệt", "say": "l01-tam-biet" }
+  ], "after": "Bạn ngồi lại sân ga, mua một chai nước rồi chờ tiếp." },
+  { "id": "xuong-goi-bao-gia", "caller": { "character": "tran", "name": "Quản lý Trần" }, "turns": [
+    { "them": "l19-d1", "want": "Khen chất lượng rất tốt", "say": "l18-chat-luong" },
+    { "them": "l19-d3", "want": "Hỏi rẻ hơn chút nữa được không", "say": "l19-d4" },
+    { "them": "l19-d5", "want": "Được. Hỏi khi nào gửi hàng", "say": "l19-d6" },
+    { "them": "l19-d7", "want": "Không vấn đề gì, chúc hợp tác vui vẻ", "say": "l19-d8" }
+  ], "after": "Bớt được hai tệ một cái, chỉ bằng một cuộc điện thoại." },
+  { "id": "chuyen-cong-tac", "caller": { "character": "lan", "name": "Tiểu Lan" }, "turns": [
+    { "them": "tn13-1", "want": "A lô, xin chào", "say": "l13-nghe-may" },
+    { "them": "l20-chuyen-di", "want": "Hơi mệt, nhưng rất vui", "say": "l20-d2" },
+    { "them": "l20-d3", "want": "Cảm ơn, hỏi bạn ấy đi Việt Nam bao giờ chưa", "say": "l20-d4" },
+    { "them": "l20-d5", "want": "Không lạnh, Hà Nội nóng hơn Thượng Hải", "say": "l20-d6" },
+    { "them": "l20-d7", "want": "Được chứ, bạn sẽ dẫn bạn ấy đi", "say": "l20-d8" }
+  ], "after": "Bạn mở lịch sang năm ra xem. Mùa nào ở Hà Nội đẹp nhất nhỉ?" },
+  { "id": "ao-ve-roi", "caller": { "character": "nhan-vien", "name": "Cửa hàng quần áo" }, "turns": [
+    { "them": "tn22-1", "want": "Vâng, cảm ơn", "say": "l09-d8" },
+    { "them": "tn22-2", "want": "Hứa sẽ tới đúng giờ", "say": "l07-den-dung-gio" },
+    { "them": "tn22-3", "want": "Được, hẹn mai gặp", "say": "l07-d8" }
+  ], "after": "Bạn kẹp sẵn tờ hóa đơn vào ví, để khỏi quên." },
+  { "id": "tiem-toc-dong-khach", "caller": { "character": "nguoi-ban", "name": "Thợ cắt tóc" }, "turns": [
+    { "them": "tn23-1", "want": "Hỏi phải chờ bao lâu", "say": "l23-cho-lau" },
+    { "them": "tn23-2", "want": "Hứa sẽ tới đúng giờ", "say": "l07-den-dung-gio" },
+    { "them": "tn23-3", "want": "Vâng, cảm ơn", "say": "l09-d8" }
+  ], "after": "Bốn giờ chiều, khỏi phải ngồi chờ." }
+]

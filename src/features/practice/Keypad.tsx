@@ -1,12 +1,11 @@
 const DIGIT_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'] as const
 const MAX_DIGITS = 3
 
-type Props = { value: string; onChange: (value: string) => void }
+type Props = { value: string; onChange: (value: string) => void; maxDigits?: number; /** Số điện thoại thì được, giá tiền thì không. */ canStartWithZero?: boolean }
 
 /** Bàn phím số vừa ngón cái, để không phải mở bàn phím của máy. */
-export function Keypad({ value, onChange }: Props) {
-  // Số không bắt đầu bằng 0.
-  const press = (digit: string) => onChange(value === '' && digit === '0' ? '' : (value + digit).slice(0, MAX_DIGITS))
+export function Keypad({ value, onChange, maxDigits = MAX_DIGITS, canStartWithZero = false }: Props) {
+  const press = (digit: string) => onChange(value === '' && digit === '0' && !canStartWithZero ? '' : (value + digit).slice(0, maxDigits))
   return (
     <div>
       <div className="flex items-center gap-2 border-b-2 border-line pl-20">

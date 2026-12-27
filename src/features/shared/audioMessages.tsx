@@ -78,9 +78,11 @@ export function PlayFailureNotice({ failure }: { failure: PlayFailure | null }) 
   if (failure === 'no-voice') return <MissingVoiceNotice status="missing" isFolded />
   if (failure === 'unsupported') return <MissingVoiceNotice status="unsupported" />
   return (
-    <Notice title={FAILURES[failure].title} tone={failure === 'blocked' ? 'info' : 'bad'}>
-      <p>{FAILURES[failure].body}</p>
-    </Notice>
+    <div className="mb-3">
+      <Notice title={FAILURES[failure].title} tone={failure === 'blocked' ? 'info' : 'bad'}>
+        <p>{FAILURES[failure].body}</p>
+      </Notice>
+    </div>
   )
 }
 

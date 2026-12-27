@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { Lesson, Stage } from '../content/schema'
+import { dayKey, toStudyDate } from './studyDay'
 
 export const LEG_PARTS = ['chang-1', 'chang-2', 'chang-3'] as const
 export type LegPart = (typeof LEG_PARTS)[number]
@@ -11,8 +12,8 @@ export type ExtraPart = (typeof EXTRA_PARTS)[number]
 /** Bản đầu của app chưa chia chặng: ai đã xong các phần này thì coi như xong ba chặng. */
 const LEGACY_PARTS: readonly LessonPart[] = ['hoc', 'nghe', 'noi']
 
-export const LESSON_PARTS = [...EXTRA_PARTS, ...PATH_PARTS] as const
-export const lessonPartSchema = z.enum(LESSON_PARTS)
+const LESSON_PARTS = [...EXTRA_PARTS, ...PATH_PARTS] as const
+const lessonPartSchema = z.enum(LESSON_PARTS)
 export type LessonPart = z.infer<typeof lessonPartSchema>
 
 export const lessonProgressSchema = z
@@ -47,6 +48,12 @@ export function withPartDone(current: LessonProgress | undefined, lessonId: stri
   return { lessonId, done: done.includes(part) ? done : [...done, part] }
 }
 
+/** Bỏ qua một tập đã biết: coi như xong cả đường chính. */
+export const withPathDone = (current: LessonProgress | undefined, lessonId: string): LessonProgress => ({
+  lessonId,
+  done: [...new Set([...(current?.done ?? []), ...PATH_PARTS])],
+})
+
 /** Bài hôm nay là bài đầu tiên chưa xong. undefined nghĩa là đã xong hết. */
 export function todayLesson<T extends LessonShape>(
   lessons: readonly T[],
@@ -67,14 +74,10 @@ export function stageProgress(
   return { done, total: stage.lessons.length }
 }
 
-/** Ngày theo giờ địa phương, dạng YYYY-MM-DD. */
-export function dayKey(date: Date): string {
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-}
-
+/** Giữa trưa của ngày học liền trước, để cộng trừ ngày không vướng giờ bắt đầu ngày học. */
 function previousDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1, 12)
+  const start = toStudyDate(date)
+  return new Date(start.getFullYear(), start.getMonth(), start.getDate() - 1, 12)
 }
 
 /** Số ngày học liền nhau. Hôm nay chưa học thì chuỗi tính tới hôm qua vẫn được giữ. */
@@ -104,9 +107,10 @@ export function longestStreak(days: readonly string[]): number {
 
 /** Bảy ngày của tuần này, bắt đầu từ thứ Hai. */
 export function weekDays(days: readonly string[], now: Date): { isStudied: boolean; isToday: boolean }[] {
-  const mondayOffset = (now.getDay() + 6) % 7
+  const today = toStudyDate(now)
+  const mondayOffset = (today.getDay() + 6) % 7
   return Array.from({ length: 7 }, (_, index) => {
-    const key = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + index, 12))
+    const key = dayKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() - mondayOffset + index, 12))
     return { isStudied: days.includes(key), isToday: index === mondayOffset }
   })
 }

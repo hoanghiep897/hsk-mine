@@ -277,10 +277,162 @@ const PLACES: Readonly<Record<Place, ReactNode>> = {
       <rect y="196" width="400" height="24" fill="#d99c62" />
     </>
   ),
+  'ga-tau': (
+    <>
+      <rect width="400" height="220" fill="#dbe5ee" />
+      <path d="M0 0H400V30Q200 62 0 30Z" fill="#8391ad" />
+      <path d="M60 36V150M340 36V150M200 46V84" stroke="#a9b6cb" strokeWidth="7" />
+      <rect x="152" y="58" width="96" height="30" rx="4" fill="#1d2233" />
+      <path d="M162 68H198M162 78H188M210 68H238M210 78H230" stroke="#f2b134" strokeWidth="4" strokeLinecap="round" />
+      <path d="M118 148V122Q118 104 140 104H400V148Z" fill="#fdfdfb" />
+      <path d="M118 148V132H400V138H124Z" fill="#5b8fd0" />
+      <path d="M126 122Q128 111 144 111H162V124H126Z" fill="#33415f" />
+      {[176, 202, 228, 254, 280].map((x) => (
+        <rect key={x} x={x} y="112" width="17" height="12" rx="3" fill="#33415f" />
+      ))}
+      <rect y="148" width="400" height="12" fill="#465470" />
+      <rect y="160" width="400" height="60" fill="#c8cfda" />
+      <path d="M0 168H400" stroke="#f2b134" strokeWidth="5" />
+    </>
+  ),
+  'nha-xuong': (
+    <>
+      <rect width="400" height="220" fill="#e6ddcc" />
+      <path d="M0 0H400V22H0Z" fill="#a08a6a" />
+      <path d="M120 22V44M280 22V44" stroke="#7d6a4e" strokeWidth="4" />
+      <path d="M102 58Q120 34 138 58ZM262 58Q280 34 298 58Z" fill="#2f8391" />
+      <g transform="translate(0 -12)">
+        <path d="M100 66H300M100 98H300" stroke="#8c6b45" strokeWidth="6" />
+        {[108, 140, 172, 204, 236, 268].map((x, index) => (
+          <g key={x}>
+            <rect x={x} y={index % 2 ? 78 : 72} width="24" height={index % 2 ? 17 : 23} rx="2" fill={index % 3 ? '#d9a867' : '#e6bf83'} />
+            <rect x={x} y={index % 2 ? 104 : 110} width="24" height={index % 2 ? 24 : 18} rx="2" fill={index % 3 ? '#e6bf83' : '#c99652'} />
+          </g>
+        ))}
+        <path d="M100 131H300" stroke="#8c6b45" strokeWidth="6" />
+      </g>
+      <rect y="166" width="400" height="54" fill="#a9784a" />
+      <rect y="158" width="400" height="10" fill="#85592f" />
+      <path d="M176 140H224V160H176Z" fill="#b9c76f" />
+      <path d="M172 132H228V142H172Z" fill="#8fa34a" />
+      <path d="M184 142V160M196 142V160M208 142V160" stroke="#8fa34a" strokeWidth="2.5" />
+    </>
+  ),
+  'phong-hop': (
+    <>
+      <rect width="400" height="220" fill="#e4e0ea" />
+      <rect x="118" y="18" width="164" height="100" rx="4" fill="#bcdcec" />
+      <path d="M118 118V88H140V70H162V94H184V60H208V90H232V76H254V98H282V118Z" fill="#7f97b8" />
+      <path d="M172 18V118M228 18V118" stroke="#fdfdfb" strokeWidth="6" />
+      <rect x="118" y="18" width="164" height="100" rx="4" fill="none" stroke="#fdfdfb" strokeWidth="8" />
+      <path d="M40 156V118M40 128Q22 116 26 96Q42 102 40 128Q58 112 56 92Q40 100 40 128" fill="#4f8a68" stroke="#3a6b4f" strokeWidth="3" />
+      <path d="M0 176Q200 134 400 176V220H0Z" fill="#7b5236" />
+      <path d="M0 184Q200 142 400 184V220H0Z" fill="#96673f" />
+      <path d="M170 172L206 168L214 188L176 192Z" fill="#fdfdfb" />
+      <path d="M179 176L202 174M181 182L205 179" stroke="#8391ad" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M216 178L236 166" stroke="#1d3fa6" strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+  'tien-loi': (
+    <>
+      <rect width="400" height="220" fill="#e9f3f7" />
+      <rect width="400" height="26" fill="#2f8f6b" />
+      <path d="M0 26H400" stroke="#f2b134" strokeWidth="7" />
+      <rect x="112" y="46" width="176" height="104" rx="4" fill="#fdfdfb" />
+      <path d="M112 80H288M112 114H288" stroke="#b9cfd8" strokeWidth="5" />
+      {['#e2604a', '#f2b134', '#5b8fd0', '#7cb8a4', '#b57fc0', '#f2b134'].map((color, index) => (
+        <rect key={index} x={122 + index * 27} y={56} width="18" height="22" rx="3" fill={color} />
+      ))}
+      {['#5b8fd0', '#7cb8a4', '#e2604a', '#b57fc0', '#f2b134', '#5b8fd0'].map((color, index) => (
+        <path key={index} d={`M${124 + index * 27} 111V96L${128 + index * 27} 89H${134 + index * 27}L${138 + index * 27} 96V111Z`} fill={color} />
+      ))}
+      <rect y="164" width="400" height="56" fill="#f7e3c4" />
+      <rect y="156" width="400" height="10" fill="#c98f52" />
+      <path d="M176 156V122H224V156Z" fill="#33415f" />
+      <rect x="182" y="128" width="36" height="20" rx="2" fill="#bfe3f3" />
+    </>
+  ),
+  'tiem-ao': (
+    <>
+      <rect width="400" height="220" fill="#f6e4e1" />
+      <rect y="172" width="400" height="48" fill="#cf9f7f" />
+      <path d="M96 44H304" stroke="#6b5a72" strokeWidth="5" strokeLinecap="round" />
+      <path d="M108 44V172M292 44V172" stroke="#6b5a72" strokeWidth="5" />
+      {[['#5b8fd0', 142], ['#f2b134', 200], ['#7cb8a4', 258]].map(([color, x]) => (
+        <g key={color} transform={`translate(${x} 44)`}>
+          <path d="M0 0V10M-14 18L0 10L14 18" fill="none" stroke="#6b5a72" strokeWidth="3" />
+          <path d="M-12 16L-28 30L-19 42L-14 38V78H14V38L19 42L28 30L12 16Q0 26 -12 16Z" fill={String(color)} />
+        </g>
+      ))}
+      <rect x="158" y="146" width="84" height="30" rx="4" fill="#fdfdfb" />
+      <path d="M158 160H242" stroke="#e2604a" strokeWidth="5" />
+    </>
+  ),
+  'tiem-toc': (
+    <>
+      <rect width="400" height="220" fill="#dcebe8" />
+      <rect y="172" width="400" height="48" fill="#a9b8bd" />
+      <rect x="138" y="24" width="124" height="104" rx="52" fill="#fdfdfb" stroke="#c98f52" strokeWidth="7" />
+      <path d="M166 96L214 46M186 106L236 56" stroke="#dbeaf0" strokeWidth="8" strokeLinecap="round" />
+      <rect x="118" y="134" width="164" height="12" rx="4" fill="#c98f52" />
+      <path d="M150 134V112H162V134ZM232 134V118H250V134Z" fill="#e2604a" />
+      <path d="M214 134V108L219 102L224 108V134Z" fill="#5b8fd0" />
+      <rect x="96" y="30" width="18" height="70" rx="9" fill="#fdfdfb" />
+      <path d="M96 52L114 40M96 72L114 60M96 92L114 80" stroke="#d8402c" strokeWidth="6" />
+      <path d="M96 62L114 50M96 82L114 70" stroke="#3c6ea8" strokeWidth="5" />
+      <path d="M172 172V156Q172 150 178 150H222Q228 150 228 156V172Z" fill="#33415f" />
+    </>
+  ),
+  'ngan-hang': (
+    <>
+      <rect width="400" height="220" fill="#e4e8f3" />
+      <rect y="24" width="400" height="30" fill="#24365f" />
+      <circle cx="200" cy="39" r="22" fill="#f2b134" />
+      <circle cx="200" cy="39" r="22" fill="none" stroke="#c98f52" strokeWidth="4" />
+      <rect x="193" y="32" width="14" height="14" fill="#24365f" />
+      <rect x="104" y="72" width="192" height="80" rx="4" fill="#cfe6f0" />
+      <path d="M168 72V152M232 72V152" stroke="#8fa3c4" strokeWidth="6" />
+      <path d="M118 140L150 84M184 140L216 84M246 140L278 84" stroke="#e6f3f8" strokeWidth="7" strokeLinecap="round" />
+      {[136, 200, 264].map((x) => (
+        <path key={x} d={`M${x - 14} 152Q${x} 138 ${x + 14} 152Z`} fill="#8fa3c4" />
+      ))}
+      <rect y="164" width="400" height="56" fill="#8b5e3c" />
+      <rect y="152" width="400" height="13" fill="#c98f52" />
+    </>
+  ),
+  'bo-song': (
+    <>
+      <rect width="400" height="220" fill="#2b2f63" />
+      <path d="M0 70Q200 40 400 70V130H0Z" fill="#53407c" />
+      <circle cx="96" cy="34" r="11" fill="#fbe9b7" />
+      <path d="M0 134V104H28V90H52V110H84V82H112V134ZM400 134V96H372V80H346V108H318V88H290V134Z" fill="#1b2048" />
+      <path d="M112 134V100H138V74H160V134ZM240 134V60L254 46L268 60V134Z" fill="#232a5c" />
+      <path d="M200 26V134" stroke="#c0598a" strokeWidth="6" />
+      <circle cx="200" cy="62" r="11" fill="#e07aa6" />
+      <circle cx="200" cy="106" r="16" fill="#e07aa6" />
+      <path d="M190 134L200 104L210 134" fill="none" stroke="#c0598a" strokeWidth="5" />
+      {windows(120, 106, 2, 1, '#fbe08a')}
+      {windows(144, 82, 1, 2, '#fbe08a')}
+      {windows(249, 70, 1, 3, '#fbe08a')}
+      {windows(90, 90, 1, 2, '#f2b134')}
+      {windows(352, 88, 1, 2, '#f2b134')}
+      <rect y="134" width="400" height="34" fill="#34498a" />
+      <path d="M186 142H214M176 150H222M190 158H210" stroke="#e07aa6" strokeWidth="3" strokeLinecap="round" />
+      <path d="M246 142H266M94 146H118M300 150H330" stroke="#fbe08a" strokeWidth="3" strokeLinecap="round" />
+      <rect y="176" width="400" height="44" fill="#6b5a72" />
+      <path d="M0 164H400" stroke="#cfc4d6" strokeWidth="6" />
+      {[20, 80, 140, 200, 260, 320, 380].map((x) => (
+        <path key={x} d={`M${x} 164V184`} stroke="#cfc4d6" strokeWidth="5" />
+      ))}
+    </>
+  ),
 }
 
+/** Những nơi Minh tới vì công việc thì mặc sơ mi. */
+const WORK_PLACES: ReadonlySet<Place> = new Set(['hoi-cho', 'van-phong', 'nha-xuong', 'phong-hop'])
+
 export const minhAt = (place: Place): CharacterId =>
-  place === 'hoi-cho' || place === 'van-phong' ? 'minh-di-lam' : 'minh'
+  WORK_PLACES.has(place) ? 'minh-di-lam' : 'minh'
 
 type Props = {
   place: Place

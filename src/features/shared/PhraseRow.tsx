@@ -36,7 +36,7 @@ export function PhraseRow({ phrase, player, onPress, children }: Props) {
             </span>
           )}
         </span>
-        <span className="grid size-12 place-items-center rounded-full bg-sunken text-brand">
+        <span className="grid size-[min(3rem,16vw)] shrink-0 place-items-center rounded-full bg-sunken text-brand">
           <Icon name={isPlaying ? 'stop' : 'play'} />
         </span>
       </button>

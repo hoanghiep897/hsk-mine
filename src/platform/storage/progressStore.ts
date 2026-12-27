@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import { DEFAULT_SETTINGS, settingsSchema, type Settings, type Snapshot } from '../../core/progress/backup'
+import { readSettings, type Settings, type Snapshot } from '../../core/progress/backup'
 import type { LessonProgress } from '../../core/progress/progress'
 import type { ReviewCard } from '../../core/srs/scheduler'
 
@@ -68,8 +68,7 @@ export async function createProgressStore(name = 'nghe-noi'): Promise<ProgressSt
       const [cards, lessons, days, settings] = await run((db) =>
         Promise.all([db.getAll('cards'), db.getAll('lessons'), db.getAllKeys('days'), db.get('settings', SETTINGS_KEY)]),
       )
-      const parsed = settingsSchema.safeParse(settings)
-      return { cards, lessons, days, settings: parsed.success ? parsed.data : DEFAULT_SETTINGS }
+      return { cards, lessons, days, settings: readSettings(settings) }
     },
     async saveCard(card) {
       await run((db) => db.put('cards', card))

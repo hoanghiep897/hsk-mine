@@ -8,9 +8,11 @@ import { PlayFailureNotice } from '../shared/audioMessages'
 import { FORGOTTEN_ONLY } from '../practice/NonstopPage'
 import { forgottenPhrases, learnedPhrases, TOTAL_PHRASES } from '../shared/learned'
 import { PhraseRow } from '../shared/PhraseRow'
-import { findPhrases, pinnedEntries, type Entry, type EntryGroup } from './findPhrases'
+import { countEntries, findPhrases, firstEntries, entriesById, type Entry, type EntryGroup, nearPhrases } from './findPhrases'
 import { ShowCard } from './ShowCard'
 
+/** Tìm ra nhiều hơn mức này thì gõ thêm chữ nhanh hơn là lướt. */
+const MAX_FOUND = 30
 /** Nhiều hơn thế này thì danh sách dài quá, phần còn lại vẫn có trong lượt nghe. */
 const FORGOTTEN_SHOWN = 5
 
@@ -79,6 +81,17 @@ function PhraseGroup({ group: { title, entries }, player, isFolded }: { group: E
   )
 }
 
+function NoMatch({ query, player }: { query: string; player: Player }) {
+  const near = nearPhrases(query)
+  if (near.length === 0) return <p className="mt-6 text-xl">Không có câu nào khớp. Thử một từ khác.</p>
+  return (
+    <>
+      <p className="mt-6 text-xl">Không có câu nào khớp.</p>
+      <PhraseGroup group={{ title: 'Gần giống', entries: near }} player={player} isFolded={false} />
+    </>
+  )
+}
+
 /** Tra nhanh khi cần nói ngay: tìm bằng tiếng Việt không dấu cũng được. Có cả câu chưa học. */
 export function PhrasebookPage() {
   const { cards, settings } = useLearner()
@@ -86,9 +99,11 @@ export function PhrasebookPage() {
   const [query, setQuery] = useState('')
   const learnedCount = learnedPhrases(cards).length
   const forgotten = forgottenPhrases(cards)
-  const groups = findPhrases(query)
   const isSearching = query.trim() !== ''
-  const pinned = isSearching ? [] : pinnedEntries(settings.pinned)
+  const found = findPhrases(query)
+  const groups = isSearching ? firstEntries(found, MAX_FOUND) : found
+  const hiddenCount = countEntries(found) - countEntries(groups)
+  const pinned = isSearching ? [] : entriesById(settings.pinned)
   return (
     <TabPage>
       <h1 className="text-4xl font-bold">Sổ câu</h1>
@@ -129,7 +144,8 @@ export function PhrasebookPage() {
       {groups.map((group) => (
         <PhraseGroup key={group.title} group={group} player={player} isFolded={!isSearching} />
       ))}
-      {groups.length === 0 && <p className="mt-6 text-xl">Không có câu nào khớp. Thử một từ ngắn hơn.</p>}
+      {hiddenCount > 0 && <p className="mt-4 text-muted">Còn {hiddenCount} câu nữa. Gõ thêm chữ để thấy đúng câu cần.</p>}
+      {groups.length === 0 && <NoMatch query={query} player={player} />}
     </TabPage>
   )
 }

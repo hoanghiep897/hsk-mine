@@ -9,18 +9,6 @@ export function shuffle<T>(items: readonly T[], random: Random = Math.random): T
     .map(({ item }) => item)
 }
 
-/** Mỗi mục thành một câu hỏi, kèm các đáp án nhiễu lấy từ cùng danh sách. */
-export function buildQuestions<T>(
-  items: readonly T[],
-  optionCount: number,
-  random: Random = Math.random,
-): Question<T>[] {
-  return shuffle(items, random).map((target) => {
-    const others = shuffle(items.filter((item) => item !== target), random).slice(0, optionCount - 1)
-    return { target, options: shuffle([target, ...others], random) }
-  })
-}
-
 /** Mỗi bộ âm cho một câu hỏi. Giữ nguyên thứ tự đáp án để người học quen vị trí. */
 export function buildSetQuestions<T>(
   sets: readonly { sounds: readonly T[] }[],
@@ -29,4 +17,9 @@ export function buildSetQuestions<T>(
 ): Question<T>[] {
   const all = sets.flatMap((set) => set.sounds.map((target) => ({ target, options: set.sounds })))
   return shuffle(all, random).slice(0, count)
+}
+
+/** Xáo rồi đưa những mục vừa hỏi ở lượt trước xuống cuối, để bấm "Chơi lại" thì gặp câu khác. */
+export function freshFirst<T>(items: readonly T[], wasAsked: (item: T) => boolean, random: Random = Math.random): T[] {
+  return shuffle(items, random).toSorted((a, b) => Number(wasAsked(a)) - Number(wasAsked(b)))
 }

@@ -59,9 +59,10 @@ describe('validateSpoken', () => {
     expect(messages('不好', 'bù hǎo')).toEqual([])
   })
   test('chỉ cảnh báo với 一', () => {
-    expect(messages('一月', 'yī yuè')[0].level).toBe('warning')
+    expect(messages('一八', 'yī bā')[0].level).toBe('warning')
   })
   test('不 thanh nhẹ và 一 trong tên ngày thì không cần chú thích', () => {
+    expect(messages('一月一号', 'yīyuè yī hào')).toEqual([])
     expect(messages('是不是', 'shì bu shì')).toEqual([])
     expect(messages('下周一见', 'xià zhōuyī jiàn')).toEqual([])
   })

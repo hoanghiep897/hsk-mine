@@ -10,13 +10,17 @@ import { createInstaller, type Installer } from '../platform/install/installer'
 import { createRecognizer, type Recognizer } from '../platform/recognition/recognizer'
 import { createScreenAwake, type ScreenAwake } from '../platform/screen/wakeLock'
 import { createSoundEffects, type SoundEffects } from '../platform/sfx/sfx'
+import { createVoiceDecoder, type VoiceDecoder } from '../platform/recorder/decodeVoice'
 import { createRecorder, type Recorder } from '../platform/recorder/recorder'
+import { createVoiceDiary, type VoiceDiary } from '../platform/storage/voiceDiary'
+import { createStudyClock, withStudyClock, type StudyClock } from '../platform/study/studyClock'
 
 /** Mọi thứ phụ thuộc thiết bị. Bản Capacitor chỉ cần thay chỗ này. */
 export type Services = {
   audio: AudioProvider
-  speech: Pick<SpeechEngine, 'voiceStatus'>
+  speech: Pick<SpeechEngine, 'voiceStatus' | 'hasVietnamese'>
   recorder: Recorder
+  voice: VoiceDecoder
   recognizer: Recognizer
   effects: SoundEffects
   haptics: Haptics
@@ -24,14 +28,18 @@ export type Services = {
   device: DeviceKind
   install: Installer
   files: FileSaver
+  diary: VoiceDiary
+  clock: Pick<StudyClock, 'read'>
 }
 
 export function createWebServices(): Services {
   const speech = createSpeechEngine()
+  const clock = createStudyClock()
   return {
     speech,
-    audio: createAudioProvider(createFilePlayer(), speech, import.meta.env.BASE_URL),
+    audio: withStudyClock(createAudioProvider(createFilePlayer(), speech, import.meta.env.BASE_URL), clock),
     recorder: createRecorder(),
+    voice: createVoiceDecoder(),
     recognizer: createRecognizer(),
     effects: createSoundEffects(),
     haptics: createHaptics(),
@@ -39,6 +47,8 @@ export function createWebServices(): Services {
     device: deviceKind(),
     install: createInstaller(),
     files: createFileSaver(),
+    diary: createVoiceDiary(),
+    clock,
   }
 }
 

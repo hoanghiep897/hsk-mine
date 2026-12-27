@@ -1,19 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { compareHeard } from '../speech/compare'
-import { buildQuestions, buildSetQuestions, shuffle } from './quiz'
+import { buildSetQuestions, shuffle } from './quiz'
 
 test('shuffle giữ đủ phần tử và không sửa mảng gốc', () => {
   const items = Object.freeze([1, 2, 3, 4, 5])
   expect(shuffle(items).toSorted()).toEqual([1, 2, 3, 4, 5])
-})
-
-test('mỗi câu hỏi có đáp án đúng và không trùng lựa chọn', () => {
-  const questions = buildQuestions(['a', 'b', 'c', 'd', 'e'], 4)
-  expect(questions.map((q) => q.target).toSorted()).toEqual(['a', 'b', 'c', 'd', 'e'])
-  questions.forEach((q) => {
-    expect(q.options).toContain(q.target)
-    expect(new Set(q.options).size).toBe(4)
-  })
 })
 
 test('buildSetQuestions giữ thứ tự đáp án trong bộ và giới hạn số câu', () => {

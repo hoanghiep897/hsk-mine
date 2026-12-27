@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { dropDoubleTap } from '../../ui/doubleTap'
 import { Icon } from '../../ui/icons'
 
 export type OptionState = 'open' | 'correct' | 'wrong' | 'other'
@@ -24,6 +25,7 @@ export function OptionButton({ state, onChoose, children }: Props) {
       type="button"
       data-choice
       disabled={state !== 'open'}
+      onClickCapture={dropDoubleTap}
       onClick={onChoose}
       className={`relative flex min-h-16 short:min-h-13 w-full items-center gap-3 rounded-2xl border-2 px-4 py-2 short:py-1 text-left text-xl font-medium ${LOOKS[state]}`}
     >

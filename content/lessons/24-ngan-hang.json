@@ -1,0 +1,641 @@
+{
+  "id": "ngan-hang",
+  "stage": "song-o-day",
+  "order": 24,
+  "title": "Ở ngân hàng",
+  "goal": "Mở tài khoản, đổi tiền, điền giấy tờ, báo mất thẻ.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Làm thế nào: 怎么 + động từ",
+      "body": "怎么 (zěnme) đứng ngay trước động từ để hỏi cách làm.",
+      "examples": [
+        {
+          "hanzi": "怎么写",
+          "pinyin": "zěnme xiě",
+          "sandhi": [],
+          "meaning": "viết thế nào",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "怎么走",
+          "pinyin": "zěnme zǒu",
+          "sandhi": [],
+          "meaning": "đi đường nào",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Chuyện đã lỡ rồi: 了",
+      "body": "Thêm 了 (le) sau động từ là việc đã xảy ra, không lấy lại được.",
+      "examples": [
+        {
+          "hanzi": "忘了",
+          "pinyin": "wàng le",
+          "sandhi": [],
+          "meaning": "quên rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "丢了",
+          "pinyin": "diū le",
+          "sandhi": [],
+          "meaning": "mất rồi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l24-mo-tai-khoan",
+      "hanzi": "我想开一个账户。",
+      "pinyin": "Wǒ xiǎng kāi yī gè zhànghù.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Tôi muốn mở một tài khoản.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "开",
+          "reading": "khai",
+          "hint": "mở"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        },
+        {
+          "hanzi": "账户",
+          "reading": "trướng hộ",
+          "hint": "tài khoản"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-can-giay-to",
+      "hanzi": "需要什么材料？",
+      "pinyin": "Xūyào shénme cáiliào?",
+      "sandhi": [],
+      "meaning": "Cần giấy tờ gì?",
+      "hanviet": [
+        {
+          "hanzi": "需要",
+          "reading": "nhu yếu",
+          "hint": "cần"
+        },
+        {
+          "hanzi": "什么",
+          "reading": "thập ma",
+          "hint": "gì"
+        },
+        {
+          "hanzi": "材料",
+          "reading": "tài liệu",
+          "hint": "giấy tờ"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": "Ở xưởng 材料 là chất liệu, còn ở ngân hàng là giấy tờ.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-dien-sao",
+      "hanzi": "这个怎么填？",
+      "pinyin": "Zhège zěnme tián?",
+      "sandhi": [],
+      "meaning": "Cái này điền thế nào?",
+      "hanviet": [
+        {
+          "hanzi": "这个",
+          "reading": "giá cá"
+        },
+        {
+          "hanzi": "怎么",
+          "reading": "chẩm ma",
+          "hint": "thế nào"
+        },
+        {
+          "hanzi": "填",
+          "reading": "điền"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": "填 chính là chữ “điền”.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-ky-ten",
+      "hanzi": "请在这里签名。",
+      "pinyin": "Qǐng zài zhèlǐ qiānmíng.",
+      "sandhi": [],
+      "meaning": "Mời ký tên vào đây.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "这里",
+          "reading": "giá lý"
+        },
+        {
+          "hanzi": "签名",
+          "reading": "thiêm danh",
+          "hint": "ký tên"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": "Câu này nhân viên nói với bạn. Nghe thấy 签名 thì cầm bút lên.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-doi-tien",
+      "hanzi": "我想换钱。",
+      "pinyin": "Wǒ xiǎng huàn qián.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi muốn đổi tiền.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "换",
+          "reading": "hoán",
+          "hint": "đổi"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-ty-gia",
+      "hanzi": "今天的汇率是多少？",
+      "pinyin": "Jīntiān de huìlǜ shì duōshao?",
+      "sandhi": [],
+      "meaning": "Tỷ giá hôm nay là bao nhiêu?",
+      "hanviet": [
+        {
+          "hanzi": "今天",
+          "reading": "kim thiên"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "汇率",
+          "reading": "hối suất",
+          "hint": "tỷ giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-may-rut-tien",
+      "hanzi": "取款机在哪里？",
+      "pinyin": "Qǔkuǎnjī zài nǎlǐ?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Qú",
+          "rule": "3-3"
+        },
+        {
+          "index": 4,
+          "spoken": "ná",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Máy rút tiền ở đâu?",
+      "hanviet": [
+        {
+          "hanzi": "取款机",
+          "reading": "thủ khoản cơ",
+          "hint": "máy rút tiền"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "哪里",
+          "reading": "na lý"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-quen-mat-khau",
+      "hanzi": "我忘了密码。",
+      "pinyin": "Wǒ wàng le mìmǎ.",
+      "sandhi": [],
+      "meaning": "Tôi quên mật khẩu rồi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "忘",
+          "reading": "vong",
+          "hint": "quên"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        },
+        {
+          "hanzi": "密码",
+          "reading": "mật mã",
+          "hint": "mật khẩu"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-mat-the",
+      "hanzi": "我的卡丢了。",
+      "pinyin": "Wǒ de kǎ diū le.",
+      "sandhi": [],
+      "meaning": "Tôi mất thẻ rồi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "卡",
+          "reading": "tạp",
+          "hint": "thẻ"
+        },
+        {
+          "hanzi": "丢",
+          "reading": "đâu",
+          "hint": "mất"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": "Thay 卡 bằng 手机 hoặc 护照 khi mất thứ khác.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l24-dong-cua",
+      "hanzi": "几点关门？",
+      "pinyin": "Jǐ diǎn guān mén?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Jí",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Mấy giờ đóng cửa?",
+      "hanviet": [
+        {
+          "hanzi": "几点",
+          "reading": "kỷ điểm",
+          "hint": "mấy giờ"
+        },
+        {
+          "hanzi": "关门",
+          "reading": "quan môn",
+          "hint": "đóng cửa"
+        }
+      ],
+      "topic": "ngan-hang",
+      "stage": "song-o-day",
+      "note": "Mở cửa là 开门 (kāi mén).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Quầy số ba",
+    "situation": "Lương tháng này công ty trả qua ngân hàng. Bạn bấm số, ngồi chờ tới lượt.",
+    "roles": [
+      {
+        "id": "giao-dich",
+        "name": "Giao dịch viên"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l24-d1",
+        "role": "giao-dich",
+        "hanzi": "您好，请问您办什么业务？",
+        "pinyin": "Nín hǎo, qǐngwèn nín bàn shénme yèwù?",
+        "sandhi": [],
+        "meaning": "Xin chào, anh/chị cần làm gì ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l24-d2",
+        "role": "ban",
+        "hanzi": "我想开一个账户。需要什么材料？",
+        "pinyin": "Wǒ xiǎng kāi yī gè zhànghù. Xūyào shénme cáiliào?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Wó",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Tôi muốn mở một tài khoản. Cần giấy tờ gì?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l24-d3",
+        "role": "giao-dich",
+        "hanzi": "护照和电话号码。",
+        "pinyin": "Hùzhào hé diànhuà hàomǎ.",
+        "sandhi": [],
+        "meaning": "Hộ chiếu và số điện thoại.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l24-d4",
+        "role": "ban",
+        "hanzi": "给您。这个怎么填？",
+        "pinyin": "Gěi nín. Zhège zěnme tián?",
+        "sandhi": [],
+        "meaning": "Đây ạ. Cái này điền thế nào?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l24-d5",
+        "role": "giao-dich",
+        "hanzi": "先写名字，再签名。",
+        "pinyin": "Xiān xiě míngzi, zài qiānmíng.",
+        "sandhi": [],
+        "meaning": "Viết tên trước, rồi ký.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l24-d6",
+        "role": "ban",
+        "hanzi": "好了。今天可以拿到卡吗？",
+        "pinyin": "Hǎo le. Jīntiān kěyǐ nádào kǎ ma?",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xong rồi. Hôm nay lấy thẻ được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l24-d7",
+        "role": "giao-dich",
+        "hanzi": "可以，请等十分钟。",
+        "pinyin": "Kěyǐ, qǐng děng shí fēnzhōng.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ké",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "qíng",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Được, xin chờ mười phút.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l24-d8",
+        "role": "ban",
+        "hanzi": "太好了，谢谢您！",
+        "pinyin": "Tài hǎo le, xièxie nín!",
+        "sandhi": [],
+        "meaning": "Tốt quá, cảm ơn cô!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

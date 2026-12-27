@@ -1,7 +1,7 @@
 import { useLearner } from '../../app/learner'
 import { useServices } from '../../app/services'
 import { serializeBackup } from '../../core/progress/backup'
-import { dayKey } from '../../core/progress/progress'
+import { calendarKey } from '../../core/progress/studyDay'
 
 const JSON_TYPE = 'application/json'
 
@@ -13,7 +13,7 @@ export function useBackupExport(): () => Promise<boolean> {
     const now = new Date()
     const savedDays = days.length
     const text = serializeBackup({ cards, lessons, days, settings: { ...settings, savedDays } }, now)
-    const isSaved = await files.save(new File([text], `nghe-noi-${dayKey(now)}.json`, { type: JSON_TYPE }))
+    const isSaved = await files.save(new File([text], `nghe-noi-${calendarKey(now)}.json`, { type: JSON_TYPE }))
     if (isSaved) updateSettings({ savedDays })
     return isSaved
   }

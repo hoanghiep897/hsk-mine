@@ -1,0 +1,3668 @@
+[
+  {
+    "id": "so-dem-gio-giac-tin",
+    "lesson": "so-dem-gio-giac",
+    "kind": "tin-nhan",
+    "title": "Tiểu Lan hẹn giờ",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "lan",
+        "name": "Tiểu Lan"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn03-1",
+        "speaker": "a",
+        "hanzi": "你好，我是小兰。",
+        "pinyin": "Nǐ hǎo, wǒ shì Xiǎo Lán.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chào bạn, mình là Tiểu Lan.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn03-2",
+        "speaker": "a",
+        "hanzi": "明天你有时间吗？",
+        "pinyin": "Míngtiān nǐ yǒu shíjiān ma?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Ngày mai bạn có thời gian không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn03-3",
+        "speaker": "a",
+        "hanzi": "我们九点半见，好吗？",
+        "pinyin": "Wǒmen jiǔ diǎn bàn jiàn, hǎo ma?",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chín giờ rưỡi mình gặp nhau nhé?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn03-4",
+        "speaker": "a",
+        "hanzi": "明天见！",
+        "pinyin": "Míngtiān jiàn!",
+        "sandhi": [],
+        "meaning": "Mai gặp nhé!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Tiểu Lan hẹn mấy giờ?",
+        "answer": "Chín giờ rưỡi",
+        "wrong": [
+          "Chín giờ",
+          "Mười giờ rưỡi"
+        ],
+        "line": "tn03-3"
+      },
+      {
+        "text": "Hẹn vào ngày nào?",
+        "answer": "Ngày mai",
+        "wrong": [
+          "Hôm nay",
+          "Cuối tuần"
+        ],
+        "line": "tn03-2"
+      }
+    ]
+  },
+  {
+    "id": "goi-mon-tin",
+    "lesson": "goi-mon",
+    "kind": "loa",
+    "title": "Phục vụ đọc lại món",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "phuc-vu",
+        "name": "Phục vụ"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn04-1",
+        "speaker": "a",
+        "hanzi": "好的，两位。",
+        "pinyin": "Hǎo de, liǎng wèi.",
+        "sandhi": [],
+        "meaning": "Vâng, hai người.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn04-2",
+        "speaker": "a",
+        "hanzi": "一份炒饭，不要辣。",
+        "pinyin": "Yī fèn chǎofàn, bù yào là.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 4,
+            "spoken": "bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Một phần cơm rang, không cay.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn04-3",
+        "speaker": "a",
+        "hanzi": "两瓶水，一共三十五块。",
+        "pinyin": "Liǎng píng shuǐ, yīgòng sānshíwǔ kuài.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Hai chai nước, tổng cộng ba mươi lăm tệ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Cơm rang có cay không?",
+        "answer": "Không cay",
+        "wrong": [
+          "Cay vừa",
+          "Rất cay"
+        ],
+        "line": "tn04-2"
+      },
+      {
+        "text": "Tổng cộng bao nhiêu tiền?",
+        "answer": "35 tệ",
+        "wrong": [
+          "25 tệ",
+          "45 tệ"
+        ],
+        "line": "tn04-3"
+      }
+    ]
+  },
+  {
+    "id": "mua-sam-tin",
+    "lesson": "mua-sam",
+    "kind": "loa",
+    "title": "Loa ở chợ đêm",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "nguoi-ban",
+        "name": "Người bán"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn05-1",
+        "speaker": "a",
+        "hanzi": "这个八十块，两个一百五十块。",
+        "pinyin": "Zhège bāshí kuài, liǎng gè yībǎi wǔshí kuài.",
+        "sandhi": [
+          {
+            "index": 7,
+            "spoken": "yì",
+            "rule": "yi-123"
+          },
+          {
+            "index": 8,
+            "spoken": "bái",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Cái này tám mươi tệ, hai cái một trăm năm mươi tệ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn05-2",
+        "speaker": "a",
+        "hanzi": "有大的，没有小的。",
+        "pinyin": "Yǒu dà de, méiyǒu xiǎo de.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "yóu",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Có cỡ to, không có cỡ nhỏ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn05-3",
+        "speaker": "a",
+        "hanzi": "可以试一下。",
+        "pinyin": "Kěyǐ shì yīxià.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ké",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Có thể thử.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Mua hai cái hết bao nhiêu?",
+        "answer": "150 tệ",
+        "wrong": [
+          "160 tệ",
+          "80 tệ"
+        ],
+        "line": "tn05-1"
+      },
+      {
+        "text": "Người bán còn cỡ nào?",
+        "answer": "Chỉ có cỡ to",
+        "wrong": [
+          "Chỉ có cỡ nhỏ",
+          "Có cả hai cỡ"
+        ],
+        "line": "tn05-2"
+      }
+    ]
+  },
+  {
+    "id": "hoi-duong-taxi-tin",
+    "lesson": "hoi-duong-taxi",
+    "kind": "tin-nhan",
+    "title": "Tài xế đang chờ",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "tai-xe",
+        "name": "Tài xế"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn06-1",
+        "speaker": "a",
+        "hanzi": "您好，我到了。",
+        "pinyin": "Nín hǎo, wǒ dào le.",
+        "sandhi": [],
+        "meaning": "Chào anh/chị, tôi tới rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn06-2",
+        "speaker": "a",
+        "hanzi": "我在地铁站等您。",
+        "pinyin": "Wǒ zài dìtiězhàn děng nín.",
+        "sandhi": [],
+        "meaning": "Tôi chờ ở ga tàu điện ngầm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn06-3",
+        "speaker": "a",
+        "hanzi": "这里不能停车，请快一点。",
+        "pinyin": "Zhèlǐ bù néng tíngchē, qǐng kuài yīdiǎn.",
+        "sandhi": [
+          {
+            "index": 8,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Ở đây không được đỗ xe, xin nhanh lên một chút.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Tài xế đang ở đâu?",
+        "answer": "Ga tàu điện ngầm",
+        "wrong": [
+          "Sân bay",
+          "Trước khách sạn"
+        ],
+        "line": "tn06-2"
+      },
+      {
+        "text": "Vì sao bạn phải nhanh lên?",
+        "answer": "Chỗ đó không được đỗ xe",
+        "wrong": [
+          "Trời sắp mưa",
+          "Đường đang kẹt"
+        ],
+        "line": "tn06-3"
+      }
+    ]
+  },
+  {
+    "id": "gioi-thieu-cong-viec-tin",
+    "lesson": "gioi-thieu-cong-viec",
+    "kind": "tin-nhan",
+    "title": "Khách hàng hẹn gặp",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "vuong",
+        "name": "Quản lý Vương"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn07-1",
+        "speaker": "a",
+        "hanzi": "您好，我是王经理。",
+        "pinyin": "Nín hǎo, wǒ shì Wáng jīnglǐ.",
+        "sandhi": [],
+        "meaning": "Xin chào, tôi là quản lý Vương.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn07-2",
+        "speaker": "a",
+        "hanzi": "我明天下午三点有时间。",
+        "pinyin": "Wǒ míngtiān xiàwǔ sān diǎn yǒu shíjiān.",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "dián",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Ba giờ chiều mai tôi có thời gian.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn07-3",
+        "speaker": "a",
+        "hanzi": "我们在您的公司见面吧。",
+        "pinyin": "Wǒmen zài nín de gōngsī jiànmiàn ba.",
+        "sandhi": [],
+        "meaning": "Chúng ta gặp ở công ty của anh/chị nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quản lý Vương rảnh lúc nào?",
+        "answer": "Ba giờ chiều mai",
+        "wrong": [
+          "Ba giờ chiều nay",
+          "Mười giờ sáng mai"
+        ],
+        "line": "tn07-2"
+      },
+      {
+        "text": "Gặp nhau ở đâu?",
+        "answer": "Công ty của bạn",
+        "wrong": [
+          "Công ty của ông ấy",
+          "Quán cà phê"
+        ],
+        "line": "tn07-3"
+      }
+    ]
+  },
+  {
+    "id": "bao-tien-do-tin",
+    "lesson": "bao-tien-do",
+    "kind": "tin-nhan",
+    "title": "Quản lý Vương đổi giờ họp",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "vuong",
+        "name": "Quản lý Vương"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn08-1",
+        "speaker": "a",
+        "hanzi": "你好，我是王经理。",
+        "pinyin": "Nǐ hǎo, wǒ shì Wáng jīnglǐ.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chào bạn, tôi là quản lý Vương.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn08-2",
+        "speaker": "a",
+        "hanzi": "明天的会改到下午两点。",
+        "pinyin": "Míngtiān de huì gǎidào xiàwǔ liǎng diǎn.",
+        "sandhi": [
+          {
+            "index": 8,
+            "spoken": "liáng",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Buổi họp ngày mai dời sang hai giờ chiều.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "tn08-3",
+        "speaker": "a",
+        "hanzi": "请准备一下报告。",
+        "pinyin": "Qǐng zhǔnbèi yīxià bàogào.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Qíng",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Bạn chuẩn bị báo cáo nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn08-4",
+        "speaker": "a",
+        "hanzi": "谢谢，明天见。",
+        "pinyin": "Xièxie, míngtiān jiàn.",
+        "sandhi": [],
+        "meaning": "Cảm ơn, mai gặp.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Mấy giờ họp?",
+        "answer": "Hai giờ chiều",
+        "wrong": [
+          "Hai giờ rưỡi chiều",
+          "Mười giờ sáng"
+        ],
+        "line": "tn08-2"
+      },
+      {
+        "text": "Bạn phải chuẩn bị gì?",
+        "answer": "Báo cáo",
+        "wrong": [
+          "Hợp đồng",
+          "Danh thiếp"
+        ],
+        "line": "tn08-3"
+      }
+    ]
+  },
+  {
+    "id": "khach-san-tin",
+    "lesson": "khach-san",
+    "kind": "tin-nhan",
+    "title": "Lễ tân gọi lên phòng",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "le-tan",
+        "name": "Lễ tân"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn09-1",
+        "speaker": "a",
+        "hanzi": "您好，您的房间准备好了。",
+        "pinyin": "Nín hǎo, nín de fángjiān zhǔnbèi hǎo le.",
+        "sandhi": [],
+        "meaning": "Xin chào, phòng của anh/chị đã sẵn sàng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn09-2",
+        "speaker": "a",
+        "hanzi": "早餐七点到九点。",
+        "pinyin": "Zǎocān qī diǎn dào jiǔ diǎn.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bữa sáng từ bảy giờ tới chín giờ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn09-3",
+        "speaker": "a",
+        "hanzi": "无线网密码是房间号码。",
+        "pinyin": "Wúxiànwǎng mìmǎ shì fángjiān hàomǎ.",
+        "sandhi": [],
+        "meaning": "Mật khẩu Wi-Fi là số phòng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Bữa sáng kết thúc lúc mấy giờ?",
+        "answer": "Chín giờ",
+        "wrong": [
+          "Tám giờ",
+          "Mười giờ"
+        ],
+        "line": "tn09-2"
+      },
+      {
+        "text": "Mật khẩu Wi-Fi là gì?",
+        "answer": "Số phòng",
+        "wrong": [
+          "Số điện thoại",
+          "Tên khách sạn"
+        ],
+        "line": "tn09-3"
+      }
+    ]
+  },
+  {
+    "id": "hieu-thuoc-tin",
+    "lesson": "hieu-thuoc",
+    "kind": "tin-nhan",
+    "title": "Dược sĩ dặn thuốc",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "duoc-si",
+        "name": "Dược sĩ"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn10-1",
+        "speaker": "a",
+        "hanzi": "您好，您的药准备好了。",
+        "pinyin": "Nín hǎo, nín de yào zhǔnbèi hǎo le.",
+        "sandhi": [],
+        "meaning": "Xin chào, thuốc của anh/chị có rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn10-2",
+        "speaker": "a",
+        "hanzi": "一天吃三次，饭后吃。",
+        "pinyin": "Yī tiān chī sān cì, fàn hòu chī.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Ngày uống ba lần, uống sau khi ăn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn10-3",
+        "speaker": "a",
+        "hanzi": "请多喝水。",
+        "pinyin": "Qǐng duō hē shuǐ.",
+        "sandhi": [],
+        "meaning": "Anh/chị uống nhiều nước nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Ngày uống mấy lần?",
+        "answer": "Ba lần",
+        "wrong": [
+          "Hai lần",
+          "Bốn lần"
+        ],
+        "line": "tn10-2"
+      },
+      {
+        "text": "Uống lúc nào?",
+        "answer": "Sau khi ăn",
+        "wrong": [
+          "Trước khi ăn",
+          "Trước khi ngủ"
+        ],
+        "line": "tn10-2"
+      },
+      {
+        "text": "Dược sĩ còn dặn gì?",
+        "answer": "Uống nhiều nước",
+        "wrong": [
+          "Ngủ sớm",
+          "Đừng ăn cay"
+        ],
+        "line": "tn10-3"
+      }
+    ]
+  },
+  {
+    "id": "ket-ban-tin",
+    "lesson": "ket-ban",
+    "kind": "tin-nhan",
+    "title": "Tiểu Lan rủ đi chơi",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "lan",
+        "name": "Tiểu Lan"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn11-1",
+        "speaker": "a",
+        "hanzi": "阿明，今天天气很好。",
+        "pinyin": "Ā Míng, jīntiān tiānqì hěn hǎo.",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "hén",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Minh ơi, hôm nay trời đẹp lắm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn11-2",
+        "speaker": "a",
+        "hanzi": "你有空吗？",
+        "pinyin": "Nǐ yǒu kòng ma?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bạn rảnh không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn11-3",
+        "speaker": "a",
+        "hanzi": "我们下午去喝咖啡吧。",
+        "pinyin": "Wǒmen xiàwǔ qù hē kāfēi ba.",
+        "sandhi": [],
+        "meaning": "Chiều nay mình đi uống cà phê nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn11-4",
+        "speaker": "a",
+        "hanzi": "三点在地铁站见。",
+        "pinyin": "Sān diǎn zài dìtiězhàn jiàn.",
+        "sandhi": [],
+        "meaning": "Ba giờ gặp ở ga tàu điện ngầm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Tiểu Lan rủ bạn làm gì?",
+        "answer": "Uống cà phê",
+        "wrong": [
+          "Nghe nhạc",
+          "Chụp ảnh"
+        ],
+        "line": "tn11-3"
+      },
+      {
+        "text": "Gặp nhau ở đâu?",
+        "answer": "Ga tàu điện ngầm",
+        "wrong": [
+          "Quán cà phê",
+          "Nhà Tiểu Lan"
+        ],
+        "line": "tn11-4"
+      }
+    ]
+  },
+  {
+    "id": "san-bay-tin",
+    "lesson": "san-bay",
+    "kind": "loa",
+    "title": "Loa sân bay",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "nhan-vien",
+        "name": "Loa sân bay"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn12-1",
+        "speaker": "a",
+        "hanzi": "各位旅客，你们好。",
+        "pinyin": "Gèwèi lǚkè, nǐmen hǎo.",
+        "sandhi": [],
+        "meaning": "Kính chào quý khách.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn12-2",
+        "speaker": "a",
+        "hanzi": "去越南的航班晚点了。",
+        "pinyin": "Qù Yuènán de hángbān wǎndiǎn le.",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "wán",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chuyến bay đi Việt Nam bị trễ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn12-3",
+        "speaker": "a",
+        "hanzi": "请十点在八号登机口登机。",
+        "pinyin": "Qǐng shí diǎn zài bā hào dēngjīkǒu dēngjī.",
+        "sandhi": [],
+        "meaning": "Mời lên máy bay lúc mười giờ ở cửa số tám.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn12-4",
+        "speaker": "a",
+        "hanzi": "谢谢！",
+        "pinyin": "Xièxie!",
+        "sandhi": [],
+        "meaning": "Xin cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Chuyến bay thế nào?",
+        "answer": "Bị trễ",
+        "wrong": [
+          "Đúng giờ",
+          "Bị hủy"
+        ],
+        "line": "tn12-2"
+      },
+      {
+        "text": "Lên máy bay lúc mấy giờ?",
+        "answer": "Mười giờ",
+        "wrong": [
+          "Bốn giờ",
+          "Tám giờ"
+        ],
+        "line": "tn12-3"
+      },
+      {
+        "text": "Ở cửa số mấy?",
+        "answer": "Số tám",
+        "wrong": [
+          "Số mười",
+          "Số năm"
+        ],
+        "line": "tn12-3"
+      }
+    ]
+  },
+  {
+    "id": "goi-dien-tin",
+    "lesson": "goi-dien",
+    "kind": "tin-nhan",
+    "title": "Cuộc gọi nhỡ",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "lan",
+        "name": "Tiểu Lan"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn13-1",
+        "speaker": "a",
+        "hanzi": "喂，阿明，是我，小兰。",
+        "pinyin": "Wéi, Ā Míng, shì wǒ, Xiǎo Lán.",
+        "sandhi": [],
+        "meaning": "A lô, Minh à, mình đây, Tiểu Lan.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn13-2",
+        "speaker": "a",
+        "hanzi": "我现在不方便，在开会。",
+        "pinyin": "Wǒ xiànzài bù fāngbiàn, zài kāihuì.",
+        "sandhi": [],
+        "meaning": "Giờ mình không tiện, đang họp.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn13-3",
+        "speaker": "a",
+        "hanzi": "我晚上八点再打给你。",
+        "pinyin": "Wǒ wǎnshang bā diǎn zài dǎ gěi nǐ.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Wó",
+            "rule": "3-3"
+          },
+          {
+            "index": 6,
+            "spoken": "dá",
+            "rule": "3-3"
+          },
+          {
+            "index": 7,
+            "spoken": "géi",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tám giờ tối mình gọi lại cho bạn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Vì sao Tiểu Lan không nói chuyện được?",
+        "answer": "Đang họp",
+        "wrong": [
+          "Đang ăn cơm",
+          "Sóng yếu"
+        ],
+        "line": "tn13-2"
+      },
+      {
+        "text": "Mấy giờ Tiểu Lan gọi lại?",
+        "answer": "Tám giờ tối",
+        "wrong": [
+          "Tám giờ sáng",
+          "Bảy giờ tối"
+        ],
+        "line": "tn13-3"
+      }
+    ]
+  },
+  {
+    "id": "thue-nha-tin",
+    "lesson": "thue-nha",
+    "kind": "tin-nhan",
+    "title": "Bà chủ nhà báo giá",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "khach",
+        "name": "Bà chủ nhà"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn14-1",
+        "speaker": "a",
+        "hanzi": "你好，房子有两个房间。",
+        "pinyin": "Nǐ hǎo, fángzi yǒu liǎng gè fángjiān.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "yóu",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chào cháu, nhà có hai phòng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn14-2",
+        "speaker": "a",
+        "hanzi": "有空调，也有洗衣机。",
+        "pinyin": "Yǒu kōngtiáo, yě yǒu xǐyījī.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yé",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Có điều hòa, cũng có máy giặt.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "tn14-3",
+        "speaker": "a",
+        "hanzi": "一个月五千块，包水电。",
+        "pinyin": "Yī gè yuè wǔqiān kuài, bāo shuǐdiàn.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Một tháng năm nghìn tệ, gồm cả điện nước.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Nhà có mấy phòng?",
+        "answer": "Hai phòng",
+        "wrong": [
+          "Một phòng",
+          "Ba phòng"
+        ],
+        "line": "tn14-1"
+      },
+      {
+        "text": "Một tháng bao nhiêu tiền?",
+        "answer": "5000 tệ",
+        "wrong": [
+          "4000 tệ",
+          "3000 tệ"
+        ],
+        "line": "tn14-3"
+      },
+      {
+        "text": "Tiền điện nước thì sao?",
+        "answer": "Đã gồm trong giá",
+        "wrong": [
+          "Trả riêng",
+          "Bà ấy không nói"
+        ],
+        "line": "tn14-3"
+      }
+    ]
+  },
+  {
+    "id": "giao-hang-tin",
+    "lesson": "giao-hang",
+    "kind": "tin-nhan",
+    "title": "Bạn không có nhà",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "tai-xe",
+        "name": "Người giao hàng"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn15-1",
+        "speaker": "a",
+        "hanzi": "您好，您的外卖到了。",
+        "pinyin": "Nín hǎo, nín de wàimài dào le.",
+        "sandhi": [],
+        "meaning": "Chào anh/chị, đồ ăn tới rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn15-2",
+        "speaker": "a",
+        "hanzi": "您不在家，我放在门口了。",
+        "pinyin": "Nín bù zài jiā, wǒ fàng zài ménkǒu le.",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Anh/chị không có nhà, tôi để ở cửa rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn15-3",
+        "speaker": "a",
+        "hanzi": "一共两份，还有一瓶水。",
+        "pinyin": "Yīgòng liǎng fèn, hái yǒu yī píng shuǐ.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 6,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Tổng cộng hai phần, thêm một chai nước.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Đồ ăn đang ở đâu?",
+        "answer": "Trước cửa nhà",
+        "wrong": [
+          "Trên xe",
+          "Nhà hàng xóm"
+        ],
+        "line": "tn15-2"
+      },
+      {
+        "text": "Có những gì?",
+        "answer": "Hai phần và một chai nước",
+        "wrong": [
+          "Một phần và hai chai nước",
+          "Hai phần, không có nước"
+        ],
+        "line": "tn15-3"
+      }
+    ]
+  },
+  {
+    "id": "tham-nha-tin",
+    "lesson": "tham-nha",
+    "kind": "tin-nhan",
+    "title": "Bà của Lan mời cơm",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "khach",
+        "name": "Bà của Lan"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn16-1",
+        "speaker": "a",
+        "hanzi": "阿明，你好！",
+        "pinyin": "Ā Míng, nǐ hǎo!",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Minh à, chào cháu!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn16-2",
+        "speaker": "a",
+        "hanzi": "星期天来我家吃饭吧。",
+        "pinyin": "Xīngqītiān lái wǒ jiā chī fàn ba.",
+        "sandhi": [],
+        "meaning": "Chủ nhật tới nhà bà ăn cơm nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn16-3",
+        "speaker": "a",
+        "hanzi": "请你妈妈一起来。",
+        "pinyin": "Qǐng nǐ māma yīqǐ lái.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Qíng",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Mời mẹ cháu cùng tới.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Bà mời bạn làm gì?",
+        "answer": "Tới nhà ăn cơm",
+        "wrong": [
+          "Đi uống trà",
+          "Dự sinh nhật"
+        ],
+        "line": "tn16-2"
+      },
+      {
+        "text": "Vào hôm nào?",
+        "answer": "Chủ nhật",
+        "wrong": [
+          "Thứ Bảy",
+          "Thứ Sáu"
+        ],
+        "line": "tn16-2"
+      },
+      {
+        "text": "Bà còn mời ai nữa?",
+        "answer": "Mẹ của bạn",
+        "wrong": [
+          "Bạn của bạn",
+          "Quản lý Vương"
+        ],
+        "line": "tn16-3"
+      }
+    ]
+  },
+  {
+    "id": "tau-cao-toc-tin",
+    "lesson": "tau-cao-toc",
+    "kind": "loa",
+    "title": "Loa trên tàu",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "nhan-vien",
+        "name": "Loa trên tàu"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn17-1",
+        "speaker": "a",
+        "hanzi": "各位旅客，下一站是杭州。",
+        "pinyin": "Gèwèi lǚkè, xià yī zhàn shì Hángzhōu.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Thưa quý khách, ga tiếp theo là Hàng Châu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn17-2",
+        "speaker": "a",
+        "hanzi": "请在右边下车。",
+        "pinyin": "Qǐng zài yòubian xià chē.",
+        "sandhi": [],
+        "meaning": "Mời xuống tàu ở bên phải.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn17-3",
+        "speaker": "a",
+        "hanzi": "去上海的旅客，请到五号站台。",
+        "pinyin": "Qù Shànghǎi de lǚkè, qǐng dào wǔ hào zhàntái.",
+        "sandhi": [],
+        "meaning": "Khách đi Thượng Hải, mời ra ke số năm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn17-4",
+        "speaker": "a",
+        "hanzi": "谢谢！",
+        "pinyin": "Xièxie!",
+        "sandhi": [],
+        "meaning": "Xin cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Tàu sắp tới ga nào?",
+        "answer": "Hàng Châu",
+        "wrong": [
+          "Thượng Hải",
+          "Bắc Kinh"
+        ],
+        "line": "tn17-1"
+      },
+      {
+        "text": "Xuống tàu ở bên nào?",
+        "answer": "Bên phải",
+        "wrong": [
+          "Bên trái",
+          "Cả hai bên"
+        ],
+        "line": "tn17-2"
+      },
+      {
+        "text": "Muốn đi Thượng Hải thì ra ke số mấy?",
+        "answer": "Số năm",
+        "wrong": [
+          "Số ba",
+          "Số chín"
+        ],
+        "line": "tn17-3"
+      }
+    ]
+  },
+  {
+    "id": "xem-hang-tin",
+    "lesson": "xem-hang",
+    "kind": "tin-nhan",
+    "title": "Hàng mẫu làm xong",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "tran",
+        "name": "Quản lý Trần"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn18-1",
+        "speaker": "a",
+        "hanzi": "您好，样品做好了。",
+        "pinyin": "Nín hǎo, yàngpǐn zuòhǎo le.",
+        "sandhi": [],
+        "meaning": "Xin chào, hàng mẫu làm xong rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn18-2",
+        "speaker": "a",
+        "hanzi": "大的五十块，小的三十块。",
+        "pinyin": "Dà de wǔshí kuài, xiǎo de sānshí kuài.",
+        "sandhi": [],
+        "meaning": "Cái to năm mươi tệ, cái nhỏ ba mươi tệ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn18-3",
+        "speaker": "a",
+        "hanzi": "最少要买一百个。",
+        "pinyin": "Zuì shǎo yào mǎi yībǎi gè.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Ít nhất phải mua một trăm cái.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Cái nhỏ giá bao nhiêu?",
+        "answer": "30 tệ",
+        "wrong": [
+          "50 tệ",
+          "20 tệ"
+        ],
+        "line": "tn18-2"
+      },
+      {
+        "text": "Ít nhất phải mua mấy cái?",
+        "answer": "100 cái",
+        "wrong": [
+          "50 cái",
+          "1000 cái"
+        ],
+        "line": "tn18-3"
+      }
+    ]
+  },
+  {
+    "id": "chot-don-tin",
+    "lesson": "chot-don",
+    "kind": "tin-nhan",
+    "title": "Tin từ xưởng",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "tran",
+        "name": "Quản lý Trần"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn19-1",
+        "speaker": "a",
+        "hanzi": "喂，您好！我是陈经理。",
+        "pinyin": "Wéi, nín hǎo! Wǒ shì Chén jīnglǐ.",
+        "sandhi": [],
+        "meaning": "A lô, xin chào! Tôi là quản lý Trần.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn19-2",
+        "speaker": "a",
+        "hanzi": "一千个今天发货了。",
+        "pinyin": "Yīqiān gè jīntiān fā huò le.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Một nghìn cái hôm nay gửi đi rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn19-3",
+        "speaker": "a",
+        "hanzi": "星期五以前可以到。",
+        "pinyin": "Xīngqīwǔ yǐqián kěyǐ dào.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "wú",
+            "rule": "3-3"
+          },
+          {
+            "index": 5,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Trước thứ Sáu là tới.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Biến điệu 3-3 nằm giữa hai cụm từ, có người đọc chậm sẽ không biến. Nhờ người bản xứ xác nhận."
+        }
+      },
+      {
+        "id": "tn19-4",
+        "speaker": "a",
+        "hanzi": "有问题请联系我。",
+        "pinyin": "Yǒu wèntí qǐng liánxì wǒ.",
+        "sandhi": [],
+        "meaning": "Có vấn đề gì thì liên hệ với tôi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Hàng thế nào rồi?",
+        "answer": "Đã gửi đi",
+        "wrong": [
+          "Chưa làm xong",
+          "Bị thiếu"
+        ],
+        "line": "tn19-2"
+      },
+      {
+        "text": "Hàng tới trước ngày nào?",
+        "answer": "Thứ Sáu",
+        "wrong": [
+          "Thứ Tư",
+          "Thứ Bảy"
+        ],
+        "line": "tn19-3"
+      }
+    ]
+  },
+  {
+    "id": "ke-chuyen-tin",
+    "lesson": "ke-chuyen",
+    "kind": "tin-nhan",
+    "title": "Đồng nghiệp nhờ việc",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "le-tan",
+        "name": "Đồng nghiệp"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn20-1",
+        "speaker": "a",
+        "hanzi": "阿明，明天我不去公司。",
+        "pinyin": "Ā Míng, míngtiān wǒ bù qù gōngsī.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Minh ơi, ngày mai tôi không tới công ty.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn20-2",
+        "speaker": "a",
+        "hanzi": "因为我感冒了。",
+        "pinyin": "Yīnwèi wǒ gǎnmào le.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Vì tôi bị cảm rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn20-3",
+        "speaker": "a",
+        "hanzi": "星期四的会，你可以去吗？",
+        "pinyin": "Xīngqīsì de huì, nǐ kěyǐ qù ma?",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Buổi họp thứ Năm, bạn đi được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "tn20-4",
+        "speaker": "a",
+        "hanzi": "谢谢你！",
+        "pinyin": "Xièxie nǐ!",
+        "sandhi": [],
+        "meaning": "Cảm ơn bạn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Vì sao mai đồng nghiệp nghỉ?",
+        "answer": "Bị cảm",
+        "wrong": [
+          "Đi công tác",
+          "Về quê"
+        ],
+        "line": "tn20-2"
+      },
+      {
+        "text": "Đồng nghiệp nhờ bạn việc gì?",
+        "answer": "Đi họp",
+        "wrong": [
+          "Mua thuốc",
+          "Gửi email"
+        ],
+        "line": "tn20-3"
+      },
+      {
+        "text": "Việc đó vào hôm nào?",
+        "answer": "Thứ Năm",
+        "wrong": [
+          "Thứ Ba",
+          "Thứ Sáu"
+        ],
+        "line": "tn20-3"
+      }
+    ]
+  },
+  {
+    "id": "doi-hang-tin",
+    "lesson": "doi-hang",
+    "kind": "tin-nhan",
+    "title": "Cửa hàng quần áo nhắn",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "nhan-vien",
+        "name": "Cửa hàng"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn22-1",
+        "speaker": "a",
+        "hanzi": "您好，您要的衣服到了。",
+        "pinyin": "Nín hǎo, nín yào de yīfu dào le.",
+        "sandhi": [],
+        "meaning": "Xin chào, cái áo anh/chị cần về rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn22-2",
+        "speaker": "a",
+        "hanzi": "我们晚上九点关门。",
+        "pinyin": "Wǒmen wǎnshang jiǔ diǎn guān mén.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chín giờ tối chúng tôi đóng cửa.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn22-3",
+        "speaker": "a",
+        "hanzi": "来的时候请带小票。",
+        "pinyin": "Lái de shíhou qǐng dài xiǎopiào.",
+        "sandhi": [],
+        "meaning": "Khi tới xin mang theo hóa đơn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Cửa hàng báo tin gì?",
+        "answer": "Áo bạn cần đã về",
+        "wrong": [
+          "Áo đã hết hàng",
+          "Tiền đã hoàn lại"
+        ],
+        "line": "tn22-1"
+      },
+      {
+        "text": "Mấy giờ họ đóng cửa?",
+        "answer": "Chín giờ tối",
+        "wrong": [
+          "Tám giờ tối",
+          "Mười giờ tối"
+        ],
+        "line": "tn22-2"
+      },
+      {
+        "text": "Cần mang theo gì?",
+        "answer": "Hóa đơn",
+        "wrong": [
+          "Hộ chiếu",
+          "Cái áo cũ"
+        ],
+        "line": "tn22-3"
+      }
+    ]
+  },
+  {
+    "id": "cat-toc-tin",
+    "lesson": "cat-toc",
+    "kind": "tin-nhan",
+    "title": "Thợ cắt tóc hẹn giờ",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "nguoi-ban",
+        "name": "Thợ cắt tóc"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn23-1",
+        "speaker": "a",
+        "hanzi": "你好，今天人很多。",
+        "pinyin": "Nǐ hǎo, jīntiān rén hěn duō.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Chào bạn, hôm nay đông khách lắm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn23-2",
+        "speaker": "a",
+        "hanzi": "你下午四点来，可以吗？",
+        "pinyin": "Nǐ xiàwǔ sì diǎn lái, kěyǐ ma?",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bốn giờ chiều bạn tới được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn23-3",
+        "speaker": "a",
+        "hanzi": "四点以后不用等。",
+        "pinyin": "Sì diǎn yǐhòu bù yòng děng.",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "dián",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Sau bốn giờ thì không phải chờ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Hôm nay tiệm thế nào?",
+        "answer": "Đông khách",
+        "wrong": [
+          "Vắng khách",
+          "Đóng cửa"
+        ],
+        "line": "tn23-1"
+      },
+      {
+        "text": "Thợ hẹn bạn mấy giờ?",
+        "answer": "Bốn giờ chiều",
+        "wrong": [
+          "Mười giờ sáng",
+          "Bảy giờ tối"
+        ],
+        "line": "tn23-2"
+      }
+    ]
+  },
+  {
+    "id": "ngan-hang-loa",
+    "lesson": "ngan-hang",
+    "kind": "loa",
+    "title": "Loa ở ngân hàng",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "le-tan",
+        "name": "Loa"
+      }
+    ],
+    "lines": [
+      {
+        "id": "tn24-1",
+        "speaker": "a",
+        "hanzi": "您好，我们今天下午四点关门。",
+        "pinyin": "Nín hǎo, wǒmen jīntiān xiàwǔ sì diǎn guān mén.",
+        "sandhi": [],
+        "meaning": "Xin chào, hôm nay chúng tôi đóng cửa lúc bốn giờ chiều.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn24-2",
+        "speaker": "a",
+        "hanzi": "换钱请去二号窗口。",
+        "pinyin": "Huàn qián qǐng qù èr hào chuāngkǒu.",
+        "sandhi": [],
+        "meaning": "Đổi tiền xin tới quầy số hai.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "tn24-3",
+        "speaker": "a",
+        "hanzi": "取款机在门口。",
+        "pinyin": "Qǔkuǎnjī zài ménkǒu.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Qú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Máy rút tiền ở ngoài cửa.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Mấy giờ ngân hàng đóng cửa?",
+        "answer": "Bốn giờ chiều",
+        "wrong": [
+          "Năm giờ chiều",
+          "Bốn rưỡi chiều"
+        ],
+        "line": "tn24-1"
+      },
+      {
+        "text": "Đổi tiền ở quầy nào?",
+        "answer": "Quầy số hai",
+        "wrong": [
+          "Quầy số một",
+          "Quầy số ba"
+        ],
+        "line": "tn24-2"
+      },
+      {
+        "text": "Máy rút tiền ở đâu?",
+        "answer": "Ngoài cửa",
+        "wrong": [
+          "Trên tầng hai",
+          "Cạnh quầy số hai"
+        ],
+        "line": "tn24-3"
+      }
+    ]
+  },
+  {
+    "id": "so-dem-gio-giac-nhat-ky",
+    "lesson": "so-dem-gio-giac",
+    "kind": "nhat-ky",
+    "title": "Người bạn đầu tiên",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "朋友",
+        "pinyin": "péngyou",
+        "meaning": "bạn bè"
+      },
+      {
+        "hanzi": "她",
+        "pinyin": "tā",
+        "meaning": "cô ấy"
+      },
+      {
+        "hanzi": "越南语",
+        "pinyin": "Yuènányǔ",
+        "meaning": "tiếng Việt"
+      },
+      {
+        "hanzi": "开心",
+        "pinyin": "kāixīn",
+        "meaning": "vui"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk03-1",
+        "speaker": "a",
+        "hanzi": "今天星期五。",
+        "pinyin": "Jīntiān xīngqīwǔ.",
+        "sandhi": [],
+        "meaning": "Hôm nay là thứ Sáu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk03-2",
+        "speaker": "a",
+        "hanzi": "我认识了一个朋友，她叫小兰。",
+        "pinyin": "Wǒ rènshi le yī gè péngyou, tā jiào Xiǎo Lán.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Tôi quen một người bạn, cô ấy tên là Tiểu Lan.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk03-3",
+        "speaker": "a",
+        "hanzi": "她会说一点越南语。",
+        "pinyin": "Tā huì shuō yīdiǎn Yuènányǔ.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Cô ấy biết nói một chút tiếng Việt.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk03-4",
+        "speaker": "a",
+        "hanzi": "明天我们九点见。",
+        "pinyin": "Míngtiān wǒmen jiǔ diǎn jiàn.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "jiú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Ngày mai chúng tôi gặp nhau lúc chín giờ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk03-5",
+        "speaker": "a",
+        "hanzi": "我的中文不好，但是我很开心。",
+        "pinyin": "Wǒ de Zhōngwén bù hǎo, dànshì wǒ hěn kāixīn.",
+        "sandhi": [
+          {
+            "index": 8,
+            "spoken": "wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tiếng Trung của tôi chưa tốt, nhưng tôi rất vui.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Tiểu Lan biết nói một chút tiếng gì?",
+        "answer": "Tiếng Việt",
+        "wrong": [
+          "Tiếng Anh",
+          "Tiếng Nhật"
+        ],
+        "line": "nk03-3"
+      },
+      {
+        "text": "Ngày mai họ gặp nhau lúc mấy giờ?",
+        "answer": "Chín giờ",
+        "wrong": [
+          "Tám giờ",
+          "Mười giờ"
+        ],
+        "line": "nk03-4"
+      }
+    ]
+  },
+  {
+    "id": "hoi-duong-taxi-nhat-ky",
+    "lesson": "hoi-duong-taxi",
+    "kind": "nhat-ky",
+    "title": "Hôm tôi lạc đường",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "奶奶",
+        "pinyin": "nǎinai",
+        "meaning": "bà cụ"
+      },
+      {
+        "hanzi": "最后",
+        "pinyin": "zuìhòu",
+        "meaning": "cuối cùng"
+      },
+      {
+        "hanzi": "出租车",
+        "pinyin": "chūzūchē",
+        "meaning": "taxi"
+      },
+      {
+        "hanzi": "酒店",
+        "pinyin": "jiǔdiàn",
+        "meaning": "khách sạn"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk06-1",
+        "speaker": "a",
+        "hanzi": "今天我迷路了。",
+        "pinyin": "Jīntiān wǒ mílù le.",
+        "sandhi": [],
+        "meaning": "Hôm nay tôi bị lạc đường.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk06-2",
+        "speaker": "a",
+        "hanzi": "我的手机没电了。",
+        "pinyin": "Wǒ de shǒujī méi diàn le.",
+        "sandhi": [],
+        "meaning": "Điện thoại của tôi hết pin.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk06-3",
+        "speaker": "a",
+        "hanzi": "一个老奶奶帮了我。",
+        "pinyin": "Yī gè lǎo nǎinai bāng le wǒ.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 2,
+            "spoken": "láo",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Một bà cụ đã giúp tôi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk06-4",
+        "speaker": "a",
+        "hanzi": "她说一直走，然后左转。",
+        "pinyin": "Tā shuō yīzhí zǒu, ránhòu zuǒ zhuǎn.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "yì",
+            "rule": "yi-123"
+          },
+          {
+            "index": 7,
+            "spoken": "zuó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bà nói đi thẳng, rồi rẽ trái.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk06-5",
+        "speaker": "a",
+        "hanzi": "我走了二十分钟。",
+        "pinyin": "Wǒ zǒu le èrshí fēnzhōng.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tôi đi bộ hai mươi phút.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk06-6",
+        "speaker": "a",
+        "hanzi": "最后，我坐出租车回酒店。",
+        "pinyin": "Zuìhòu, wǒ zuò chūzūchē huí jiǔdiàn.",
+        "sandhi": [],
+        "meaning": "Cuối cùng, tôi đi taxi về khách sạn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Ai đã giúp Minh?",
+        "answer": "Một bà cụ",
+        "wrong": [
+          "Tiểu Lan",
+          "Một tài xế"
+        ],
+        "line": "nk06-3"
+      },
+      {
+        "text": "Minh đi bộ bao lâu?",
+        "answer": "Hai mươi phút",
+        "wrong": [
+          "Mười phút",
+          "Mười hai phút"
+        ],
+        "line": "nk06-5"
+      },
+      {
+        "text": "Cuối cùng Minh về bằng gì?",
+        "answer": "Taxi",
+        "wrong": [
+          "Tàu điện ngầm",
+          "Đi bộ"
+        ],
+        "line": "nk06-6"
+      }
+    ]
+  },
+  {
+    "id": "bao-tien-do-nhat-ky",
+    "lesson": "bao-tien-do",
+    "kind": "nhat-ky",
+    "title": "Sau cuộc họp",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "快",
+        "pinyin": "kuài",
+        "meaning": "nhanh"
+      },
+      {
+        "hanzi": "他",
+        "pinyin": "tā",
+        "meaning": "ông ấy, anh ấy"
+      },
+      {
+        "hanzi": "咖啡",
+        "pinyin": "kāfēi",
+        "meaning": "cà phê"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk08-1",
+        "speaker": "a",
+        "hanzi": "今天上午我们开会。",
+        "pinyin": "Jīntiān shàngwǔ wǒmen kāihuì.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "wú",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Sáng nay chúng tôi họp.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk08-2",
+        "speaker": "a",
+        "hanzi": "王经理说话很快。",
+        "pinyin": "Wáng jīnglǐ shuōhuà hěn kuài.",
+        "sandhi": [],
+        "meaning": "Quản lý Vương nói rất nhanh.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk08-3",
+        "speaker": "a",
+        "hanzi": "我没听清楚，请他再说一遍。",
+        "pinyin": "Wǒ méi tīng qīngchu, qǐng tā zài shuō yībiàn.",
+        "sandhi": [
+          {
+            "index": 9,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Tôi nghe không rõ, nhờ ông ấy nói lại một lần.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk08-4",
+        "speaker": "a",
+        "hanzi": "项目还需要两天。",
+        "pinyin": "Xiàngmù hái xūyào liǎng tiān.",
+        "sandhi": [],
+        "meaning": "Dự án còn cần hai ngày nữa.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk08-5",
+        "speaker": "a",
+        "hanzi": "开完会，他请我喝咖啡。",
+        "pinyin": "Kāi wán huì, tā qǐng wǒ hē kāfēi.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "qíng",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Họp xong, ông ấy mời tôi uống cà phê.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk08-6",
+        "speaker": "a",
+        "hanzi": "今天很顺利！",
+        "pinyin": "Jīntiān hěn shùnlì!",
+        "sandhi": [],
+        "meaning": "Hôm nay rất thuận lợi!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Dự án còn cần bao lâu?",
+        "answer": "Hai ngày",
+        "wrong": [
+          "Hai tuần",
+          "Một ngày"
+        ],
+        "line": "nk08-4"
+      },
+      {
+        "text": "Họp xong, quản lý Vương làm gì?",
+        "answer": "Mời Minh uống cà phê",
+        "wrong": [
+          "Gửi email cho Minh",
+          "Hẹn họp lần nữa"
+        ],
+        "line": "nk08-5"
+      }
+    ]
+  },
+  {
+    "id": "hieu-thuoc-nhat-ky",
+    "lesson": "hieu-thuoc",
+    "kind": "nhat-ky",
+    "title": "Nằm nghỉ một ngày",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "昨天",
+        "pinyin": "zuótiān",
+        "meaning": "hôm qua"
+      },
+      {
+        "hanzi": "药店",
+        "pinyin": "yàodiàn",
+        "meaning": "hiệu thuốc"
+      },
+      {
+        "hanzi": "休息",
+        "pinyin": "xiūxi",
+        "meaning": "nghỉ ngơi"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk10-1",
+        "speaker": "a",
+        "hanzi": "昨天晚上我肚子疼。",
+        "pinyin": "Zuótiān wǎnshang wǒ dùzi téng.",
+        "sandhi": [],
+        "meaning": "Tối qua tôi bị đau bụng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk10-2",
+        "speaker": "a",
+        "hanzi": "我去药店买了药。",
+        "pinyin": "Wǒ qù yàodiàn mǎi le yào.",
+        "sandhi": [],
+        "meaning": "Tôi ra hiệu thuốc mua thuốc.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk10-3",
+        "speaker": "a",
+        "hanzi": "这个药一天吃三次，饭后吃。",
+        "pinyin": "Zhège yào yī tiān chī sān cì, fàn hòu chī.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Thuốc này một ngày uống ba lần, uống sau bữa ăn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk10-4",
+        "speaker": "a",
+        "hanzi": "今天我没去工作，在房间休息。",
+        "pinyin": "Jīntiān wǒ méi qù gōngzuò, zài fángjiān xiūxi.",
+        "sandhi": [],
+        "meaning": "Hôm nay tôi không đi làm, ở trong phòng nghỉ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk10-5",
+        "speaker": "a",
+        "hanzi": "下午，小兰给我打了电话。",
+        "pinyin": "Xiàwǔ, Xiǎo Lán gěi wǒ dǎ le diànhuà.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "géi",
+            "rule": "3-3"
+          },
+          {
+            "index": 5,
+            "spoken": "wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Buổi chiều, Tiểu Lan gọi điện cho tôi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk10-6",
+        "speaker": "a",
+        "hanzi": "现在我好多了。",
+        "pinyin": "Xiànzài wǒ hǎo duō le.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bây giờ tôi đỡ nhiều rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Thuốc uống lúc nào?",
+        "answer": "Sau bữa ăn",
+        "wrong": [
+          "Trước bữa ăn",
+          "Trước khi ngủ"
+        ],
+        "line": "nk10-3"
+      },
+      {
+        "text": "Hôm nay Minh ở đâu?",
+        "answer": "Trong phòng",
+        "wrong": [
+          "Ở công ty",
+          "Ở bệnh viện"
+        ],
+        "line": "nk10-4"
+      },
+      {
+        "text": "Buổi chiều ai gọi cho Minh?",
+        "answer": "Tiểu Lan",
+        "wrong": [
+          "Quản lý Vương",
+          "Bác sĩ"
+        ],
+        "line": "nk10-5"
+      }
+    ]
+  },
+  {
+    "id": "san-bay-nhat-ky",
+    "lesson": "san-bay",
+    "kind": "nhat-ky",
+    "title": "Viết trên máy bay",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "昨天",
+        "pinyin": "zuótiān",
+        "meaning": "hôm qua"
+      },
+      {
+        "hanzi": "送",
+        "pinyin": "sòng",
+        "meaning": "tặng"
+      },
+      {
+        "hanzi": "他们",
+        "pinyin": "tāmen",
+        "meaning": "họ"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk12-1",
+        "speaker": "a",
+        "hanzi": "我现在在飞机上。",
+        "pinyin": "Wǒ xiànzài zài fēijī shang.",
+        "sandhi": [],
+        "meaning": "Bây giờ tôi đang ở trên máy bay.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk12-2",
+        "speaker": "a",
+        "hanzi": "我的座位靠窗。",
+        "pinyin": "Wǒ de zuòwèi kào chuāng.",
+        "sandhi": [],
+        "meaning": "Chỗ của tôi cạnh cửa sổ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk12-3",
+        "speaker": "a",
+        "hanzi": "昨天晚上，小兰请我吃饭。",
+        "pinyin": "Zuótiān wǎnshang, Xiǎo Lán qǐng wǒ chī fàn.",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "qíng",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tối qua, Tiểu Lan mời tôi ăn cơm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk12-4",
+        "speaker": "a",
+        "hanzi": "她送给我一张照片。",
+        "pinyin": "Tā sòng gěi wǒ yī zhāng zhàopiàn.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "géi",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Cô ấy tặng tôi một tấm ảnh.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk12-5",
+        "speaker": "a",
+        "hanzi": "照片上有三个人。",
+        "pinyin": "Zhàopiàn shang yǒu sān gè rén.",
+        "sandhi": [],
+        "meaning": "Trong ảnh có ba người.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk12-6",
+        "speaker": "a",
+        "hanzi": "我会想他们的。",
+        "pinyin": "Wǒ huì xiǎng tāmen de.",
+        "sandhi": [],
+        "meaning": "Tôi sẽ nhớ họ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk12-7",
+        "speaker": "a",
+        "hanzi": "下次见，中国！",
+        "pinyin": "Xià cì jiàn, Zhōngguó!",
+        "sandhi": [],
+        "meaning": "Hẹn gặp lại, Trung Quốc!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Tiểu Lan tặng Minh cái gì?",
+        "answer": "Một tấm ảnh",
+        "wrong": [
+          "Một hộp trà",
+          "Một cuốn sách"
+        ],
+        "line": "nk12-4"
+      },
+      {
+        "text": "Trong ảnh có mấy người?",
+        "answer": "Ba người",
+        "wrong": [
+          "Hai người",
+          "Bốn người"
+        ],
+        "line": "nk12-5"
+      }
+    ]
+  },
+  {
+    "id": "tham-nha-nhat-ky",
+    "lesson": "tham-nha",
+    "kind": "nhat-ky",
+    "title": "Sáu món ăn",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "每个",
+        "pinyin": "měi gè",
+        "meaning": "mỗi, từng"
+      },
+      {
+        "hanzi": "都",
+        "pinyin": "dōu",
+        "meaning": "đều"
+      },
+      {
+        "hanzi": "碗",
+        "pinyin": "wǎn",
+        "meaning": "bát"
+      },
+      {
+        "hanzi": "袋子",
+        "pinyin": "dàizi",
+        "meaning": "cái túi"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk16-1",
+        "speaker": "a",
+        "hanzi": "今天是小兰的生日。",
+        "pinyin": "Jīntiān shì Xiǎo Lán de shēngrì.",
+        "sandhi": [],
+        "meaning": "Hôm nay là sinh nhật của Tiểu Lan.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk16-2",
+        "speaker": "a",
+        "hanzi": "我去她家吃饭。",
+        "pinyin": "Wǒ qù tā jiā chī fàn.",
+        "sandhi": [],
+        "meaning": "Tôi tới nhà cô ấy ăn cơm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk16-3",
+        "speaker": "a",
+        "hanzi": "她妈妈做了六个菜。",
+        "pinyin": "Tā māma zuò le liù gè cài.",
+        "sandhi": [],
+        "meaning": "Mẹ cô ấy nấu sáu món.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk16-4",
+        "speaker": "a",
+        "hanzi": "每个菜都很好吃。",
+        "pinyin": "Měi gè cài dōu hěn hǎochī.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "hén",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Món nào cũng rất ngon.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk16-5",
+        "speaker": "a",
+        "hanzi": "我吃了两碗饭，真的吃饱了。",
+        "pinyin": "Wǒ chī le liǎng wǎn fàn, zhēn de chī bǎo le.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "liáng",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tôi ăn hai bát cơm, no thật rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk16-6",
+        "speaker": "a",
+        "hanzi": "我走的时候，她妈妈给了我一个袋子。",
+        "pinyin": "Wǒ zǒu de shíhou, tā māma gěi le wǒ yī gè dàizi.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Wó",
+            "rule": "3-3"
+          },
+          {
+            "index": 11,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Lúc tôi về, mẹ cô ấy đưa tôi một cái túi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk16-7",
+        "speaker": "a",
+        "hanzi": "袋子里都是吃的！",
+        "pinyin": "Dàizi li dōu shì chī de!",
+        "sandhi": [],
+        "meaning": "Trong túi toàn đồ ăn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Mẹ Tiểu Lan nấu mấy món?",
+        "answer": "Sáu món",
+        "wrong": [
+          "Bốn món",
+          "Chín món"
+        ],
+        "line": "nk16-3"
+      },
+      {
+        "text": "Minh ăn mấy bát cơm?",
+        "answer": "Hai bát",
+        "wrong": [
+          "Một bát",
+          "Ba bát"
+        ],
+        "line": "nk16-5"
+      },
+      {
+        "text": "Trong túi có gì?",
+        "answer": "Đồ ăn",
+        "wrong": [
+          "Quần áo",
+          "Thuốc"
+        ],
+        "line": "nk16-7"
+      }
+    ]
+  },
+  {
+    "id": "ke-chuyen-nhat-ky",
+    "lesson": "ke-chuyen",
+    "kind": "nhat-ky",
+    "title": "Một tuần ở Hàng Châu",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "和",
+        "pinyin": "hé",
+        "meaning": "và"
+      },
+      {
+        "hanzi": "河边",
+        "pinyin": "hé biān",
+        "meaning": "bờ sông"
+      },
+      {
+        "hanzi": "久",
+        "pinyin": "jiǔ",
+        "meaning": "lâu"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk20-1",
+        "speaker": "a",
+        "hanzi": "上个星期，我去杭州出差。",
+        "pinyin": "Shàng gè xīngqī, wǒ qù Hángzhōu chūchāi.",
+        "sandhi": [],
+        "meaning": "Tuần trước, tôi đi công tác ở Hàng Châu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk20-2",
+        "speaker": "a",
+        "hanzi": "那里的样品很漂亮，是竹子做的。",
+        "pinyin": "Nàlǐ de yàngpǐn hěn piàoliang, shì zhúzi zuò de.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "pín",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Hàng mẫu ở đó rất đẹp, làm bằng tre.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk20-3",
+        "speaker": "a",
+        "hanzi": "我们买了一千个。",
+        "pinyin": "Wǒmen mǎi le yīqiān gè.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Chúng tôi mua một nghìn cái.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk20-4",
+        "speaker": "a",
+        "hanzi": "昨天晚上，我和小兰在河边走了很久。",
+        "pinyin": "Zuótiān wǎnshang, wǒ hé Xiǎo Lán zài hé biān zǒu le hěn jiǔ.",
+        "sandhi": [
+          {
+            "index": 13,
+            "spoken": "hén",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Tối qua, tôi và Tiểu Lan đi dạo bên sông rất lâu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk20-5",
+        "speaker": "a",
+        "hanzi": "她说明年想去越南。",
+        "pinyin": "Tā shuō míngnián xiǎng qù Yuènán.",
+        "sandhi": [],
+        "meaning": "Cô ấy nói sang năm muốn đi Việt Nam.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk20-6",
+        "speaker": "a",
+        "hanzi": "我说，我带你去！",
+        "pinyin": "Wǒ shuō, wǒ dài nǐ qù!",
+        "sandhi": [],
+        "meaning": "Tôi nói, để tôi dẫn bạn đi!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Hàng mẫu làm bằng gì?",
+        "answer": "Tre",
+        "wrong": [
+          "Gỗ",
+          "Nhựa"
+        ],
+        "line": "nk20-2"
+      },
+      {
+        "text": "Họ mua bao nhiêu cái?",
+        "answer": "Một nghìn cái",
+        "wrong": [
+          "Một trăm cái",
+          "Hai nghìn cái"
+        ],
+        "line": "nk20-3"
+      },
+      {
+        "text": "Tiểu Lan muốn làm gì sang năm?",
+        "answer": "Đi Việt Nam",
+        "wrong": [
+          "Học tiếng Việt",
+          "Đi Hàng Châu"
+        ],
+        "line": "nk20-5"
+      }
+    ]
+  },
+  {
+    "id": "ngan-hang-nhat-ky",
+    "lesson": "ngan-hang",
+    "kind": "nhat-ky",
+    "title": "Ba tháng ở Thượng Hải",
+    "speakers": [
+      {
+        "id": "a",
+        "character": "minh",
+        "name": "Minh"
+      }
+    ],
+    "words": [
+      {
+        "hanzi": "自己",
+        "pinyin": "zìjǐ",
+        "meaning": "tự mình"
+      },
+      {
+        "hanzi": "银行",
+        "pinyin": "yínháng",
+        "meaning": "ngân hàng"
+      },
+      {
+        "hanzi": "告诉",
+        "pinyin": "gàosu",
+        "meaning": "nói cho biết"
+      }
+    ],
+    "lines": [
+      {
+        "id": "nk24-1",
+        "speaker": "a",
+        "hanzi": "我来上海三个月了。",
+        "pinyin": "Wǒ lái Shànghǎi sān gè yuè le.",
+        "sandhi": [],
+        "meaning": "Tôi tới Thượng Hải được ba tháng rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk24-2",
+        "speaker": "a",
+        "hanzi": "现在我会自己买东西，自己去银行。",
+        "pinyin": "Xiànzài wǒ huì zìjǐ mǎi dōngxi, zìjǐ qù yínháng.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "jí",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Bây giờ tôi biết tự mua đồ, tự đi ngân hàng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk24-3",
+        "speaker": "a",
+        "hanzi": "有时候我听不懂。",
+        "pinyin": "Yǒu shíhou wǒ tīngbudǒng.",
+        "sandhi": [],
+        "meaning": "Có lúc tôi nghe không hiểu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk24-4",
+        "speaker": "a",
+        "hanzi": "没关系，请他们再说一遍。",
+        "pinyin": "Méi guānxi, qǐng tāmen zài shuō yībiàn.",
+        "sandhi": [
+          {
+            "index": 8,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Không sao, nhờ họ nói lại một lần.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk24-5",
+        "speaker": "a",
+        "hanzi": "昨天，一个人问我地铁站在哪里。",
+        "pinyin": "Zuótiān, yī gè rén wèn wǒ dìtiězhàn zài nǎlǐ.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 11,
+            "spoken": "ná",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Hôm qua, có một người hỏi tôi ga tàu điện ngầm ở đâu.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk24-6",
+        "speaker": "a",
+        "hanzi": "我用中文告诉他了。",
+        "pinyin": "Wǒ yòng Zhōngwén gàosu tā le.",
+        "sandhi": [],
+        "meaning": "Tôi đã chỉ cho người đó bằng tiếng Trung.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "nk24-7",
+        "speaker": "a",
+        "hanzi": "今天我很高兴！",
+        "pinyin": "Jīntiān wǒ hěn gāoxìng!",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Hôm nay tôi rất vui!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Minh ở Thượng Hải bao lâu rồi?",
+        "answer": "Ba tháng",
+        "wrong": [
+          "Ba tuần",
+          "Một năm"
+        ],
+        "line": "nk24-1"
+      },
+      {
+        "text": "Khi nghe không hiểu, Minh làm gì?",
+        "answer": "Nhờ họ nói lại",
+        "wrong": [
+          "Gọi cho Tiểu Lan",
+          "Dùng điện thoại dịch"
+        ],
+        "line": "nk24-4"
+      },
+      {
+        "text": "Người hôm qua hỏi Minh điều gì?",
+        "answer": "Ga tàu điện ngầm ở đâu",
+        "wrong": [
+          "Bây giờ mấy giờ",
+          "Ngân hàng ở đâu"
+        ],
+        "line": "nk24-5"
+      }
+    ]
+  }
+]

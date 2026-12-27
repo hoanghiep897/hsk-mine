@@ -8,12 +8,17 @@ import { LegPage } from '../features/leg/LegPage'
 import { LessonPage } from '../features/lesson/LessonPage'
 import { StudyPage } from '../features/lesson/StudyPage'
 import { ListeningPage } from '../features/listening/ListeningPage'
+import { StageTestPage } from '../features/stageTest/StageTestPage'
+import { AboutPage } from '../features/about/AboutPage'
+import { CallPage } from '../features/call/CallPage'
+import { MissionsPage } from '../features/mission/MissionsPage'
 import { OverheardPage } from '../features/overheard/OverheardPage'
 import { PhrasebookPage } from '../features/phrasebook/PhrasebookPage'
 import { NonstopPage } from '../features/practice/NonstopPage'
 import { NumbersPage } from '../features/practice/NumbersPage'
 import { PatternPage } from '../features/practice/PatternPage'
 import { PracticePage } from '../features/practice/PracticePage'
+import { ReplyPage } from '../features/practice/ReplyPage'
 import { SituationPage } from '../features/practice/SituationPage'
 import { SprintPage } from '../features/practice/SprintPage'
 import { ReviewPage } from '../features/review/ReviewPage'
@@ -21,7 +26,9 @@ import { SettingsPage } from '../features/settings/SettingsPage'
 import { LessonRoute } from '../features/shared/LessonRoute'
 import { MilestoneToast } from '../features/shared/MilestoneToast'
 import { SpeakingPage } from '../features/speaking/SpeakingPage'
-import { LessonTonesPage, TonesPage } from '../features/tones/TonesPage'
+import { LessonTonesPage } from '../features/tones/LessonTonesPage'
+import { LettersPage } from '../features/tones/LettersPage'
+import { TonesPage } from '../features/tones/TonesPage'
 import { createTrail, TrailContext, TrailRecorder } from '../ui/navigation'
 import { ErrorScreen } from './ErrorScreen'
 import { useShortcuts } from './useShortcuts'
@@ -36,15 +43,21 @@ function Screens() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/album" element={<AlbumPage />} />
+        <Route path="/thu-suc/:stageId" element={<StageTestPage />} />
         <Route path="/luyen-tap" element={<PracticePage />} />
         <Route path="/nghe-lien-tuc" element={<NonstopPage />} />
         <Route path="/nghe-len" element={<OverheardPage />} />
         <Route path="/nghe-so" element={<NumbersPage />} />
         <Route path="/ghep-cau" element={<PatternPage />} />
+        <Route path="/gioi-thieu" element={<AboutPage />} />
+        <Route path="/dap-ngay" element={<ReplyPage />} />
+        <Route path="/tu-xoay-xo" element={<MissionsPage />} />
+        <Route path="/cuoc-goi" element={<CallPage />} />
         <Route path="/tinh-huong" element={<SituationPage />} />
         <Route path="/thu-thach" element={<SprintPage />} />
         <Route path="/so-cau" element={<PhrasebookPage />} />
         <Route path="/luyen-thanh" element={<TonesPage />} />
+        <Route path="/phien-am" element={<LettersPage />} />
         <Route path="/on-tap" element={<ReviewPage />} />
         <Route path="/cai-dat" element={<SettingsPage />} />
         <Route path="/bai/:lessonId" element={<LessonRoute page={LessonPage} />} />

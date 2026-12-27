@@ -34,7 +34,8 @@ export default defineConfig({
       includeAssets: ['icons/*'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3,m4a}'],
-        globIgnores: ['**/*cyrillic*', '**/*greek*'],
+        globIgnores: ['**/*cyrillic*', '**/*greek*', 'sw-audio.js'],
+        importScripts: ['sw-audio.js'],
         maximumFileSizeToCacheInBytes: 3_000_000,
       },
       manifest: {
@@ -63,7 +64,9 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ['src/**/*.test.{ts,tsx}'],
+    // Có test thử hàng nghìn lượt ngẫu nhiên, máy đang bận thì 5 giây không đủ.
+    testTimeout: 15_000,
+    include: ['{src,scripts}/**/*.test.{ts,tsx}'],
     coverage: { include: ['src/**'], exclude: ['src/main.tsx', '**/*.test.*'] },
   },
 })

@@ -6,7 +6,7 @@ import { UtteranceView } from '../../shared/PhraseDetails'
 import { StepFooter, VerdictFooter } from '../StepFooter'
 import type { StepProps } from '../types'
 
-const TILE = 'min-h-12 short:min-h-11 rounded-xl border-2 border-line bg-surface px-4 short:px-3 py-2 short:py-1 text-xl font-bold transition-transform active:scale-95'
+const TILE = 'min-h-12 min-w-11 short:min-h-11 rounded-xl border-2 border-line bg-surface px-4 short:px-3 py-2 short:py-1 text-xl font-bold transition-transform active:scale-95'
 
 /** Nghe rồi xếp các từ theo đúng thứ tự vừa nghe. */
 export function OrderStep({ step, player, onResult, onNext }: StepProps<'xep'>) {

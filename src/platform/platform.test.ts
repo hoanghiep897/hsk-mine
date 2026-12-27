@@ -21,7 +21,7 @@ describe('AudioProvider', () => {
   const setup = (fileResult: PlayResult = ENDED) => {
     const files = { play: vi.fn<FilePlayer['play']>().mockResolvedValue(fileResult), stop: vi.fn() }
     const speech = {
-      speak: vi.fn<SpeechEngine['speak']>().mockResolvedValue(ENDED), stop: vi.fn(), voiceStatus: vi.fn<SpeechEngine['voiceStatus']>(),
+      speak: vi.fn<SpeechEngine['speak']>().mockResolvedValue(ENDED), stop: vi.fn(), hasVietnamese: () => false, speakVietnamese: vi.fn<SpeechEngine['speakVietnamese']>(), voiceStatus: vi.fn<SpeechEngine['voiceStatus']>(),
     }
     return { files, speech, provider: createAudioProvider(files, speech, '/') }
   }
@@ -38,7 +38,7 @@ describe('AudioProvider', () => {
     const { files, speech, provider } = setup()
     await provider.play(noFile, 'slow')
     expect(files.play).not.toHaveBeenCalled()
-    expect(speech.speak).toHaveBeenCalledWith('你好', 'slow')
+    expect(speech.speak).toHaveBeenCalledWith('你好', 'slow', { pace: 1 })
   })
   test('file hỏng thì chuyển sang giọng máy, bị dừng thì không', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined)
@@ -161,7 +161,7 @@ describe('ProgressStore', () => {
     await store.addCards(createCards(['cu'], now))
     const next = {
       cards: createCards(['moi'], now), lessons: [{ lessonId: 'x', done: ['hoc' as const] }], days: ['2026-01-02'],
-      settings: { theme: 'dark' as const, showHanzi: false, sounds: false, vibration: false, bestSprint: 7, savedDays: 3, isInstallHidden: true, pinned: ['x'], heard: ['chao-hoi'], today: { day: '2026-01-05', done: ['chang' as const] } },
+      settings: { theme: 'dark' as const, showHanzi: false, sounds: false, vibration: false, pace: 'cham' as const, goal: '45' as const, nonstop: 'noi' as const, readsMeaning: false, bestSprint: 7, savedDays: 3, isInstallHidden: true, pinned: ['x'], endings: ['mac-ca/sau-muoi'], passedStages: ['nen-tang'], about: { ho: '阮' }, said: { 'toi-la-老师': 'vap' as const }, calls: ['song-yeu'], lastCallDay: '2026-01-05', heard: ['chao-hoi'], today: { day: '2026-01-05', done: ['chang' as const] } },
     }
     await store.replaceAll(next)
     expect(await store.load()).toEqual(next)
@@ -169,7 +169,11 @@ describe('ProgressStore', () => {
 })
 
 describe('đọc bằng giọng máy', () => {
-  type FakeUtterance = { text: string; rate: number; onstart?: () => void; onend?: () => void; onerror?: (event: { error: string }) => void }
+  type FakeUtterance = { text: string; voice?: { name: string }; lang?: string; rate: number; pitch: number; onstart?: () => void; onend?: () => void; onerror?: (event: { error: string }) => void }
+  const readAloud = (utterance: FakeUtterance) => {
+    utterance.onstart?.()
+    queueMicrotask(() => utterance.onend?.())
+  }
   const setup = (onSpeak: (utterance: FakeUtterance) => void) => {
     vi.stubGlobal('SpeechSynthesisUtterance', class { rate = 1; constructor(readonly text: string) {} })
     const synth = {
@@ -178,12 +182,39 @@ describe('đọc bằng giọng máy', () => {
     return { synth, engine: createSpeechEngine(synth as unknown as SpeechSynthesis) }
   }
   test('đọc xong thì báo ended, bản chậm đọc chậm hơn', async () => {
-    const { synth, engine } = setup((utterance) => queueMicrotask(() => utterance.onend?.()))
+    const { synth, engine } = setup(readAloud)
     expect(await engine.speak('你好', 'normal')).toEqual(ENDED)
     await engine.speak('你好', 'slow')
     const [normal, slow] = synth.speak.mock.calls.map(([utterance]) => utterance.rate)
     expect(slow).toBeLessThan(normal)
     expect(await engine.voiceStatus()).toEqual({ status: 'ready', name: 'Tingting' })
+  })
+  test('vừa mở app đã hỏi danh sách giọng, để Android nạp sẵn', () => {
+    const getVoices = vi.fn(() => [])
+    createSpeechEngine({ getVoices } as unknown as SpeechSynthesis, undefined)
+    expect(getVoices).toHaveBeenCalledOnce()
+  })
+  test('nghĩa đọc bằng giọng Việt, không có giọng Việt thì thôi chứ không mượn giọng Trung', async () => {
+    const { synth, engine } = setup(readAloud)
+    expect(engine.hasVietnamese()).toBe(false)
+    expect(await engine.speakVietnamese('Xin chào')).toEqual({ status: 'failed', reason: 'no-voice' })
+    expect(synth.speak).not.toHaveBeenCalled()
+    synth.getVoices = () => [{ name: 'Tingting', lang: 'zh-CN' }, { name: 'Linh', lang: 'vi_VN' }]
+    expect(engine.hasVietnamese()).toBe(true)
+    expect(await engine.speakVietnamese('Xin chào')).toEqual(ENDED)
+    expect(synth.speak.mock.lastCall?.[0]).toMatchObject({ text: 'Xin chào', voice: { name: 'Linh' }, lang: 'vi_VN' })
+  })
+  test('tốc độ trong Cài đặt chỉ đổi bản thường, giọng cao thấp theo nhân vật', async () => {
+    const { synth, engine } = setup(readAloud)
+    await engine.speak('你好', 'normal')
+    await engine.speak('你好', 'normal', { pace: 0.8, pitch: 0.75 })
+    await engine.speak('你好', 'slow')
+    await engine.speak('你好', 'slow', { pace: 0.8 })
+    const [normal, gentle, slow, slowAgain] = synth.speak.mock.calls.map(([utterance]) => utterance)
+    expect(gentle.rate).toBeCloseTo(normal.rate * 0.8)
+    expect(slowAgain.rate).toBe(slow.rate)
+    expect(slow.rate).toBeLessThan(gentle.rate)
+    expect([normal.pitch, gentle.pitch]).toEqual([1, 0.75])
   })
   test('gọi stop hoặc câu mới thì câu cũ báo stopped', async () => {
     const { synth, engine } = setup(() => undefined)
@@ -197,7 +228,7 @@ describe('đọc bằng giọng máy', () => {
   test('hủy câu chưa bắt đầu thì hủy lại lần nữa rồi mới đọc câu sau, để Chrome không kẹt', async () => {
     vi.useFakeTimers()
     const { synth, engine } = setup((utterance) => {
-      if (utterance.text === '二') queueMicrotask(() => utterance.onend?.())
+      if (utterance.text === '二') readAloud(utterance)
     })
     void engine.speak('一', 'normal')
     const second = engine.speak('二', 'normal')

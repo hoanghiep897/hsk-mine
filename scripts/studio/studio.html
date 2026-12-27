@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thu âm</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --page: light-dark(#eef2fb, #0b1020); --card: light-dark(#fff, #161e33); --ink: light-dark(#16203a, #eef2fb); --muted: light-dark(#56607a, #a5b0ca); --brand: light-dark(#1f3fa6, #94aeff); --on: light-dark(#fff, #0b1020); --bad: light-dark(#b3261e, #ff9c92); }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 46rem; min-height: 100dvh; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; background: var(--page); color: var(--ink); font: 1.125rem/1.5 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+  h1 { font-size: 1.25rem; margin: 0 auto 0 0; }
+  select, button { font: inherit; color: inherit; min-height: 3rem; border-radius: .9rem; border: 0; background: var(--card); padding: .4rem 1rem; }
+  button { font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  main { flex: 1; display: grid; align-content: center; justify-items: center; text-align: center; gap: .5rem; padding: 2rem 1rem; border-radius: 1.5rem; background: var(--card); }
+  #pinyin { font-size: 1.6rem; font-weight: 700; }
+  #hanzi { font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.25; }
+  #spoken { margin: 0; font-weight: 700; color: var(--brand); }
+  #meaning { margin: 0; }
+  #wait { margin: 0; color: var(--bad); font-weight: 700; }
+  #file, .help { color: var(--muted); font-size: 1rem; margin: 0; }
+  #state { min-height: 1.75rem; font-weight: 700; margin: .5rem 0 0; }
+  #state.bad { color: var(--bad); }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem; }
+  #record { grid-column: 1 / -1; min-height: 5rem; font-size: 1.4rem; background: var(--brand); color: var(--on); }
+  #record.on { background: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="count">Đang mở…</h1>
+  <label>Phần <select id="folder"></select></label>
+  <label><input type="checkbox" id="only" checked> Chỉ câu chưa thu</label>
+</header>
+<main>
+  <div id="pinyin"></div>
+  <p id="spoken"></p>
+  <div id="hanzi" lang="zh-CN"></div>
+  <p id="meaning"></p>
+  <p id="file"></p>
+  <p id="wait">Câu này còn chờ người bản xứ kiểm tra. Hỏi xong hãy thu.</p>
+  <p id="state" role="status"></p>
+</main>
+<div class="row">
+  <button id="record">Thu</button>
+  <button id="back">Câu trước</button>
+  <button id="play">Nghe lại</button>
+  <button id="next">Câu sau</button>
+</div>
+<p class="help">Phím cách: thu, rồi dừng và lưu. Mũi tên trái, phải: đổi câu. P: nghe lại. Thu xong thì chạy <code>npm run audio</code>.</p>
+<script type="module">
+  const $ = (id) => document.getElementById(id)
+  const TYPE = 'audio/mp4;codecs=mp4a.40.2'
+  /** Máy cần một chút để bắt đầu thu, và chữ cuối hay bị cắt nếu dừng ngay. */
+  const TAIL_MS = 250
+  let items = []
+  let current = null
+  let recorder = null
+  let isBusy = false
+  const player = new Audio()
+
+  const inFolder = () => items.filter(({ file }) => $('folder').value === '' || file.startsWith(`${$('folder').value}/`))
+  const say = (text, isBad = false) => { $('state').textContent = text; $('state').className = isBad ? 'bad' : '' }
+
+  function draw() {
+    $('count').textContent = `Đã thu ${items.filter(({ isDone }) => isDone).length}/${items.length} câu`
+    $('pinyin').textContent = current?.pinyin ?? ''
+    $('hanzi').textContent = current?.hanzi ?? 'Hết câu cần thu ở phần này.'
+    $('spoken').textContent = current?.spoken ? `Đọc thật: ${current.spoken}` : ''
+    $('meaning').textContent = current?.meaning ?? ''
+    $('wait').hidden = !current?.needsCheck
+    $('file').textContent = current ? `${current.file}${current.isDone ? ' · đã thu' : ''}` : ''
+    $('record').textContent = recorder ? 'Dừng và lưu' : current?.isDone ? 'Thu lại' : 'Thu'
+    $('record').className = recorder ? 'on' : ''
+    $('record').disabled = isBusy || !current
+    $('play').disabled = Boolean(recorder) || isBusy || !current?.isDone
+    for (const id of ['back', 'next', 'folder', 'only']) $(id).disabled = Boolean(recorder) || isBusy
+  }
+
+  function move(direction) {
+    const list = inFolder()
+    const at = list.indexOf(current)
+    const rest = direction > 0 ? list.slice(at + 1) : list.slice(0, Math.max(0, at)).reverse()
+    const target = rest.find(({ isDone }) => direction < 0 || !$('only').checked || !isDone)
+    if (target || at === -1) current = target ?? null
+    player.pause()
+    say(target ? '' : direction > 0 ? 'Đây là câu cuối.' : 'Đây là câu đầu.')
+    draw()
+  }
+
+  function restart() {
+    current = null
+    move(1)
+    if (!current) say('')
+    draw()
+  }
+
+  async function play() {
+    player.src = `/am-thanh?file=${encodeURIComponent(current.file)}&v=${Date.now()}`
+    await player.play().catch(() => say('Không phát được bản thu này.', true))
+  }
+
+  async function save(item, blob) {
+    const answer = await fetch(`/am-thanh?file=${encodeURIComponent(item.file)}`, { method: 'PUT', body: blob })
+    if (!answer.ok) throw new Error(await answer.text())
+    items = items.map((other) => (other === item ? { ...item, isDone: true } : other))
+    current = items.find(({ file }) => file === item.file)
+  }
+
+  async function start() {
+    isBusy = true
+    player.pause()
+    draw()
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false } })
+      const item = current
+      const chunks = []
+      recorder = new MediaRecorder(stream, { mimeType: TYPE, audioBitsPerSecond: 96_000 })
+      recorder.ondataavailable = ({ data }) => chunks.push(data)
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop())
+        recorder = null
+        try {
+          await save(item, new Blob(chunks, { type: 'audio/mp4' }))
+          say('Đã lưu. Mũi tên phải để sang câu sau.')
+          await play()
+        } catch (cause) {
+          say(cause.message, true)
+        }
+        isBusy = false
+        draw()
+      }
+      recorder.start()
+      say('Đang thu…')
+    } catch (cause) {
+      recorder = null
+      say(cause.name === 'NotAllowedError' ? 'Trình duyệt chưa được phép dùng micro.' : `Không thu được: ${cause.message}`, true)
+    }
+    isBusy = false
+    draw()
+  }
+
+  function stop() {
+    isBusy = true
+    draw()
+    setTimeout(() => recorder.stop(), TAIL_MS)
+  }
+
+  $('record').onclick = () => (recorder ? stop() : start())
+  $('play').onclick = play
+  $('next').onclick = () => move(1)
+  $('back').onclick = () => move(-1)
+  $('folder').onchange = restart
+  $('only').onchange = draw
+  addEventListener('keydown', (event) => {
+    if (event.repeat || event.metaKey || event.ctrlKey || event.target instanceof HTMLSelectElement) return
+    const button = { ' ': 'record', ArrowRight: 'next', ArrowLeft: 'back', p: 'play', P: 'play' }[event.key]
+    if (!button) return
+    event.preventDefault()
+    if (!$(button).disabled) $(button).click()
+  })
+
+  if (!globalThis.MediaRecorder?.isTypeSupported(TYPE)) say('Trình duyệt này không thu được file m4a. Hãy dùng Chrome hoặc Safari bản mới.', true)
+  items = await (await fetch('/danh-sach')).json()
+  const folders = [...new Set(items.map(({ file }) => file.split('/')[0]))]
+  $('folder').append(new Option('Tất cả', ''), ...folders.map((name) => new Option(name, name)))
+  const warning = $('state').textContent
+  restart()
+  if (warning) say(warning, true)
+</script>
+</body>
+</html>

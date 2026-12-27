@@ -1,0 +1,716 @@
+{
+  "id": "tra-tien",
+  "stage": "song-o-day",
+  "order": 21,
+  "title": "Trả tiền bằng điện thoại",
+  "goal": "Quét mã trả tiền, xoay xở khi điện thoại hết pin, xin túi và hóa đơn.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Quét mã: 扫码",
+      "body": "Chợ, quán ăn, cả hàng rong ở Trung Quốc đều nhận quét mã. Hai app phổ biến là WeChat và Alipay.",
+      "examples": [
+        {
+          "hanzi": "微信",
+          "pinyin": "Wēixìn",
+          "sandhi": [],
+          "meaning": "WeChat",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "支付宝",
+          "pinyin": "Zhīfùbǎo",
+          "sandhi": [],
+          "meaning": "Alipay",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Cái này hay cái kia: 还是",
+      "body": "Đặt 还是 (háishi) giữa hai lựa chọn là thành câu hỏi, không cần 吗.",
+      "examples": [
+        {
+          "hanzi": "扫码还是现金",
+          "pinyin": "sǎo mǎ háishi xiànjīn",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "sáo",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "quét mã hay tiền mặt",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "大的还是小的",
+          "pinyin": "dà de háishi xiǎo de",
+          "sandhi": [],
+          "meaning": "cái to hay cái nhỏ",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l21-tra-the-nao",
+      "hanzi": "怎么付钱？",
+      "pinyin": "Zěnme fù qián?",
+      "sandhi": [],
+      "meaning": "Trả tiền thế nào?",
+      "hanviet": [
+        {
+          "hanzi": "怎么",
+          "reading": "chẩm ma",
+          "hint": "thế nào"
+        },
+        {
+          "hanzi": "付",
+          "reading": "phó",
+          "hint": "trả"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l21-quet-ma",
+      "hanzi": "可以扫码吗？",
+      "pinyin": "Kěyǐ sǎo mǎ ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 2,
+          "spoken": "sáo",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Quét mã được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "扫",
+          "reading": "tảo",
+          "hint": "quét"
+        },
+        {
+          "hanzi": "码",
+          "reading": "mã"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": "Thường chỉ cần giơ điện thoại lên và nói 扫码 là họ hiểu.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Bốn thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l21-ai-quet",
+      "hanzi": "我扫你，还是你扫我？",
+      "pinyin": "Wǒ sǎo nǐ, háishi nǐ sǎo wǒ?",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "sáo",
+          "rule": "3-3"
+        },
+        {
+          "index": 6,
+          "spoken": "sáo",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi quét mã của bạn, hay bạn quét mã của tôi?",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "扫",
+          "reading": "tảo",
+          "hint": "quét"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "还是",
+          "reading": "hoàn thị",
+          "hint": "hay là"
+        },
+        {
+          "hanzi": "你",
+          "reading": "nhĩ"
+        },
+        {
+          "hanzi": "扫",
+          "reading": "tảo"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": "Nghe lạ tai nhưng ngày nào cũng gặp. “Quét bạn” là quét mã của bạn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l21-tra-xong",
+      "hanzi": "付好了。",
+      "pinyin": "Fù hǎo le.",
+      "sandhi": [],
+      "meaning": "Tôi trả xong rồi.",
+      "hanviet": [
+        {
+          "hanzi": "付",
+          "reading": "phó"
+        },
+        {
+          "hanzi": "好",
+          "reading": "hảo",
+          "hint": "xong"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": "Động từ + 好了 nghĩa là việc đó đã xong đâu vào đấy.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l21-tien-mat",
+      "hanzi": "可以付现金吗？",
+      "pinyin": "Kěyǐ fù xiànjīn ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Trả tiền mặt được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "付",
+          "reading": "phó"
+        },
+        {
+          "hanzi": "现金",
+          "reading": "hiện kim",
+          "hint": "tiền mặt"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": "Nơi nào cũng phải nhận tiền mặt, nhưng nhiều chỗ không có sẵn tiền thối.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l21-tien-le",
+      "hanzi": "我没有零钱。",
+      "pinyin": "Wǒ méiyǒu língqián.",
+      "sandhi": [],
+      "meaning": "Tôi không có tiền lẻ.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "没有",
+          "reading": "một hữu",
+          "hint": "không có"
+        },
+        {
+          "hanzi": "零钱",
+          "reading": "linh tiền",
+          "hint": "tiền lẻ"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l21-het-pin",
+      "hanzi": "我的手机没电了。",
+      "pinyin": "Wǒ de shǒujī méi diàn le.",
+      "sandhi": [],
+      "meaning": "Điện thoại tôi hết pin rồi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "手机",
+          "reading": "thủ cơ",
+          "hint": "điện thoại"
+        },
+        {
+          "hanzi": "没",
+          "reading": "một",
+          "hint": "không"
+        },
+        {
+          "hanzi": "电",
+          "reading": "điện"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l21-muon-sac",
+      "hanzi": "可以借一下充电宝吗？",
+      "pinyin": "Kěyǐ jiè yīxià chōngdiànbǎo ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Cho tôi mượn sạc dự phòng một chút được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "借",
+          "reading": "tá",
+          "hint": "mượn"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ",
+          "hint": "một chút"
+        },
+        {
+          "hanzi": "充电宝",
+          "reading": "sung điện bảo",
+          "hint": "sạc dự phòng"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": "Nhiều cửa hàng có tủ cho thuê sạc dự phòng, quét mã là lấy được.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l21-xin-tui",
+      "hanzi": "我要一个袋子。",
+      "pinyin": "Wǒ yào yī gè dàizi.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Cho tôi một cái túi.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        },
+        {
+          "hanzi": "袋子",
+          "reading": "đại tử",
+          "hint": "cái túi"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": "Túi ở cửa hàng thường tính thêm vài hào.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l21-xin-hoa-don",
+      "hanzi": "请给我发票。",
+      "pinyin": "Qǐng gěi wǒ fāpiào.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "géi",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Cho tôi xin hóa đơn.",
+      "hanviet": [
+        {
+          "hanzi": "请",
+          "reading": "thỉnh"
+        },
+        {
+          "hanzi": "给",
+          "reading": "cấp"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "发票",
+          "reading": "phát phiếu",
+          "hint": "hóa đơn"
+        }
+      ],
+      "topic": "tra-tien",
+      "stage": "song-o-day",
+      "note": "发票 là hóa đơn để thanh toán với công ty. Tờ giấy in ở quầy là 小票 (xiǎopiào).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Ở quầy thu ngân",
+    "situation": "Mười giờ tối, bạn ghé cửa hàng tiện lợi. Điện thoại còn đúng một vạch pin.",
+    "roles": [
+      {
+        "id": "thu-ngan",
+        "name": "Cô thu ngân"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l21-d1",
+        "role": "thu-ngan",
+        "hanzi": "你好，一共三十二块。",
+        "pinyin": "Nǐ hǎo, yīgòng sānshí'èr kuài.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Xin chào, tổng cộng ba mươi hai tệ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l21-d2",
+        "role": "ban",
+        "hanzi": "可以扫码吗？",
+        "pinyin": "Kěyǐ sǎo mǎ ma?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ké",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "sáo",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Quét mã được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Bốn thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l21-d3",
+        "role": "thu-ngan",
+        "hanzi": "可以，我扫你。",
+        "pinyin": "Kěyǐ, wǒ sǎo nǐ.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ké",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "sáo",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Được, tôi quét mã của bạn.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l21-d4",
+        "role": "ban",
+        "hanzi": "不好意思，我的手机没电了。",
+        "pinyin": "Bù hǎoyìsi, wǒ de shǒujī méi diàn le.",
+        "sandhi": [],
+        "meaning": "Xin lỗi, điện thoại tôi hết pin rồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l21-d5",
+        "role": "thu-ngan",
+        "hanzi": "没关系，可以付现金。",
+        "pinyin": "Méi guānxi, kěyǐ fù xiànjīn.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Không sao, trả tiền mặt cũng được.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l21-d6",
+        "role": "ban",
+        "hanzi": "好的，给你一百块。",
+        "pinyin": "Hǎo de, gěi nǐ yībǎi kuài.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "géi",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Được, gửi bạn một trăm tệ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l21-d7",
+        "role": "thu-ngan",
+        "hanzi": "找你六十八块。要袋子吗？",
+        "pinyin": "Zhǎo nǐ liùshíbā kuài. Yào dàizi ma?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Zháo",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Thối lại bạn sáu mươi tám tệ. Bạn lấy túi không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l21-d8",
+        "role": "ban",
+        "hanzi": "要一个，谢谢！",
+        "pinyin": "Yào yī gè, xièxie!",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Cho tôi một cái, cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

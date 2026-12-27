@@ -2,6 +2,7 @@ import { useLearner } from '../../app/learner'
 import { useServices } from '../../app/services'
 import { Button, ButtonLink } from '../../ui/Button'
 import { Notice } from '../../ui/Notice'
+import { TO_BACKUP } from '../shared/backupLink'
 import { InstallGuide, useInstallWay } from '../shared/InstallGuide'
 
 /** Học từ ngày thứ hai mới mời, lúc đó đã có tiến độ để giữ. */
@@ -20,17 +21,24 @@ export function OtherAppNotice() {
   )
 }
 
-/** App vừa thêm vào màn hình chính iPhone luôn trống, dù đã học trong Safari. */
+/** Máy chưa học gì thì chỉ chỗ mang tiến độ cũ sang. App vừa thêm vào màn hình chính iPhone luôn trống, dù đã học trong Safari. */
 export function BringProgressCard() {
   const { cards, days } = useLearner()
   const { device } = useServices()
   const isInstalled = useInstallWay() === 'da-cai'
-  if (device !== 'iphone' || !isInstalled || cards.length > 0 || days.length > 0) return null
+  if (cards.length > 0 || days.length > 0) return null
+  if (device !== 'iphone' || !isInstalled) {
+    return (
+      <ButtonLink variant="quiet" to="/cai-dat" state={TO_BACKUP} className="mt-3 w-full">
+        Đã học trên máy khác? Nhập tiến độ
+      </ButtonLink>
+    )
+  }
   return (
     <section className="mt-5 rounded-3xl bg-surface p-4">
       <h2 className="text-lg font-bold">Đã học trong Safari?</h2>
       <p className="mb-3 text-base text-muted">Tiến độ không tự sang app. Trong Safari, vào Cài đặt để xuất file, rồi nhập file đó ở đây.</p>
-      <ButtonLink variant="secondary" to="/cai-dat" className="w-full">
+      <ButtonLink variant="secondary" to="/cai-dat" state={TO_BACKUP} className="w-full">
         Nhập tiến độ
       </ButtonLink>
     </section>

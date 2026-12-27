@@ -1,0 +1,681 @@
+{
+  "id": "cat-toc",
+  "stage": "song-o-day",
+  "order": 23,
+  "title": "Đi cắt tóc",
+  "goal": "Nói muốn cắt thế nào, chỉ ảnh mẫu, khen hoặc nhờ sửa thêm.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Thêm một chút: 一点",
+      "body": "Tính từ + 一点 (yīdiǎn) nghĩa là hơn một chút so với bây giờ.",
+      "examples": [
+        {
+          "hanzi": "短一点",
+          "pinyin": "duǎn yīdiǎn",
+          "sandhi": [
+            {
+              "index": 1,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "ngắn hơn một chút",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "长一点",
+          "pinyin": "cháng yīdiǎn",
+          "sandhi": [
+            {
+              "index": 1,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "dài hơn một chút",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Quá rồi: 太…了",
+      "body": "Kẹp tính từ vào giữa 太 (tài) và 了 (le) là chê “quá”. Khen thì cũng nói 太好了.",
+      "examples": [
+        {
+          "hanzi": "太短了",
+          "pinyin": "tài duǎn le",
+          "sandhi": [],
+          "meaning": "ngắn quá",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "太长了",
+          "pinyin": "tài cháng le",
+          "sandhi": [],
+          "meaning": "dài quá",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l23-muon-cat",
+      "hanzi": "我想剪头发。",
+      "pinyin": "Wǒ xiǎng jiǎn tóufa.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "xiáng",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi muốn cắt tóc.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "剪",
+          "reading": "tiễn",
+          "hint": "cắt"
+        },
+        {
+          "hanzi": "头发",
+          "reading": "đầu phát",
+          "hint": "tóc"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    },
+    {
+      "id": "l23-cho-lau",
+      "hanzi": "要等多久？",
+      "pinyin": "Yào děng duō jiǔ?",
+      "sandhi": [],
+      "meaning": "Phải chờ bao lâu?",
+      "hanviet": [
+        {
+          "hanzi": "要",
+          "reading": "yếu",
+          "hint": "phải"
+        },
+        {
+          "hanzi": "等",
+          "reading": "đẳng",
+          "hint": "chờ"
+        },
+        {
+          "hanzi": "多久",
+          "reading": "đa cửu",
+          "hint": "bao lâu"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": "Hỏi được ở quán ăn, phòng khám, bến xe.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-khong-goi",
+      "hanzi": "只剪不洗。",
+      "pinyin": "Zhǐ jiǎn bù xǐ.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Zhí",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Chỉ cắt, không gội.",
+      "hanviet": [
+        {
+          "hanzi": "只",
+          "reading": "chỉ"
+        },
+        {
+          "hanzi": "剪",
+          "reading": "tiễn",
+          "hint": "cắt"
+        },
+        {
+          "hanzi": "不",
+          "reading": "bất"
+        },
+        {
+          "hanzi": "洗",
+          "reading": "tẩy",
+          "hint": "gội"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": "Tiệm thường gội trước rồi mới cắt. Vội thì nói câu này.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-ngan-chut",
+      "hanzi": "剪短一点。",
+      "pinyin": "Jiǎn duǎn yīdiǎn.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Jián",
+          "rule": "3-3"
+        },
+        {
+          "index": 2,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Cắt ngắn đi một chút.",
+      "hanviet": [
+        {
+          "hanzi": "剪",
+          "reading": "tiễn",
+          "hint": "cắt"
+        },
+        {
+          "hanzi": "短",
+          "reading": "đoản",
+          "hint": "ngắn"
+        },
+        {
+          "hanzi": "一点",
+          "reading": "nhất điểm"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-dung-ngan-qua",
+      "hanzi": "不要太短。",
+      "pinyin": "Bù yào tài duǎn.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Bú",
+          "rule": "bu-4"
+        }
+      ],
+      "meaning": "Đừng cắt ngắn quá.",
+      "hanviet": [
+        {
+          "hanzi": "不要",
+          "reading": "bất yếu",
+          "hint": "đừng"
+        },
+        {
+          "hanzi": "太",
+          "reading": "thái",
+          "hint": "quá"
+        },
+        {
+          "hanzi": "短",
+          "reading": "đoản",
+          "hint": "ngắn"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": "Nói câu này trước khi cắt. Cắt rồi thì muộn mất.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-hai-ben",
+      "hanzi": "两边短一点。",
+      "pinyin": "Liǎngbiān duǎn yīdiǎn.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Hai bên ngắn hơn một chút.",
+      "hanviet": [
+        {
+          "hanzi": "两边",
+          "reading": "lưỡng biên",
+          "hint": "hai bên"
+        },
+        {
+          "hanzi": "短",
+          "reading": "đoản",
+          "hint": "ngắn"
+        },
+        {
+          "hanzi": "一点",
+          "reading": "nhất điểm"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": "Phía trên là 上面 (shàngmiàn), phía sau là 后面 (hòumiàn).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-giong-anh",
+      "hanzi": "像这张照片一样。",
+      "pinyin": "Xiàng zhè zhāng zhàopiàn yīyàng.",
+      "sandhi": [
+        {
+          "index": 5,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Giống như tấm ảnh này.",
+      "hanviet": [
+        {
+          "hanzi": "像",
+          "reading": "tượng",
+          "hint": "giống"
+        },
+        {
+          "hanzi": "这张",
+          "reading": "giá trương",
+          "hint": "tấm này"
+        },
+        {
+          "hanzi": "照片",
+          "reading": "chiếu phiến",
+          "hint": "ảnh"
+        },
+        {
+          "hanzi": "一样",
+          "reading": "nhất dạng",
+          "hint": "như nhau"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": "Cách chắc ăn nhất: lưu sẵn một tấm ảnh trong máy.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-nuoc-nong",
+      "hanzi": "水太热了。",
+      "pinyin": "Shuǐ tài rè le.",
+      "sandhi": [],
+      "meaning": "Nước nóng quá.",
+      "hanviet": [
+        {
+          "hanzi": "水",
+          "reading": "thủy"
+        },
+        {
+          "hanzi": "太",
+          "reading": "thái",
+          "hint": "quá"
+        },
+        {
+          "hanzi": "热",
+          "reading": "nhiệt",
+          "hint": "nóng"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": "Lạnh quá là 太冷了 (tài lěng le).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-duoc-roi",
+      "hanzi": "这样可以了。",
+      "pinyin": "Zhèyàng kěyǐ le.",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Thế này được rồi.",
+      "hanviet": [
+        {
+          "hanzi": "这样",
+          "reading": "giá dạng",
+          "hint": "thế này"
+        },
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ",
+          "hint": "được"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l23-rat-thich",
+      "hanzi": "我很喜欢。",
+      "pinyin": "Wǒ hěn xǐhuan.",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "hén",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi thích lắm.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "很",
+          "reading": "ngận",
+          "hint": "rất"
+        },
+        {
+          "hanzi": "喜欢",
+          "reading": "hỉ hoan",
+          "hint": "thích"
+        }
+      ],
+      "topic": "cat-toc",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "can-kiem-tra",
+        "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Ở tiệm tóc",
+    "situation": "Tóc dài che cả mắt. Bạn đẩy cửa bước vào tiệm đầu ngõ.",
+    "roles": [
+      {
+        "id": "tho",
+        "name": "Thợ cắt tóc"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l23-d1",
+        "role": "tho",
+        "hanzi": "你好，要剪头发吗？",
+        "pinyin": "Nǐ hǎo, yào jiǎn tóufa ma?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, bạn cắt tóc à?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l23-d2",
+        "role": "ban",
+        "hanzi": "对，剪短一点。要等多久？",
+        "pinyin": "Duì, jiǎn duǎn yīdiǎn. Yào děng duō jiǔ?",
+        "sandhi": [
+          {
+            "index": 1,
+            "spoken": "jián",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Vâng, cắt ngắn đi một chút. Phải chờ bao lâu?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l23-d3",
+        "role": "tho",
+        "hanzi": "十分钟。你想怎么剪？",
+        "pinyin": "Shí fēnzhōng. Nǐ xiǎng zěnme jiǎn?",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "xiáng",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Mười phút. Bạn muốn cắt thế nào?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l23-d4",
+        "role": "ban",
+        "hanzi": "像这张照片一样，不要太短。",
+        "pinyin": "Xiàng zhè zhāng zhàopiàn yīyàng, bù yào tài duǎn.",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 7,
+            "spoken": "bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Giống như tấm ảnh này, đừng ngắn quá.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l23-d5",
+        "role": "tho",
+        "hanzi": "好的，先洗头吧。",
+        "pinyin": "Hǎo de, xiān xǐ tóu ba.",
+        "sandhi": [],
+        "meaning": "Được, gội đầu trước nhé.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l23-d6",
+        "role": "ban",
+        "hanzi": "好。水有点热。",
+        "pinyin": "Hǎo. Shuǐ yǒudiǎn rè.",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "yóu",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Vâng. Nước hơi nóng.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Ba thanh 3 liền nhau, cách ngắt nhịp ảnh hưởng tới biến điệu. Nhờ người bản xứ xác nhận cách đọc tự nhiên."
+        }
+      },
+      {
+        "id": "l23-d7",
+        "role": "tho",
+        "hanzi": "不好意思！现在怎么样？",
+        "pinyin": "Bù hǎoyìsi! Xiànzài zěnmeyàng?",
+        "sandhi": [],
+        "meaning": "Xin lỗi! Giờ thì sao?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l23-d8",
+        "role": "ban",
+        "hanzi": "现在可以了，谢谢！",
+        "pinyin": "Xiànzài kěyǐ le, xièxie!",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Giờ được rồi, cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

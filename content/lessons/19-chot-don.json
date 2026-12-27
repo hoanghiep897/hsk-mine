@@ -1,0 +1,689 @@
+{
+  "id": "chot-don",
+  "stage": "cong-tac",
+  "order": 19,
+  "title": "Chốt đơn hàng",
+  "goal": "Hỏi giá mua nhiều, xin bớt, hẹn ngày gửi hàng và ký hợp đồng.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Nếu: 如果",
+      "body": "如果 (rúguǒ) đứng đầu câu, giống hệt chữ “nếu”. Nói điều kiện trước, hỏi giá sau.",
+      "examples": [
+        {
+          "hanzi": "如果贵",
+          "pinyin": "rúguǒ guì",
+          "sandhi": [],
+          "meaning": "nếu đắt",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "如果下雨",
+          "pinyin": "rúguǒ xià yǔ",
+          "sandhi": [],
+          "meaning": "nếu trời mưa",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Việc trước, việc sau: 先 và 再",
+      "body": "先 (xiān) là việc làm trước, 再 (zài) là việc làm sau.",
+      "examples": [
+        {
+          "hanzi": "先看再买",
+          "pinyin": "xiān kàn zài mǎi",
+          "sandhi": [],
+          "meaning": "xem trước rồi mới mua",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "先吃再走",
+          "pinyin": "xiān chī zài zǒu",
+          "sandhi": [],
+          "meaning": "ăn xong rồi hãy đi",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l19-mua-nhieu",
+      "hanzi": "如果买一千个，多少钱一个？",
+      "pinyin": "Rúguǒ mǎi yīqiān gè, duōshao qián yī gè?",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "guó",
+          "rule": "3-3"
+        },
+        {
+          "index": 3,
+          "spoken": "yì",
+          "rule": "yi-123"
+        },
+        {
+          "index": 9,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Nếu mua một nghìn cái thì bao nhiêu tiền một cái?",
+      "hanviet": [
+        {
+          "hanzi": "如果",
+          "reading": "như quả",
+          "hint": "nếu"
+        },
+        {
+          "hanzi": "买",
+          "reading": "mãi"
+        },
+        {
+          "hanzi": "一千",
+          "reading": "nhất thiên"
+        },
+        {
+          "hanzi": "个",
+          "reading": "cá"
+        },
+        {
+          "hanzi": "多少",
+          "reading": "đa thiểu"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        },
+        {
+          "hanzi": "一个",
+          "reading": "nhất cá"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": "Một nghìn là 一千 (yīqiān), một vạn là 一万 (yīwàn).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-re-hon-nua",
+      "hanzi": "能不能再便宜一点？",
+      "pinyin": "Néng bu néng zài piányi yīdiǎn?",
+      "sandhi": [
+        {
+          "index": 6,
+          "spoken": "yì",
+          "rule": "yi-123"
+        }
+      ],
+      "meaning": "Rẻ hơn một chút nữa được không?",
+      "hanviet": [
+        {
+          "hanzi": "能不能",
+          "reading": "năng bất năng"
+        },
+        {
+          "hanzi": "再",
+          "reading": "tái",
+          "hint": "thêm nữa"
+        },
+        {
+          "hanzi": "便宜",
+          "reading": "tiện nghi",
+          "hint": "rẻ"
+        },
+        {
+          "hanzi": "一点",
+          "reading": "nhất điểm"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": "Mềm hơn 便宜一点吧, hợp khi nói chuyện làm ăn.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-gia-cuoi",
+      "hanzi": "这是最低的价格吗？",
+      "pinyin": "Zhè shì zuì dī de jiàgé ma?",
+      "sandhi": [],
+      "meaning": "Đây là giá thấp nhất rồi à?",
+      "hanviet": [
+        {
+          "hanzi": "这",
+          "reading": "giá"
+        },
+        {
+          "hanzi": "是",
+          "reading": "thị"
+        },
+        {
+          "hanzi": "最低",
+          "reading": "tối đê",
+          "hint": "thấp nhất"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "价格",
+          "reading": "giá cách",
+          "hint": "giá"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-khi-nao-gui",
+      "hanzi": "什么时候能发货？",
+      "pinyin": "Shénme shíhou néng fā huò?",
+      "sandhi": [],
+      "meaning": "Khi nào gửi hàng đi được?",
+      "hanviet": [
+        {
+          "hanzi": "什么",
+          "reading": "thập ma"
+        },
+        {
+          "hanzi": "时候",
+          "reading": "thời hậu",
+          "hint": "lúc"
+        },
+        {
+          "hanzi": "能",
+          "reading": "năng"
+        },
+        {
+          "hanzi": "发货",
+          "reading": "phát hóa",
+          "hint": "gửi hàng"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": "发货 là hàng rời kho. Hàng tới nơi là 到货 (dào huò).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-truoc-cuoi-thang",
+      "hanzi": "月底以前可以吗？",
+      "pinyin": "Yuèdǐ yǐqián kěyǐ ma?",
+      "sandhi": [
+        {
+          "index": 1,
+          "spoken": "dí",
+          "rule": "3-3"
+        },
+        {
+          "index": 4,
+          "spoken": "ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Trước cuối tháng được không?",
+      "hanviet": [
+        {
+          "hanzi": "月底",
+          "reading": "nguyệt để",
+          "hint": "cuối tháng"
+        },
+        {
+          "hanzi": "以前",
+          "reading": "dĩ tiền",
+          "hint": "trước"
+        },
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": "Đầu tháng là 月初 (yuèchū).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-tra-truoc",
+      "hanzi": "先付百分之三十。",
+      "pinyin": "Xiān fù bǎi fēn zhī sānshí.",
+      "sandhi": [],
+      "meaning": "Trả trước ba mươi phần trăm.",
+      "hanviet": [
+        {
+          "hanzi": "先",
+          "reading": "tiên",
+          "hint": "trước"
+        },
+        {
+          "hanzi": "付",
+          "reading": "phó",
+          "hint": "trả"
+        },
+        {
+          "hanzi": "百分之",
+          "reading": "bách phân chi",
+          "hint": "phần trăm"
+        },
+        {
+          "hanzi": "三十",
+          "reading": "tam thập"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-hoi-quan-ly",
+      "hanzi": "我要问一下经理。",
+      "pinyin": "Wǒ yào wèn yīxià jīnglǐ.",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Tôi cần hỏi lại quản lý.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "要",
+          "reading": "yếu"
+        },
+        {
+          "hanzi": "问",
+          "reading": "vấn",
+          "hint": "hỏi"
+        },
+        {
+          "hanzi": "一下",
+          "reading": "nhất hạ"
+        },
+        {
+          "hanzi": "经理",
+          "reading": "kinh lý",
+          "hint": "quản lý"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": "Câu xin thêm thời gian mà không ai phật lòng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-ky-hop-dong",
+      "hanzi": "我们签合同吧。",
+      "pinyin": "Wǒmen qiān hétong ba.",
+      "sandhi": [],
+      "meaning": "Chúng ta ký hợp đồng nhé.",
+      "hanviet": [
+        {
+          "hanzi": "我们",
+          "reading": "ngã môn"
+        },
+        {
+          "hanzi": "签",
+          "reading": "thiêm",
+          "hint": "ký"
+        },
+        {
+          "hanzi": "合同",
+          "reading": "hợp đồng"
+        },
+        {
+          "hanzi": "吧",
+          "reading": "ba"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-hop-tac",
+      "hanzi": "合作愉快！",
+      "pinyin": "Hézuò yúkuài!",
+      "sandhi": [],
+      "meaning": "Chúc hợp tác vui vẻ!",
+      "hanviet": [
+        {
+          "hanzi": "合作",
+          "reading": "hợp tác"
+        },
+        {
+          "hanzi": "愉快",
+          "reading": "du khoái",
+          "hint": "vui vẻ"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": "Câu nói lúc bắt tay, sau khi mọi việc đã chốt.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l19-lien-he",
+      "hanzi": "有问题请联系我。",
+      "pinyin": "Yǒu wèntí qǐng liánxì wǒ.",
+      "sandhi": [],
+      "meaning": "Có vấn đề gì thì liên hệ với tôi.",
+      "hanviet": [
+        {
+          "hanzi": "有",
+          "reading": "hữu"
+        },
+        {
+          "hanzi": "问题",
+          "reading": "vấn đề"
+        },
+        {
+          "hanzi": "请",
+          "reading": "thỉnh"
+        },
+        {
+          "hanzi": "联系",
+          "reading": "liên hệ"
+        },
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        }
+      ],
+      "topic": "chot-don",
+      "stage": "cong-tac",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Bàn chuyện giá",
+    "situation": "Mẫu mới đã ưng ý. Hai bên ngồi vào bàn, giờ tới chuyện tiền nong.",
+    "roles": [
+      {
+        "id": "tran",
+        "name": "Quản lý Trần"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l19-d1",
+        "role": "tran",
+        "hanzi": "您觉得样品怎么样？",
+        "pinyin": "Nín juéde yàngpǐn zěnmeyàng?",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "pín",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Anh/chị thấy hàng mẫu thế nào?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "can-kiem-tra",
+          "reason": "Biến điệu 3-3 nằm giữa hai cụm từ, có người đọc chậm sẽ không biến. Nhờ người bản xứ xác nhận."
+        }
+      },
+      {
+        "id": "l19-d2",
+        "role": "ban",
+        "hanzi": "很好。如果买一千个，多少钱一个？",
+        "pinyin": "Hěn hǎo. Rúguǒ mǎi yīqiān gè, duōshao qián yī gè?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Hén",
+            "rule": "3-3"
+          },
+          {
+            "index": 3,
+            "spoken": "guó",
+            "rule": "3-3"
+          },
+          {
+            "index": 5,
+            "spoken": "yì",
+            "rule": "yi-123"
+          },
+          {
+            "index": 11,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Rất tốt. Nếu mua một nghìn cái thì bao nhiêu tiền một cái?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l19-d3",
+        "role": "tran",
+        "hanzi": "三十块一个。",
+        "pinyin": "Sānshí kuài yī gè.",
+        "sandhi": [
+          {
+            "index": 3,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Ba mươi tệ một cái.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l19-d4",
+        "role": "ban",
+        "hanzi": "能不能再便宜一点？",
+        "pinyin": "Néng bu néng zài piányi yīdiǎn?",
+        "sandhi": [
+          {
+            "index": 6,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "Rẻ hơn một chút nữa được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l19-d5",
+        "role": "tran",
+        "hanzi": "二十八块，可以吗？",
+        "pinyin": "Èrshíbā kuài, kěyǐ ma?",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Hai mươi tám tệ được không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l19-d6",
+        "role": "ban",
+        "hanzi": "好。什么时候能发货？",
+        "pinyin": "Hǎo. Shénme shíhou néng fā huò?",
+        "sandhi": [],
+        "meaning": "Được. Khi nào gửi hàng đi được?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l19-d7",
+        "role": "tran",
+        "hanzi": "下个月五号。先付百分之三十。",
+        "pinyin": "Xià gè yuè wǔ hào. Xiān fù bǎi fēn zhī sānshí.",
+        "sandhi": [],
+        "meaning": "Mùng năm tháng sau. Trả trước ba mươi phần trăm.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l19-d8",
+        "role": "ban",
+        "hanzi": "没问题。合作愉快！",
+        "pinyin": "Méi wèntí. Hézuò yúkuài!",
+        "sandhi": [],
+        "meaning": "Không vấn đề gì. Chúc hợp tác vui vẻ!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

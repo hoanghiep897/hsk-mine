@@ -728,6 +728,364 @@
       }
     ],
     "ending": "Mẹ Tiểu Lan dúi vào tay bạn một hộp sủi cảo mang về. Ở đây, bạn cũng có một nơi như nhà.",
+    "teaser": "Sáng thứ Hai, quản lý Vương gọi: “Tuần này bạn đi Hàng Châu xem hàng giúp tôi nhé!”"
+  },
+  {
+    "lesson": "tau-cao-toc",
+    "title": "Chuyến tàu đi Hàng Châu",
+    "place": "ga-tau",
+    "partner": "nhan-vien",
+    "legs": [
+      {
+        "title": "Mua vé",
+        "opening": "Quản lý Vương giao việc: sang Hàng Châu xem hàng. Việc đầu tiên là mua vé tàu.",
+        "tips": [
+          1
+        ],
+        "phrases": [
+          "l17-mua-ve",
+          "l17-di-hang-chau",
+          "l17-may-gio-chay"
+        ]
+      },
+      {
+        "title": "Tìm ke tàu",
+        "opening": "Vé trong tay, mà nhà ga rộng như sân vận động. Hỏi đường thôi.",
+        "tips": [
+          0
+        ],
+        "phrases": [
+          "l17-mat-bao-lau",
+          "l17-ke-may",
+          "l17-cho-cua-toi"
+        ]
+      },
+      {
+        "title": "Trên tàu",
+        "opening": "Cửa sổ lướt qua những cánh đồng. Loa vừa đọc tên một ga, bạn nghe không kịp.",
+        "tips": [],
+        "phrases": [
+          "l17-co-ai-ngoi",
+          "l17-ga-tiep-theo",
+          "l17-xuong-o-day",
+          "l17-tau-tre"
+        ]
+      }
+    ],
+    "ending": "Tàu vào ga đúng giờ. Ngoài cửa, có người giơ tấm bảng ghi tên bạn.",
+    "teaser": "Quản lý Trần cười: “Mời bạn đi xem xưởng của chúng tôi!”"
+  },
+  {
+    "lesson": "xem-hang",
+    "title": "Chiếc hộp tre",
+    "place": "nha-xuong",
+    "partner": "tran",
+    "legs": [
+      {
+        "title": "Cầm thử",
+        "opening": "Máy chạy rì rì, mùi gỗ mới thơm nhẹ. Trên bàn là món hàng bạn tới xem.",
+        "tips": [],
+        "phrases": [
+          "l18-hang-mau",
+          "l18-chat-lieu",
+          "l18-chat-luong"
+        ]
+      },
+      {
+        "title": "Hai mẫu",
+        "opening": "Quản lý Trần đặt thêm một mẫu nữa cạnh mẫu đầu. Bạn thích cái nào?",
+        "tips": [
+          0,
+          1
+        ],
+        "phrases": [
+          "l18-to-hon",
+          "l18-mau-nay-hon",
+          "l18-lam-nho-hon"
+        ]
+      },
+      {
+        "title": "Hỏi cho kỹ",
+        "opening": "Quản lý Vương dặn: hỏi số lượng, chụp hình, và nhớ mang mẫu về.",
+        "tips": [],
+        "phrases": [
+          "l18-it-nhat",
+          "l18-mot-ngay-lam",
+          "l18-chup-hinh",
+          "l18-mang-mau-ve"
+        ]
+      }
+    ],
+    "ending": "Chiếc hộp tre nằm gọn trong ba lô. Nhẹ tênh, mà bạn thấy như vừa làm được việc lớn.",
+    "teaser": "Quản lý Trần pha trà: “Mai mình bàn chuyện giá nhé.”"
+  },
+  {
+    "lesson": "chot-don",
+    "title": "Cái bắt tay",
+    "place": "phong-hop",
+    "partner": "tran",
+    "legs": [
+      {
+        "title": "Hỏi giá",
+        "opening": "Trà còn nóng. Quản lý Trần mở cuốn sổ, chờ bạn nói trước.",
+        "tips": [
+          0
+        ],
+        "phrases": [
+          "l19-mua-nhieu",
+          "l19-re-hon-nua",
+          "l19-gia-cuoi"
+        ]
+      },
+      {
+        "title": "Hẹn ngày",
+        "opening": "Giá đã êm. Giờ tới lúc hẹn ngày gửi hàng và chuyện trả tiền.",
+        "tips": [
+          1
+        ],
+        "phrases": [
+          "l19-khi-nao-gui",
+          "l19-truoc-cuoi-thang",
+          "l19-tra-truoc"
+        ]
+      },
+      {
+        "title": "Chốt",
+        "opening": "Hợp đồng nằm trên bàn. Còn một chỗ bạn muốn hỏi lại cho chắc.",
+        "tips": [],
+        "phrases": [
+          "l19-hoi-quan-ly",
+          "l19-ky-hop-dong",
+          "l19-hop-tac",
+          "l19-lien-he"
+        ]
+      }
+    ],
+    "ending": "Hai bên bắt tay. Đơn hàng đầu tiên bạn tự chốt bằng tiếng Trung.",
+    "teaser": "Tiểu Lan nhắn: “Về chưa? Tối nay ra bờ sông đi dạo nhé!”"
+  },
+  {
+    "lesson": "ke-chuyen",
+    "title": "Gió bờ sông",
+    "place": "bo-song",
+    "partner": "lan",
+    "legs": [
+      {
+        "title": "Đã từng",
+        "opening": "Đèn bên kia sông vừa lên. Tiểu Lan hỏi bạn đủ thứ chuyện.",
+        "tips": [
+          0
+        ],
+        "phrases": [
+          "l20-da-di-chua",
+          "l20-chua-di",
+          "l20-di-hai-lan"
+        ]
+      },
+      {
+        "title": "Chuyến đi vừa rồi",
+        "opening": "Hai cốc trà nóng, một tuần nhiều chuyện để kể.",
+        "tips": [],
+        "phrases": [
+          "l20-chuyen-di",
+          "l20-met-ma-vui",
+          "l20-nong-hon"
+        ]
+      },
+      {
+        "title": "Vì sao học",
+        "opening": "Tiểu Lan bỗng hỏi một câu mà bạn chưa từng nghĩ kỹ.",
+        "tips": [
+          1
+        ],
+        "phrases": [
+          "l20-vi-sao-hoc",
+          "l20-vi-cong-viec",
+          "l20-noi-tot",
+          "l20-sang-nam"
+        ]
+      }
+    ],
+    "ending": "Hồi mới tới, bạn chỉ biết nói xin chào. Giờ bạn đang rủ bạn mình về thăm quê, bằng tiếng Trung.",
+    "teaser": "Sáng thứ Hai, công ty báo tin: bạn được ở lại Thượng Hải thêm một năm."
+  },
+  {
+    "lesson": "tra-tien",
+    "title": "Một vạch pin",
+    "place": "tien-loi",
+    "partner": "phuc-vu",
+    "legs": [
+      {
+        "title": "Quét mã",
+        "opening": "Cửa hàng tiện lợi còn sáng đèn. Bạn đặt đồ lên quầy, rút điện thoại ra.",
+        "tips": [
+          0,
+          1
+        ],
+        "phrases": [
+          "l21-tra-the-nao",
+          "l21-quet-ma",
+          "l21-ai-quet",
+          "l21-tra-xong"
+        ]
+      },
+      {
+        "title": "Không có tiền lẻ",
+        "opening": "Người đứng trước bạn trả tiền mặt. Bạn nhìn lại ví mình: toàn tờ một trăm.",
+        "tips": [],
+        "phrases": [
+          "l21-tien-mat",
+          "l21-tien-le",
+          "l21-xin-tui"
+        ]
+      },
+      {
+        "title": "Hết pin",
+        "opening": "Màn hình tối đen đúng lúc tới lượt bạn.",
+        "tips": [],
+        "phrases": [
+          "l21-het-pin",
+          "l21-muon-sac",
+          "l21-xin-hoa-don"
+        ]
+      }
+    ],
+    "ending": "Bạn xách túi ra về, trong ví còn sáu mươi tám tệ tiền thối. Từ nay lúc nào cũng mang theo sạc.",
+    "teaser": "Về nhà, bạn mặc thử cái áo mới mua. Giơ tay lên thì nghe một tiếng “xoạc”."
+  },
+  {
+    "lesson": "doi-hang",
+    "title": "Cái áo chật",
+    "place": "tiem-ao",
+    "partner": "nhan-vien",
+    "legs": [
+      {
+        "title": "Chật quá",
+        "opening": "Sáng hôm sau, bạn mang cái áo quay lại cửa hàng.",
+        "tips": [
+          0
+        ],
+        "phrases": [
+          "l22-do-nho",
+          "l22-doi-co",
+          "l22-con-cai-khac"
+        ]
+      },
+      {
+        "title": "Hóa đơn đâu rồi",
+        "opening": "Trước bạn còn hai người chờ đổi trả. Bạn lục túi tìm tờ giấy nhỏ hôm qua.",
+        "tips": [
+          1
+        ],
+        "phrases": [
+          "l22-muon-tra",
+          "l22-mua-hom-qua",
+          "l22-phieu-day"
+        ]
+      },
+      {
+        "title": "Lấy lại tiền",
+        "opening": "Nhân viên lật cái áo lên xem. Bạn chỉ vào đường chỉ bị bung.",
+        "tips": [],
+        "phrases": [
+          "l22-bi-hong",
+          "l22-chua-dung",
+          "l22-hoan-tien",
+          "l22-may-ngay-ve"
+        ]
+      }
+    ],
+    "ending": "Cái áo mới lớn hơn một số, giơ tay thoải mái. Không ai cau có, chỉ cần nói rõ là xong.",
+    "teaser": "Soi gương thử áo, bạn mới để ý: tóc mình dài quá rồi."
+  },
+  {
+    "lesson": "cat-toc",
+    "title": "Kiểu tóc mới",
+    "place": "tiem-toc",
+    "partner": "nguoi-ban",
+    "legs": [
+      {
+        "title": "Bước vào tiệm",
+        "opening": "Tiệm nhỏ đầu ngõ, ba cái ghế thì hai cái có người. Thợ gật đầu chào bạn.",
+        "tips": [],
+        "phrases": [
+          "l23-muon-cat",
+          "l23-cho-lau",
+          "l23-khong-goi"
+        ]
+      },
+      {
+        "title": "Dặn cho kỹ",
+        "opening": "Tới lượt bạn. Kéo đã cầm trên tay, giờ là lúc phải nói cho rõ.",
+        "tips": [
+          0
+        ],
+        "phrases": [
+          "l23-ngan-chut",
+          "l23-dung-ngan-qua",
+          "l23-hai-ben",
+          "l23-giong-anh"
+        ]
+      },
+      {
+        "title": "Soi gương",
+        "opening": "Bạn ngả đầu ra bồn gội. Lát nữa thôi là thấy kiểu tóc mới.",
+        "tips": [
+          1
+        ],
+        "phrases": [
+          "l23-nuoc-nong",
+          "l23-duoc-roi",
+          "l23-rat-thich"
+        ]
+      }
+    ],
+    "ending": "Tiểu Lan nhìn bạn hồi lâu rồi hỏi: “Ai đây nhỉ?”. Hóa ra là khen.",
+    "teaser": "Cuối tháng, công ty nhắn: muốn nhận lương thì cần một tài khoản ngân hàng."
+  },
+  {
+    "lesson": "ngan-hang",
+    "title": "Tấm thẻ đầu tiên",
+    "place": "ngan-hang",
+    "partner": "le-tan",
+    "legs": [
+      {
+        "title": "Tới lượt bạn",
+        "opening": "Máy đọc số của bạn. Bạn mang hộ chiếu tới quầy số ba.",
+        "tips": [
+          0
+        ],
+        "phrases": [
+          "l24-mo-tai-khoan",
+          "l24-can-giay-to",
+          "l24-dien-sao",
+          "l24-ky-ten"
+        ]
+      },
+      {
+        "title": "Đổi tiền",
+        "opening": "Trong ví còn ít tiền Việt mẹ đưa hôm đi. Bạn hỏi luôn cho tiện.",
+        "tips": [],
+        "phrases": [
+          "l24-doi-tien",
+          "l24-ty-gia",
+          "l24-may-rut-tien"
+        ]
+      },
+      {
+        "title": "Lỡ mà mất thẻ",
+        "opening": "Giao dịch viên dặn cách giữ thẻ. Bạn học sẵn vài câu, phòng khi cần.",
+        "tips": [
+          1
+        ],
+        "phrases": [
+          "l24-quen-mat-khau",
+          "l24-mat-the",
+          "l24-dong-cua"
+        ]
+      }
+    ],
+    "ending": "Tấm thẻ mới in tên bạn. Ngày đầu tới đây bạn còn lạc đường, giờ bạn đã có nhà, có bạn và có một chỗ của mình.",
     "teaser": null
   }
 ]

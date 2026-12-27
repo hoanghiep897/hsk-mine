@@ -1,27 +1,29 @@
 import { currentStreak, longestStreak } from './progress'
 
-export type MilestoneKind = 'cau' | 'ngay' | 'tap' | 'thu-thach'
+export type MilestoneKind = 'cau' | 'ngay' | 'tap' | 'thu-thach' | 'ket-cuc'
 export type Milestone = { id: string; kind: MilestoneKind; title: string; value: number; target: number; isReached: boolean }
-export type MilestoneInput = { learned: number; days: readonly string[]; episodes: number; bestSprint: number; now: Date }
+export type MilestoneInput = { learned: number; days: readonly string[]; episodes: number; bestSprint: number; /** Số kết cục đã gặp trong Tự xoay xở. */ endings: number; now: Date }
 
 const TARGETS: Readonly<Record<MilestoneKind, readonly number[]>> = {
-  cau: [10, 30, 60, 120, 160],
-  ngay: [3, 7, 14, 30],
-  tap: [1, 6, 12, 16],
+  cau: [10, 30, 60, 120, 160, 200, 240],
+  ngay: [3, 7, 14, 30, 60, 100],
+  tap: [1, 6, 12, 16, 20, 24],
   'thu-thach': [10, 20, 30],
+  'ket-cuc': [1, 10, 25, 50],
 }
 const TITLES: Readonly<Record<MilestoneKind, (target: number) => string>> = {
   cau: (target) => `Biết ${target} câu`,
   ngay: (target) => `Học ${target} ngày liền`,
   tap: (target) => (target === 1 ? 'Xong tập đầu tiên' : `Xong ${target} tập`),
   'thu-thach': (target) => `${target} câu trong 60 giây`,
+  'ket-cuc': (target) => (target === 1 ? 'Kết cục đầu tiên' : `Gặp ${target} kết cục`),
 }
 const KINDS = Object.keys(TARGETS) as MilestoneKind[]
 
 /** Cột mốc tính thẳng từ tiến độ, không lưu riêng nên không bao giờ lệch. */
-export function milestones({ learned, days, episodes, bestSprint, now }: MilestoneInput): Milestone[] {
+export function milestones({ learned, days, episodes, bestSprint, endings, now }: MilestoneInput): Milestone[] {
   const values: Readonly<Record<MilestoneKind, number>> = {
-    cau: learned, ngay: longestStreak(days), tap: episodes, 'thu-thach': bestSprint,
+    cau: learned, ngay: longestStreak(days), tap: episodes, 'thu-thach': bestSprint, 'ket-cuc': endings,
   }
   // Mốc đã đạt thì giữ mãi, còn đang tiến tới mốc sau thì phải đếm từ chuỗi hiện tại.
   const underWay = { ...values, ngay: currentStreak(days, now) }

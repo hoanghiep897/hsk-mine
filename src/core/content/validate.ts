@@ -1,5 +1,5 @@
 import { hanziOnly, splitPinyin, stripTone, toneOf } from './pinyin'
-import type { Episode, Lesson, Sandhi, Situation } from './schema'
+import type { Episode, Lesson, Reply, Sandhi, Situation } from './schema'
 
 export type Issue = { level: 'error' | 'warning'; where: string; message: string }
 
@@ -17,6 +17,8 @@ const EXPECTED_SPOKEN_TONE: Readonly<Record<Sandhi['rule'], number>> = {
 
 /** 一 giữ thanh 1 trong số thứ tự, hàng đơn vị và tên ngày: 第一, 十一, 周一, 星期一. */
 const KEEPS_YI_AFTER = new Set(['第', '十', '周', '期'])
+/** Tên tháng và ngày trong tháng cũng vậy: 一月, 一号. */
+const KEEPS_YI_BEFORE = new Set(['月', '号'])
 
 /** Chỉ số các âm tiết đứng ngay sau dấu câu: biến điệu không bắc qua chỗ ngắt. */
 function breakIndexes(hanzi: string): ReadonlySet<number> {
@@ -55,9 +57,9 @@ function checkBuYi(
     if (char === '不' && tones[index] === 4 && tones[index + 1] === 4) {
       return [error(where, `thiếu chú thích biến điệu cho 不 ở vị trí ${index}`)]
     }
-    // Còn trường hợp đọc từng số hoặc tên tháng, nên chỉ cảnh báo.
-    if (char === '一' && !KEEPS_YI_AFTER.has(chars[index - 1])) return [warning(where, `xem lại biến điệu của 一 ở vị trí ${index}`)]
-    return []
+    if (char !== '一' || KEEPS_YI_AFTER.has(chars[index - 1]) || KEEPS_YI_BEFORE.has(chars[index + 1])) return []
+    // Còn trường hợp đọc từng số, nên chỉ cảnh báo.
+    return [warning(where, `xem lại biến điệu của 一 ở vị trí ${index}`)]
   })
 }
 
@@ -145,6 +147,21 @@ export function validateSituations(situations: readonly Situation[], phraseIds: 
       ...(alsoFits.includes(phrase) ? [error(`situations/${phrase}`, 'alsoFits không được chứa chính câu đó')] : []),
     ]),
     ...findDuplicates(situations.map(({ phrase }) => phrase)).map((id) => error(`situations/${id}`, 'có hai tình huống')),
+  ]
+}
+
+/** Câu gợi, câu đáp và câu nhiễu đều phải có thật và khác nhau. */
+export function validateReplies(replies: readonly Reply[], ids: readonly string[]): Issue[] {
+  const known = new Set(ids)
+  return [
+    ...replies.flatMap(({ prompt, reply, wrong }) => {
+      const all = [prompt, reply, ...wrong]
+      return [
+        ...all.filter((id) => !known.has(id)).map((id) => error(`replies/${prompt}`, `câu "${id}" không tồn tại`)),
+        ...findDuplicates(all).map((id) => error(`replies/${prompt}`, `câu "${id}" bị dùng hai lần`)),
+      ]
+    }),
+    ...findDuplicates(replies.map(({ prompt }) => prompt)).map((id) => error(`replies/${id}`, 'có hai lượt đáp')),
   ]
 }
 

@@ -5,7 +5,8 @@ import { parseDraft, serializeDraft, type LegDraft } from './drafts'
 
 const lesson = lessons[0]
 const now = new Date(2026, 5, 1)
-const steps = buildLeg({ lesson, leg: findEpisode(lesson.id).legs[1], known: lesson.phrases, toneSets })
+const leg = findEpisode(lesson.id).legs[1]
+const steps = buildLeg({ lesson, leg, known: lesson.phrases, toneSets })
 const draft: LegDraft = {
   queue: steps.map((step) => ({ step, isRetry: false })), index: 3, missed: [lesson.phrases[0].id], missCount: 1,
 }
@@ -25,7 +26,7 @@ test('bỏ qua bản lưu quá cũ, hỏng, hoặc nhắc tới câu đã gỡ',
   const text = serializeDraft(draft, now)
   expect(parseDraft(text, new Date(2026, 5, 9))).toBeUndefined()
   expect(parseDraft('{hỏng', now)).toBeUndefined()
-  expect(parseDraft(text.replaceAll(`@${lesson.phrases[0].id}`, '@da-go'), now)).toBeUndefined()
+  expect(parseDraft(text.replaceAll(`@${leg.phrases[0]}`, '@da-go'), now)).toBeUndefined()
   expect(parseDraft(serializeDraft({ ...draft, index: 999 }, now), now)).toBeUndefined()
   vi.restoreAllMocks()
 })

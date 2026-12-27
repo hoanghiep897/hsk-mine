@@ -59,7 +59,18 @@ Phần nội dung chạy offline sau lần mở đầu tiên. Phần "Thử xem 
 | `npm run build` | Kiểm tra dữ liệu, kiểu TypeScript, rồi build |
 
 ## Thêm giọng đọc
-1. Thu theo [bảng thu âm](docs/danh-sach-thu-am-va-kiem-tra.xlsx), đặt tên đúng như cột "Tên file".
+
+Cách dễ nhất là thu bằng trang thu âm trên máy tính. Trang hiện từng câu, thu xong tự lưu đúng tên vào `public/audio/`:
+
+```bash
+npm run thu-am
+```
+
+Mở http://localhost:5180 bằng Chrome hoặc Safari bản mới. Thu xong thì làm tiếp bước 3 ở dưới. Trang này chỉ chạy trên máy bạn, không nằm trong app.
+
+Nếu đã có sẵn file thu ở nơi khác:
+
+1. Thu theo [bảng thu âm](docs/danh-sach-thu-am-va-kiem-tra.xlsx), đặt tên đúng như cột "Tên file". Trang "Kiểm tra" và "Câu ghép" trong cùng file dành cho người bản xứ soát trước.
 2. Chép vào `public/audio/`, giữ nguyên thư mục con, ví dụ `public/audio/l01/xin-chao.mp3`. File `.m4a` cũng được.
 3. Chạy lệnh sau. Lệnh tự gắn file vào mọi câu dùng nó, báo file sai tên và số file còn thiếu. Thu tới đâu chạy tới đó được.
 
@@ -75,7 +86,9 @@ Danh sách tên file nằm ở `content/recordings.json`. Không có bản chậ
 2. Thêm một tập tương ứng vào `content/story.json`: chia các câu của bài thành 3 chặng, viết lời mở và lời kết.
 3. Nên thêm vài tình huống cho các câu mới vào `content/situations.json`. Trong `alsoFits`, ghi mọi câu khác cũng hợp tình huống đó.
 4. Thêm một đoạn nghe cho bài vào `content/overheard.json`. Muốn có thêm câu để ghép thì thêm khung vào `content/patterns.json`.
-5. Thêm tên file thu âm của các câu mới vào `content/recordings.json`.
-6. Chạy `npm run validate`. Script báo lỗi nếu có câu chưa nằm trong chặng nào.
+5. Thêm một tin nhắn thoại hoặc loa thông báo vào `content/messages.json`, và vài lượt hỏi đáp vào `content/replies.json`. Trong `wrong`, chỉ ghi câu không thể là câu trả lời.
+6. Muốn có thêm chuyện rẽ nhánh cho mục Tự xoay xở thì thêm vào `content/missions.json`, chỉ dùng mã câu đã có. Cuộc gọi tới thì thêm vào `content/calls.json`, cũng vậy.
+7. Thêm tên file thu âm của các câu mới vào `content/recordings.json`.
+8. Chạy `npm run validate`. Script báo lỗi nếu có câu chưa nằm trong chặng nào.
 
 Schema nằm ở `src/core/content/schema.ts`.

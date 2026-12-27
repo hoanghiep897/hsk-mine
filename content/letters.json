@@ -1,0 +1,862 @@
+[
+  {
+    "id": "i-u",
+    "letters": "i sau zh, ch, sh, r, z, c, s",
+    "match": "^(zh|ch|sh|r|z|c|s)i$",
+    "sound": "“ư”",
+    "how": "Không đọc “i”. Giữ nguyên lưỡi của phụ âm đầu rồi kêu “ư” thành tiếng.",
+    "examples": [
+      {
+        "hanzi": "吃",
+        "pinyin": "chī",
+        "sandhi": [],
+        "meaning": "ăn",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "四",
+        "pinyin": "sì",
+        "sandhi": [],
+        "meaning": "4",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "十",
+        "pinyin": "shí",
+        "sandhi": [],
+        "meaning": "10",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "u-uy",
+    "letters": "u sau j, q, x, y",
+    "match": "^[jqxy]u",
+    "sound": "“uy” đọc liền",
+    "how": "Chu môi như huýt sáo mà lưỡi vẫn đọc “i”. Hai chấm trên chữ ü được bỏ đi nên dễ nhầm với “u”.",
+    "examples": [
+      {
+        "hanzi": "去过",
+        "pinyin": "qùguo",
+        "sandhi": [],
+        "meaning": "từng đi rồi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "不远",
+        "pinyin": "bù yuǎn",
+        "sandhi": [],
+        "meaning": "không xa",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "我是越南人。",
+        "pinyin": "Wǒ shì Yuènán rén.",
+        "sandhi": [],
+        "meaning": "Tôi là người Việt Nam.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "q",
+    "letters": "q",
+    "match": "^q",
+    "sound": "“ch” bật hơi mạnh",
+    "how": "Không đọc “quờ”. Lưỡi đặt như khi nói “ch”, miệng hơi cười, rồi thổi hơi ra.",
+    "examples": [
+      {
+        "hanzi": "七",
+        "pinyin": "qī",
+        "sandhi": [],
+        "meaning": "7",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "前面",
+        "pinyin": "qiánmiàn",
+        "sandhi": [],
+        "meaning": "phía trước",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "一起",
+        "pinyin": "yīqǐ",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "cùng nhau",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "c",
+    "letters": "c",
+    "match": "^c(?!h)",
+    "sound": "“t” và “x” dính nhau, bật hơi",
+    "how": "Không đọc “cờ”. Đầu lưỡi chạm sau răng, rồi bật hơi thật mạnh.",
+    "examples": [
+      {
+        "hanzi": "草",
+        "pinyin": "cǎo",
+        "sandhi": [],
+        "meaning": "cỏ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "词",
+        "pinyin": "cí",
+        "sandhi": [],
+        "meaning": "từ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "z",
+    "letters": "z",
+    "match": "^z(?!h)",
+    "sound": "“t” và “x” dính nhau, nhẹ",
+    "how": "Không đọc “dờ”. Giống c nhưng không bật hơi.",
+    "examples": [
+      {
+        "hanzi": "早",
+        "pinyin": "zǎo",
+        "sandhi": [],
+        "meaning": "sớm",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "字",
+        "pinyin": "zì",
+        "sandhi": [],
+        "meaning": "chữ",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "走吧",
+        "pinyin": "zǒu ba",
+        "sandhi": [],
+        "meaning": "đi thôi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "zh",
+    "letters": "zh",
+    "match": "^zh",
+    "sound": "“tr” cong lưỡi",
+    "how": "Cong đầu lưỡi lên vòm miệng, không bật hơi.",
+    "examples": [
+      {
+        "hanzi": "找",
+        "pinyin": "zhǎo",
+        "sandhi": [],
+        "meaning": "tìm",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "这个",
+        "pinyin": "zhège",
+        "sandhi": [],
+        "meaning": "cái này",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "真好",
+        "pinyin": "zhēn hǎo",
+        "sandhi": [],
+        "meaning": "thật là tốt",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ch",
+    "letters": "ch",
+    "match": "^ch",
+    "sound": "“tr” cong lưỡi, bật hơi",
+    "how": "Khác “ch” tiếng Việt: lưỡi cong lên và có hơi thổi ra.",
+    "examples": [
+      {
+        "hanzi": "吃饭",
+        "pinyin": "chī fàn",
+        "sandhi": [],
+        "meaning": "ăn cơm",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "炒",
+        "pinyin": "chǎo",
+        "sandhi": [],
+        "meaning": "xào, rang",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "火车",
+        "pinyin": "huǒchē",
+        "sandhi": [],
+        "meaning": "tàu hỏa",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "x",
+    "letters": "x",
+    "match": "^x",
+    "sound": "“x” lưỡi bẹt",
+    "how": "Miệng hơi cười, đầu lưỡi để thấp sau răng dưới, hơi xì ra nhẹ.",
+    "examples": [
+      {
+        "hanzi": "西",
+        "pinyin": "xī",
+        "sandhi": [],
+        "meaning": "phía tây",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "现",
+        "pinyin": "xiàn",
+        "sandhi": [],
+        "meaning": "hiện ra",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "谢谢！",
+        "pinyin": "Xièxie!",
+        "sandhi": [],
+        "meaning": "Cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "j",
+    "letters": "j",
+    "match": "^j",
+    "sound": "“ch” nhẹ, không bật hơi",
+    "how": "Gần giống “ch” tiếng Việt. Miệng hơi cười.",
+    "examples": [
+      {
+        "hanzi": "鸡",
+        "pinyin": "jī",
+        "sandhi": [],
+        "meaning": "gà",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "见",
+        "pinyin": "jiàn",
+        "sandhi": [],
+        "meaning": "gặp",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "九",
+        "pinyin": "jiǔ",
+        "sandhi": [],
+        "meaning": "9",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "e",
+    "letters": "e đứng cuối",
+    "match": "^(zh|ch|sh|[bpmfdtnlgkhrzcs])e$",
+    "sound": "giữa “ơ” và “ưa”",
+    "how": "Không đọc “e” như trong “xe”.",
+    "examples": [
+      {
+        "hanzi": "这个",
+        "pinyin": "zhège",
+        "sandhi": [],
+        "meaning": "cái này",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "火车",
+        "pinyin": "huǒchē",
+        "sandhi": [],
+        "meaning": "tàu hỏa",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "到了",
+        "pinyin": "dào le",
+        "sandhi": [],
+        "meaning": "đến rồi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "en",
+    "letters": "en, eng",
+    "match": "^[^iuüy]*eng?$",
+    "sound": "“ân”, “âng”",
+    "how": "Không đọc “en”, “eng”.",
+    "examples": [
+      {
+        "hanzi": "很近",
+        "pinyin": "hěn jìn",
+        "sandhi": [],
+        "meaning": "rất gần",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "头疼",
+        "pinyin": "tóu téng",
+        "sandhi": [],
+        "meaning": "đau đầu",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "登机",
+        "pinyin": "dēngjī",
+        "sandhi": [],
+        "meaning": "lên máy bay",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "t",
+    "letters": "t",
+    "match": "^t",
+    "sound": "“th”",
+    "how": "Đọc “t” kiểu Việt thì người Trung nghe thành chữ d.",
+    "examples": [
+      {
+        "hanzi": "汤",
+        "pinyin": "tāng",
+        "sandhi": [],
+        "meaning": "canh",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "糖",
+        "pinyin": "táng",
+        "sandhi": [],
+        "meaning": "đường, kẹo",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "头疼",
+        "pinyin": "tóu téng",
+        "sandhi": [],
+        "meaning": "đau đầu",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "k",
+    "letters": "k",
+    "match": "^k",
+    "sound": "“c” bật hơi",
+    "how": "Chặn hơi như “c” rồi thổi mạnh ra. Không xát như “kh”.",
+    "examples": [
+      {
+        "hanzi": "我看看。",
+        "pinyin": "Wǒ kànkan.",
+        "sandhi": [],
+        "meaning": "Tôi xem một chút.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "不客气。",
+        "pinyin": "Bù kèqi.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Bú",
+            "rule": "bu-4"
+          }
+        ],
+        "meaning": "Không có gì.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "p",
+    "letters": "p",
+    "match": "^p",
+    "sound": "“p” bật hơi",
+    "how": "Để tay trước miệng, bạn phải thấy hơi thổi ra.",
+    "examples": [
+      {
+        "hanzi": "真漂亮",
+        "pinyin": "zhēn piàoliang",
+        "sandhi": [],
+        "meaning": "đẹp thật",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "便宜一点",
+        "pinyin": "piányi yīdiǎn",
+        "sandhi": [
+          {
+            "index": 2,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "rẻ hơn một chút",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "h",
+    "letters": "h",
+    "match": "^h",
+    "sound": "“kh” nhẹ",
+    "how": "Hơi xát ở cuống họng, mạnh hơn “h” tiếng Việt.",
+    "examples": [
+      {
+        "hanzi": "很近",
+        "pinyin": "hěn jìn",
+        "sandhi": [],
+        "meaning": "rất gần",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "火车",
+        "pinyin": "huǒchē",
+        "sandhi": [],
+        "meaning": "tàu hỏa",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "护照",
+        "pinyin": "hùzhào",
+        "sandhi": [],
+        "meaning": "hộ chiếu",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "bdg",
+    "letters": "b, d, g",
+    "match": "^[bdg]",
+    "sound": "“p”, “t”, “c”",
+    "how": "Không bật hơi và không rung cổ. Chữ d đọc như “t” tiếng Việt, chữ g như “c”.",
+    "examples": [
+      {
+        "hanzi": "八",
+        "pinyin": "bā",
+        "sandhi": [],
+        "meaning": "8",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "到了",
+        "pinyin": "dào le",
+        "sandhi": [],
+        "meaning": "đến rồi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "高铁",
+        "pinyin": "gāotiě",
+        "sandhi": [],
+        "meaning": "tàu cao tốc",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "sh",
+    "letters": "sh",
+    "match": "^sh",
+    "sound": "“s” cong lưỡi",
+    "how": "Như “s” khi đọc phân biệt với “x”.",
+    "examples": [
+      {
+        "hanzi": "山",
+        "pinyin": "shān",
+        "sandhi": [],
+        "meaning": "núi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "是",
+        "pinyin": "shì",
+        "sandhi": [],
+        "meaning": "là",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "r",
+    "letters": "r",
+    "match": "^r",
+    "sound": "“r” cong lưỡi, không rung",
+    "how": "Lưỡi cong như sh nhưng cổ họng rung. Không rung đầu lưỡi.",
+    "examples": [
+      {
+        "hanzi": "我是越南人。",
+        "pinyin": "Wǒ shì Yuènán rén.",
+        "sandhi": [],
+        "meaning": "Tôi là người Việt Nam.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "没有人，请坐。",
+        "pinyin": "Méiyǒu rén, qǐng zuò.",
+        "sandhi": [],
+        "meaning": "Không có ai, mời ngồi.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "iu",
+    "letters": "iu",
+    "match": "iu$",
+    "sound": "“i” rồi “âu”",
+    "how": "Đọc thật nhanh cho liền thành một tiếng.",
+    "examples": [
+      {
+        "hanzi": "六",
+        "pinyin": "liù",
+        "sandhi": [],
+        "meaning": "6",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "九",
+        "pinyin": "jiǔ",
+        "sandhi": [],
+        "meaning": "9",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ui",
+    "letters": "ui",
+    "match": "ui$",
+    "sound": "“uây”",
+    "how": "Không đọc “ui” như trong “vui”.",
+    "examples": [
+      {
+        "hanzi": "对吗",
+        "pinyin": "duì ma",
+        "sandhi": [],
+        "meaning": "đúng không",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ei",
+    "letters": "ei",
+    "match": "ei$",
+    "sound": "“ây”",
+    "how": null,
+    "examples": [
+      {
+        "hanzi": "飞机",
+        "pinyin": "fēijī",
+        "sandhi": [],
+        "meaning": "máy bay",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "一杯",
+        "pinyin": "yī bēi",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "yì",
+            "rule": "yi-123"
+          }
+        ],
+        "meaning": "một ly",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ou",
+    "letters": "ou",
+    "match": "ou$",
+    "sound": "“âu”",
+    "how": null,
+    "examples": [
+      {
+        "hanzi": "走吧",
+        "pinyin": "zǒu ba",
+        "sandhi": [],
+        "meaning": "đi thôi",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "二楼",
+        "pinyin": "èr lóu",
+        "sandhi": [],
+        "meaning": "tầng hai",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "头疼",
+        "pinyin": "tóu téng",
+        "sandhi": [],
+        "meaning": "đau đầu",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ong",
+    "letters": "ong",
+    "match": "ong$",
+    "sound": "“ung”",
+    "how": null,
+    "examples": [
+      {
+        "hanzi": "公司",
+        "pinyin": "gōngsī",
+        "sandhi": [],
+        "meaning": "công ty",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "工作",
+        "pinyin": "gōngzuò",
+        "sandhi": [],
+        "meaning": "công việc, làm việc",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "ian",
+    "letters": "ian, yan",
+    "match": "(ian|^yan)$",
+    "sound": "“iên”",
+    "how": "Có chữ a nhưng nghe ra “iên”.",
+    "examples": [
+      {
+        "hanzi": "见",
+        "pinyin": "jiàn",
+        "sandhi": [],
+        "meaning": "gặp",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "前面",
+        "pinyin": "qiánmiàn",
+        "sandhi": [],
+        "meaning": "phía trước",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      },
+      {
+        "hanzi": "现",
+        "pinyin": "xiàn",
+        "sandhi": [],
+        "meaning": "hiện ra",
+        "audio": {
+          "normal": null,
+          "slow": null
+        }
+      }
+    ]
+  }
+]

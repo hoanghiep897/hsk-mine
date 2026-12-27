@@ -1,0 +1,2383 @@
+[
+  {
+    "id": "nguoi-la-tren-tau",
+    "title": "Người lạ trên tàu",
+    "place": "tau",
+    "partner": "khach",
+    "name": "Cô khách",
+    "goal": "Có người muốn ngồi cạnh bạn. Chuyện đi tới đâu là tùy bạn.",
+    "steps": [
+      {
+        "id": "hoi-cho",
+        "note": null,
+        "them": "l02-d1",
+        "choices": [
+          {
+            "want": "Mời cô ấy ngồi",
+            "say": "l02-d4",
+            "to": "biet-tieng-trung"
+          },
+          {
+            "want": "Nhờ cô ấy nói lại",
+            "say": "l02-noi-lai",
+            "to": "hoi-lai"
+          }
+        ]
+      },
+      {
+        "id": "hoi-lai",
+        "note": null,
+        "them": "l02-d3",
+        "choices": [
+          {
+            "want": "Mời cô ấy ngồi",
+            "say": "l02-d4",
+            "to": "biet-tieng-trung"
+          },
+          {
+            "want": "Nói là bạn nghe không hiểu",
+            "say": "l02-nghe-khong-hieu",
+            "to": "cu-chi"
+          }
+        ]
+      },
+      {
+        "id": "biet-tieng-trung",
+        "note": null,
+        "them": "l02-d5",
+        "choices": [
+          {
+            "want": "Biết một chút, nhờ cô ấy nói chậm",
+            "say": "l02-d6",
+            "to": "hoi-ten"
+          },
+          {
+            "want": "Nói là bạn không biết nói",
+            "say": "l02-khong-biet-tieng-trung",
+            "to": "noi-doi"
+          }
+        ]
+      },
+      {
+        "id": "hoi-ten",
+        "note": null,
+        "them": "l01-ban-ten-gi",
+        "choices": [
+          {
+            "want": "Nói tên mình",
+            "say": "l01-toi-ten-la",
+            "to": "lam-quen"
+          },
+          {
+            "want": "Nhờ cô ấy nói lại",
+            "say": "l02-noi-lai",
+            "to": "hoi-ten"
+          }
+        ]
+      },
+      {
+        "id": "lam-quen",
+        "note": null,
+        "them": "l01-rat-vui-duoc-gap",
+        "choices": [
+          {
+            "want": "Nói là bạn cũng vui",
+            "say": "l01-d4",
+            "to": "ban-moi"
+          },
+          {
+            "want": "Tới ga rồi, chào tạm biệt",
+            "say": "l01-tam-biet",
+            "to": "xuong-ga"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "ban-moi",
+        "them": null,
+        "title": "Có bạn đồng hành",
+        "text": "Hai người nói chuyện tới tận ga cuối.",
+        "isGood": true
+      },
+      {
+        "id": "xuong-ga",
+        "them": null,
+        "title": "Hẹn dịp khác",
+        "text": "Cửa tàu mở. Cô ấy vẫy tay chào bạn qua ô kính.",
+        "isGood": true
+      },
+      {
+        "id": "noi-doi",
+        "them": null,
+        "title": "Nói không biết bằng tiếng Trung",
+        "text": "Cô ấy bật cười: câu vừa rồi bạn nói bằng tiếng Trung mà!",
+        "isGood": true
+      },
+      {
+        "id": "cu-chi",
+        "them": null,
+        "title": "Nói bằng tay",
+        "text": "Cô ấy chỉ vào ghế trống, bạn gật đầu. Thế là hiểu nhau.",
+        "isGood": true
+      }
+    ]
+  },
+  {
+    "id": "hen-cuoi-tuan",
+    "title": "Mai gặp mấy giờ?",
+    "place": "quang-truong",
+    "partner": "lan",
+    "name": "Tiểu Lan",
+    "goal": "Tiểu Lan rủ bạn đi chơi. Chốt một giờ hợp với bạn.",
+    "steps": [
+      {
+        "id": "ru",
+        "note": null,
+        "them": "l03-d3",
+        "choices": [
+          {
+            "want": "Có, hỏi mấy giờ gặp",
+            "say": "l03-d4",
+            "to": "chon-gio"
+          },
+          {
+            "want": "Nhờ Lan chờ để xem lịch",
+            "say": "l02-cho-mot-chut",
+            "to": "xem-lich"
+          }
+        ]
+      },
+      {
+        "id": "xem-lich",
+        "note": "Bạn mở lịch trên điện thoại. Ngày mai vẫn trống.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Có, hỏi mấy giờ gặp",
+            "say": "l03-d4",
+            "to": "chon-gio"
+          },
+          {
+            "want": "Xin lỗi, mai bạn bận",
+            "say": "l02-xin-loi",
+            "to": "ban-roi"
+          }
+        ]
+      },
+      {
+        "id": "chon-gio",
+        "note": null,
+        "them": "l03-d5",
+        "choices": [
+          {
+            "want": "Đồng ý chín giờ",
+            "say": "l03-d6",
+            "to": "chin-gio"
+          },
+          {
+            "want": "Rủ sớm hơn: tám giờ",
+            "say": "l03-gap-luc-tam-gio",
+            "to": "tam-gio"
+          },
+          {
+            "want": "Rủ muộn hơn: mười giờ",
+            "say": "nl03-3",
+            "to": "muoi-gio"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "chin-gio",
+        "them": "l03-d7",
+        "title": "Hẹn chín giờ",
+        "text": "Đúng giờ Lan muốn. Lan vui ra mặt.",
+        "isGood": true
+      },
+      {
+        "id": "tam-gio",
+        "them": "nl03-4",
+        "title": "Dậy sớm nhé",
+        "text": "Lan đồng ý. Nhớ đặt báo thức!",
+        "isGood": true
+      },
+      {
+        "id": "muoi-gio",
+        "them": "nl03-4",
+        "title": "Được ngủ thêm một giờ",
+        "text": "Lan cười: hóa ra Lan cũng muốn ngủ thêm.",
+        "isGood": true
+      },
+      {
+        "id": "ban-roi",
+        "them": "l02-khong-sao",
+        "title": "Để hôm khác",
+        "text": "Lan bảo không sao, nhưng trông hơi buồn.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "bua-toi",
+    "title": "Bữa tối ở quán quen",
+    "place": "quan-an",
+    "partner": "phuc-vu",
+    "name": "Cô phục vụ",
+    "goal": "Bạn đi ăn cùng một người bạn. Gọi món rồi trả tiền.",
+    "steps": [
+      {
+        "id": "may-nguoi",
+        "note": null,
+        "them": "l04-d1",
+        "choices": [
+          {
+            "want": "Hai người, xin thực đơn",
+            "say": "l04-d2",
+            "to": "goi-mon"
+          },
+          {
+            "want": "Nhờ cô ấy nói chậm",
+            "say": "l02-noi-cham",
+            "to": "may-nguoi"
+          }
+        ]
+      },
+      {
+        "id": "goi-mon",
+        "note": null,
+        "them": "l04-d3",
+        "choices": [
+          {
+            "want": "Gọi một phần cơm rang",
+            "say": "l04-com-rang",
+            "to": "do-uong"
+          },
+          {
+            "want": "Chỉ vào ảnh, gọi hai phần không cay",
+            "say": "l04-d4",
+            "to": "do-uong"
+          },
+          {
+            "want": "Dặn là bạn không ăn thịt lợn",
+            "say": "l04-khong-an-thit-lon",
+            "to": "dan-truoc"
+          }
+        ]
+      },
+      {
+        "id": "dan-truoc",
+        "note": "Cô ấy gật đầu, lật thực đơn và chỉ vào những món không có thịt lợn.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Gọi một phần cơm rang",
+            "say": "l04-com-rang",
+            "to": "do-uong"
+          },
+          {
+            "want": "Gọi món cô ấy chỉ",
+            "say": "l04-mon-nay",
+            "to": "do-uong"
+          }
+        ]
+      },
+      {
+        "id": "do-uong",
+        "note": null,
+        "them": "l04-d5",
+        "choices": [
+          {
+            "want": "Hai chai nước",
+            "say": "l04-d6",
+            "to": "an-thu"
+          },
+          {
+            "want": "Một chai nước thôi",
+            "say": "l04-chai-nuoc",
+            "to": "an-thu"
+          }
+        ]
+      },
+      {
+        "id": "an-thu",
+        "note": "Món ra rất nhanh. Bạn ăn hết sạch.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Khen ngon",
+            "say": "l04-rat-ngon",
+            "to": "duoc-khen"
+          },
+          {
+            "want": "Gọi tính tiền",
+            "say": "l04-tinh-tien",
+            "to": "tinh-tien"
+          }
+        ]
+      },
+      {
+        "id": "duoc-khen",
+        "note": null,
+        "them": "l02-cam-on",
+        "choices": [
+          {
+            "want": "Gọi thêm một phần cơm rang",
+            "say": "l04-com-rang",
+            "to": "them-phan"
+          },
+          {
+            "want": "Gọi tính tiền",
+            "say": "l04-tinh-tien",
+            "to": "tinh-tien"
+          }
+        ]
+      },
+      {
+        "id": "tinh-tien",
+        "note": null,
+        "them": "l03-tong-cong",
+        "choices": [
+          {
+            "want": "Hỏi quẹt thẻ được không",
+            "say": "l04-quet-the",
+            "to": "quet-the"
+          },
+          {
+            "want": "Trả tiền mặt và cảm ơn",
+            "say": "l02-cam-on",
+            "to": "tien-mat"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "them-phan",
+        "them": null,
+        "title": "Ăn thêm phần nữa",
+        "text": "Đầu bếp nghe bạn khen nên cho thêm trứng. Bữa này no tới sáng.",
+        "isGood": true
+      },
+      {
+        "id": "quet-the",
+        "them": null,
+        "title": "Quẹt thẻ là xong",
+        "text": "Cô ấy mang máy tới tận bàn.",
+        "isGood": true
+      },
+      {
+        "id": "tien-mat",
+        "them": null,
+        "title": "Trả tiền mặt",
+        "text": "Bạn đặt tờ một trăm tệ lên bàn. Vừa đủ.",
+        "isGood": true
+      }
+    ]
+  },
+  {
+    "id": "mac-ca",
+    "title": "Mặc cả tới cùng",
+    "place": "cho-dem",
+    "partner": "nguoi-ban",
+    "name": "Người bán",
+    "goal": "Bạn thích một chiếc túi vải. Mua được giá bao nhiêu là do bạn.",
+    "steps": [
+      {
+        "id": "chao",
+        "note": null,
+        "them": "l05-d1",
+        "choices": [
+          {
+            "want": "Nói là bạn chỉ xem thôi",
+            "say": "l05-xem-thoi",
+            "to": "cam-tui"
+          },
+          {
+            "want": "Hỏi giá chiếc túi",
+            "say": "l05-cai-nay-bao-nhieu",
+            "to": "gia-dau"
+          }
+        ]
+      },
+      {
+        "id": "cam-tui",
+        "note": "Bạn cầm chiếc túi lên. Đẹp, nhưng hơi nhỏ.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi có cái to hơn không",
+            "say": "l05-to-hon",
+            "to": "tui-to"
+          },
+          {
+            "want": "Hỏi giá luôn",
+            "say": "l05-cai-nay-bao-nhieu",
+            "to": "gia-dau"
+          }
+        ]
+      },
+      {
+        "id": "tui-to",
+        "note": "Người bán lấy từ dưới sạp ra một chiếc to hơn.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Xin đeo thử",
+            "say": "l05-thu-mot-chut",
+            "to": "deo-thu"
+          },
+          {
+            "want": "Hỏi giá",
+            "say": "l05-cai-nay-bao-nhieu",
+            "to": "gia-dau"
+          }
+        ]
+      },
+      {
+        "id": "deo-thu",
+        "note": "Bạn đeo thử rồi soi gương.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi giá",
+            "say": "l05-cai-nay-bao-nhieu",
+            "to": "gia-dau"
+          },
+          {
+            "want": "Không hợp, không lấy nữa",
+            "say": "l05-khong-lay",
+            "to": "ve-khong"
+          }
+        ]
+      },
+      {
+        "id": "gia-dau",
+        "note": null,
+        "them": "l05-d3",
+        "choices": [
+          {
+            "want": "Chê đắt, xin rẻ hơn",
+            "say": "l05-d4",
+            "to": "bot-lan-mot"
+          },
+          {
+            "want": "Mua luôn hai cái",
+            "say": "l05-mua-hai-cai",
+            "to": "mua-voi"
+          },
+          {
+            "want": "Không lấy, quay đi",
+            "say": "l05-khong-lay",
+            "to": "goi-lai"
+          }
+        ]
+      },
+      {
+        "id": "bot-lan-mot",
+        "note": null,
+        "them": "l05-d5",
+        "choices": [
+          {
+            "want": "Trả sáu mươi tệ",
+            "say": "l05-d6",
+            "to": "sau-muoi"
+          },
+          {
+            "want": "Được, lấy hai cái",
+            "say": "nl05-5",
+            "to": "bay-muoi"
+          },
+          {
+            "want": "Không lấy, quay đi",
+            "say": "l05-khong-lay",
+            "to": "goi-lai"
+          }
+        ]
+      },
+      {
+        "id": "goi-lai",
+        "note": "Bạn vừa đi được ba bước thì nghe tiếng gọi với theo.",
+        "them": "nl05-4",
+        "choices": [
+          {
+            "want": "Được, lấy hai cái",
+            "say": "nl05-5",
+            "to": "quay-lung"
+          },
+          {
+            "want": "Vẫn không lấy",
+            "say": "l05-khong-lay",
+            "to": "ve-khong"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "sau-muoi",
+        "them": "l05-d7",
+        "title": "Mặc cả giỏi",
+        "text": "Từ tám mươi xuống sáu mươi tệ.",
+        "isGood": true
+      },
+      {
+        "id": "quay-lung",
+        "them": null,
+        "title": "Quay lưng đúng lúc",
+        "text": "Chưa trả giá câu nào mà mỗi cái chỉ còn sáu mươi tệ.",
+        "isGood": true
+      },
+      {
+        "id": "bay-muoi",
+        "them": null,
+        "title": "Hai cái, mỗi cái bảy mươi",
+        "text": "Bớt được mười tệ mỗi cái. Trả giá thêm một câu nữa thì còn rẻ hơn.",
+        "isGood": true
+      },
+      {
+        "id": "mua-voi",
+        "them": null,
+        "title": "Mua hơi vội",
+        "text": "Hai cái, mỗi cái tám mươi tệ. Người bán cười rất tươi. Lần sau nhớ trả giá!",
+        "isGood": false
+      },
+      {
+        "id": "ve-khong",
+        "them": null,
+        "title": "Về tay không",
+        "text": "Ví còn nguyên. Tối mai chợ vẫn mở.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "lac-duong",
+    "title": "Lạc đường",
+    "place": "pho",
+    "partner": "khach",
+    "name": "Người đi đường",
+    "goal": "Phố lạ, điện thoại sắp hết pin. Hỏi đường để về được ga.",
+    "steps": [
+      {
+        "id": "gap-nguoi",
+        "note": "Có một người đi ngang qua. Bạn bước tới.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Nói là bạn bị lạc",
+            "say": "l06-lac-duong",
+            "to": "di-dau"
+          },
+          {
+            "want": "Hỏi ga tàu điện ngầm ở đâu",
+            "say": "l06-tau-dien-ngam",
+            "to": "chi-duong"
+          }
+        ]
+      },
+      {
+        "id": "di-dau",
+        "note": null,
+        "them": "l06-d1",
+        "choices": [
+          {
+            "want": "Hỏi ga tàu điện ngầm ở đâu",
+            "say": "l06-tau-dien-ngam",
+            "to": "chi-duong"
+          },
+          {
+            "want": "Đưa địa chỉ, nhờ dẫn tới",
+            "say": "l06-dua-toi-den",
+            "to": "dan-di"
+          }
+        ]
+      },
+      {
+        "id": "chi-duong",
+        "note": null,
+        "them": "nl06-2",
+        "choices": [
+          {
+            "want": "Hỏi có xa không",
+            "say": "l06-xa-khong",
+            "to": "khong-xa"
+          },
+          {
+            "want": "Nhờ nói lại",
+            "say": "l02-noi-lai",
+            "to": "chi-duong"
+          },
+          {
+            "want": "Cảm ơn rồi đi",
+            "say": "l02-cam-on",
+            "to": "tu-tim"
+          }
+        ]
+      },
+      {
+        "id": "khong-xa",
+        "note": null,
+        "them": "nl06-4",
+        "choices": [
+          {
+            "want": "Cảm ơn rồi đi",
+            "say": "l02-cam-on",
+            "to": "hai-phut"
+          },
+          {
+            "want": "Nhờ nói chậm",
+            "say": "l02-noi-cham",
+            "to": "khong-xa"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "hai-phut",
+        "them": null,
+        "title": "Hai phút là tới",
+        "text": "Đi thẳng, rẽ trái, biển ga hiện ra ngay trước mặt.",
+        "isGood": true
+      },
+      {
+        "id": "tu-tim",
+        "them": null,
+        "title": "Tới được ga, hơi hồi hộp",
+        "text": "Bạn chưa hỏi xa hay gần nên vừa đi vừa lo. May mà ga ở ngay chỗ rẽ.",
+        "isGood": true
+      },
+      {
+        "id": "dan-di",
+        "them": null,
+        "title": "Có người dẫn đường",
+        "text": "Người ấy xem địa chỉ rồi dẫn bạn tới tận nơi.",
+        "isGood": true
+      }
+    ]
+  },
+  {
+    "id": "chuyen-taxi",
+    "title": "Chuyến taxi",
+    "place": "pho",
+    "partner": "tai-xe",
+    "name": "Bác tài",
+    "goal": "Đi tới nơi mà không bị tính đắt.",
+    "steps": [
+      {
+        "id": "di-dau",
+        "note": null,
+        "them": "l06-d1",
+        "choices": [
+          {
+            "want": "Đưa địa chỉ cho bác tài",
+            "say": "l06-dua-toi-den",
+            "to": "len-xe"
+          },
+          {
+            "want": "Hỏi giá đi sân bay",
+            "say": "l06-di-san-bay",
+            "to": "bao-gia"
+          }
+        ]
+      },
+      {
+        "id": "bao-gia",
+        "note": null,
+        "them": "l03-tong-cong",
+        "choices": [
+          {
+            "want": "Đòi bật đồng hồ",
+            "say": "l06-bat-dong-ho",
+            "to": "toi-noi"
+          },
+          {
+            "want": "Không đi nữa",
+            "say": "l05-khong-lay",
+            "to": "xuong-xe"
+          }
+        ]
+      },
+      {
+        "id": "len-xe",
+        "note": null,
+        "them": "l06-d3",
+        "choices": [
+          {
+            "want": "Hỏi có xa không",
+            "say": "l06-xa-khong",
+            "to": "khong-xa"
+          },
+          {
+            "want": "Nhờ bật đồng hồ",
+            "say": "l06-bat-dong-ho",
+            "to": "toi-noi"
+          }
+        ]
+      },
+      {
+        "id": "khong-xa",
+        "note": null,
+        "them": "l06-d5",
+        "choices": [
+          {
+            "want": "Được, nhờ bật đồng hồ",
+            "say": "l06-d6",
+            "to": "toi-noi"
+          },
+          {
+            "want": "Đổi ý, xin xuống ở đây",
+            "say": "l06-dung-o-day",
+            "to": "xuong-xe"
+          }
+        ]
+      },
+      {
+        "id": "toi-noi",
+        "note": "Đồng hồ nhảy đều. Xe chạy qua hai cây cầu.",
+        "them": "l06-d7",
+        "choices": [
+          {
+            "want": "Đưa tiền rồi chào",
+            "say": "l06-d8",
+            "to": "dung-gia"
+          },
+          {
+            "want": "Hỏi quẹt thẻ được không",
+            "say": "l04-quet-the",
+            "to": "quet-the"
+          },
+          {
+            "want": "Nhờ nói lại giá",
+            "say": "l02-noi-lai",
+            "to": "toi-noi"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "dung-gia",
+        "them": null,
+        "title": "Tới nơi, đúng giá",
+        "text": "Ba mươi lăm tệ, đúng như đồng hồ.",
+        "isGood": true
+      },
+      {
+        "id": "quet-the",
+        "them": null,
+        "title": "Tới nơi, quẹt thẻ",
+        "text": "Bác tài lấy máy quẹt thẻ trong hộc xe ra.",
+        "isGood": true
+      },
+      {
+        "id": "xuong-xe",
+        "them": null,
+        "title": "Đi bộ vậy",
+        "text": "Trời mát, bạn vừa đi vừa ngắm phố. Tới muộn một chút.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "gap-quan-ly-vuong",
+    "title": "Hẹn được quản lý Vương",
+    "place": "hoi-cho",
+    "partner": "vuong",
+    "name": "Quản lý Vương",
+    "goal": "Làm quen ở hội chợ, rồi chốt một cuộc hẹn đủ giờ và đủ chỗ.",
+    "steps": [
+      {
+        "id": "danh-thiep",
+        "note": null,
+        "them": "l07-d1",
+        "choices": [
+          {
+            "want": "Chào lại, nói họ của bạn",
+            "say": "l07-d2",
+            "to": "nghe-gi"
+          },
+          {
+            "want": "Đưa danh thiếp của bạn",
+            "say": "l07-danh-thiep",
+            "to": "nghe-gi"
+          }
+        ]
+      },
+      {
+        "id": "nghe-gi",
+        "note": null,
+        "them": "l07-d3",
+        "choices": [
+          {
+            "want": "Nói chức vụ và công ty",
+            "say": "l07-d4",
+            "to": "thoi-gian"
+          },
+          {
+            "want": "Chỉ nói bạn là quản lý kinh doanh",
+            "say": "l07-quan-ly-kinh-doanh",
+            "to": "thoi-gian"
+          }
+        ]
+      },
+      {
+        "id": "thoi-gian",
+        "note": null,
+        "them": "l07-d5",
+        "choices": [
+          {
+            "want": "Có, hỏi ba giờ chiều tiện không",
+            "say": "l07-d6",
+            "to": "cho-gap"
+          },
+          {
+            "want": "Có, hỏi mấy giờ gặp",
+            "say": "l03-d4",
+            "to": "ong-chon-gio"
+          }
+        ]
+      },
+      {
+        "id": "ong-chon-gio",
+        "note": null,
+        "them": "nl07-4",
+        "choices": [
+          {
+            "want": "Hỏi lại cho chắc: ba giờ chiều nhé",
+            "say": "l07-ba-gio-chieu",
+            "to": "cho-gap"
+          },
+          {
+            "want": "Hứa sẽ đến đúng giờ",
+            "say": "l07-den-dung-gio",
+            "to": "quen-cho"
+          }
+        ]
+      },
+      {
+        "id": "cho-gap",
+        "note": null,
+        "them": "l07-d7",
+        "choices": [
+          {
+            "want": "Đồng ý, hẹn mai gặp",
+            "say": "l07-d8",
+            "to": "chot-hen"
+          },
+          {
+            "want": "Báo trước bạn sẽ muộn mười phút",
+            "say": "l07-den-muon",
+            "to": "bao-truoc"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "chot-hen",
+        "them": null,
+        "title": "Chốt hẹn",
+        "text": "Ba giờ chiều mai, ở công ty ông Vương. Đủ giờ, đủ chỗ.",
+        "isGood": true
+      },
+      {
+        "id": "bao-truoc",
+        "them": null,
+        "title": "Muộn nhưng biết báo",
+        "text": "Ông Vương gật đầu: báo trước thì không sao.",
+        "isGood": true
+      },
+      {
+        "id": "quen-cho",
+        "them": null,
+        "title": "Quên hỏi chỗ gặp",
+        "text": "Ông Vương đi rồi bạn mới nhớ: ba giờ, nhưng ở đâu? May là còn danh thiếp.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "dem-o-khach-san",
+    "title": "Đêm nóng ở khách sạn",
+    "place": "khach-san",
+    "partner": "le-tan",
+    "name": "Cô lễ tân",
+    "goal": "Nhận phòng, rồi xoay xở khi phòng có chuyện.",
+    "steps": [
+      {
+        "id": "dat-truoc",
+        "note": null,
+        "them": "l09-d1",
+        "choices": [
+          {
+            "want": "Có, bạn đã đặt phòng",
+            "say": "l09-d2",
+            "to": "ho-chieu"
+          },
+          {
+            "want": "Nói bạn muốn nhận phòng",
+            "say": "l09-nhan-phong",
+            "to": "ho-chieu"
+          }
+        ]
+      },
+      {
+        "id": "ho-chieu",
+        "note": null,
+        "them": "l09-d3",
+        "choices": [
+          {
+            "want": "Đưa hộ chiếu",
+            "say": "l09-d4",
+            "to": "may-dem"
+          },
+          {
+            "want": "Nhờ cô ấy chờ một chút",
+            "say": "l02-cho-mot-chut",
+            "to": "tim-ho-chieu"
+          }
+        ]
+      },
+      {
+        "id": "tim-ho-chieu",
+        "note": "Bạn lục túi ba lần. Hộ chiếu nằm ngay trong túi áo.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Đưa hộ chiếu",
+            "say": "l09-d4",
+            "to": "may-dem"
+          }
+        ]
+      },
+      {
+        "id": "may-dem",
+        "note": null,
+        "them": "l09-d5",
+        "choices": [
+          {
+            "want": "Hai đêm, hỏi luôn bữa sáng",
+            "say": "l09-d6",
+            "to": "bua-sang"
+          },
+          {
+            "want": "Nói bạn ở hai đêm",
+            "say": "l09-o-hai-dem",
+            "to": "phong-nong"
+          }
+        ]
+      },
+      {
+        "id": "bua-sang",
+        "note": null,
+        "them": "l09-d7",
+        "choices": [
+          {
+            "want": "Cảm ơn rồi lên phòng",
+            "say": "l09-d8",
+            "to": "phong-nong"
+          }
+        ]
+      },
+      {
+        "id": "phong-nong",
+        "note": "Phòng nóng hầm hập, điều hòa không chạy. Bạn quay xuống quầy.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Báo điều hòa hỏng",
+            "say": "l09-dieu-hoa-hong",
+            "to": "so-phong"
+          },
+          {
+            "want": "Hỏi đổi phòng khác",
+            "say": "l09-doi-phong",
+            "to": "phong-moi"
+          },
+          {
+            "want": "Ngại quá, chỉ hỏi mật khẩu Wi-Fi",
+            "say": "l09-mat-khau-mang",
+            "to": "do-mo-hoi"
+          }
+        ]
+      },
+      {
+        "id": "so-phong",
+        "note": null,
+        "them": "nl09-2",
+        "choices": [
+          {
+            "want": "Nói số tám, hỏi đổi phòng",
+            "say": "nl09-3",
+            "to": "phong-moi"
+          },
+          {
+            "want": "Bực quá, đòi trả phòng",
+            "say": "l09-tra-phong",
+            "to": "bo-di"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "phong-moi",
+        "them": "nl09-4",
+        "title": "Phòng mới mát lạnh",
+        "text": "Phòng mới ở tầng cao hơn, nhìn ra cả thành phố.",
+        "isGood": true
+      },
+      {
+        "id": "do-mo-hoi",
+        "them": null,
+        "title": "Có mạng, không có gió",
+        "text": "Wi-Fi rất nhanh, còn bạn thì đổ mồ hôi cả đêm. Lần sau cứ nói ra nhé!",
+        "isGood": false
+      },
+      {
+        "id": "bo-di",
+        "them": null,
+        "title": "Ra đường lúc nửa đêm",
+        "text": "Bạn kéo vali đi tìm khách sạn khác. Hỏi đổi phòng thì đỡ mệt hơn.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "mua-thuoc",
+    "title": "Mua đúng thuốc",
+    "place": "hieu-thuoc",
+    "partner": "duoc-si",
+    "name": "Dược sĩ",
+    "goal": "Nói rõ bạn đau ở đâu, và nhớ hỏi cách uống.",
+    "steps": [
+      {
+        "id": "kho-chiu",
+        "note": null,
+        "them": "l10-d1",
+        "choices": [
+          {
+            "want": "Nói bạn đau bụng",
+            "say": "l10-dau-bung",
+            "to": "co-sot"
+          },
+          {
+            "want": "Nói bạn bị cảm",
+            "say": "l10-bi-cam",
+            "to": "co-sot"
+          },
+          {
+            "want": "Nói bạn đau đầu",
+            "say": "l10-dau-dau",
+            "to": "co-sot"
+          }
+        ]
+      },
+      {
+        "id": "co-sot",
+        "note": null,
+        "them": "l10-d3",
+        "choices": [
+          {
+            "want": "Hơi sốt",
+            "say": "l10-hoi-sot",
+            "to": "lay-thuoc"
+          },
+          {
+            "want": "Không sốt, hơi đau đầu",
+            "say": "l10-d4",
+            "to": "lay-thuoc"
+          }
+        ]
+      },
+      {
+        "id": "lay-thuoc",
+        "note": null,
+        "them": "l10-d5",
+        "choices": [
+          {
+            "want": "Hỏi ngày uống mấy lần",
+            "say": "l10-ngay-may-lan",
+            "to": "cach-uong"
+          },
+          {
+            "want": "Báo bạn dị ứng đậu phộng",
+            "say": "l10-di-ung",
+            "to": "xem-vo-hop"
+          },
+          {
+            "want": "Cảm ơn rồi về",
+            "say": "l02-cam-on",
+            "to": "quen-hoi"
+          }
+        ]
+      },
+      {
+        "id": "xem-vo-hop",
+        "note": "Dược sĩ xem kỹ vỏ hộp rồi gật đầu: thuốc này không có đậu phộng.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi ngày uống mấy lần",
+            "say": "l10-ngay-may-lan",
+            "to": "cach-uong"
+          },
+          {
+            "want": "Cảm ơn rồi về",
+            "say": "l02-cam-on",
+            "to": "quen-hoi"
+          }
+        ]
+      },
+      {
+        "id": "cach-uong",
+        "note": null,
+        "them": "l10-d7",
+        "choices": [
+          {
+            "want": "Cảm ơn rồi về",
+            "say": "l10-d8",
+            "to": "do-nhieu"
+          },
+          {
+            "want": "Nhờ nói lại",
+            "say": "l02-noi-lai",
+            "to": "cach-uong"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "do-nhieu",
+        "them": null,
+        "title": "Uống đúng, mau khỏe",
+        "text": "Ngày ba lần, sau khi ăn. Vài hôm sau bạn khỏe hẳn.",
+        "isGood": true
+      },
+      {
+        "id": "quen-hoi",
+        "them": null,
+        "title": "Quên hỏi cách uống",
+        "text": "Về tới phòng mới nhớ: ngày uống mấy lần? Bạn đành quay lại hiệu thuốc.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "ra-san-bay",
+    "title": "Kịp chuyến bay",
+    "place": "san-bay",
+    "partner": "nhan-vien",
+    "name": "Cô nhân viên",
+    "goal": "Làm thủ tục và tìm ra đúng cửa lên máy bay.",
+    "steps": [
+      {
+        "id": "ho-chieu",
+        "note": null,
+        "them": "l12-d1",
+        "choices": [
+          {
+            "want": "Đưa hộ chiếu, gửi một kiện hành lý",
+            "say": "l12-d2",
+            "to": "cho-ngoi"
+          },
+          {
+            "want": "Hoảng quá: không thấy hộ chiếu đâu",
+            "say": "l12-mat-ho-chieu",
+            "to": "tren-tay"
+          }
+        ]
+      },
+      {
+        "id": "tren-tay",
+        "note": "Cô ấy mỉm cười, chỉ vào tay bạn. Hộ chiếu đang ở đó.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Đưa hộ chiếu",
+            "say": "l09-ho-chieu",
+            "to": "cho-ngoi"
+          },
+          {
+            "want": "Xin lỗi cô ấy",
+            "say": "l02-xin-loi",
+            "to": "cho-ngoi"
+          }
+        ]
+      },
+      {
+        "id": "cho-ngoi",
+        "note": null,
+        "them": "l12-d3",
+        "choices": [
+          {
+            "want": "Có, hỏi luôn cửa số mấy",
+            "say": "l12-d4",
+            "to": "cua-so-tam"
+          },
+          {
+            "want": "Không cần, cảm ơn",
+            "say": "l05-khong-lay",
+            "to": "the-len-may-bay"
+          }
+        ]
+      },
+      {
+        "id": "the-len-may-bay",
+        "note": "Cô ấy đưa thẻ lên máy bay. Chữ in mờ quá, bạn không đọc được số cửa.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi cửa lên máy bay số mấy",
+            "say": "l12-cua-so-may",
+            "to": "cua-so-tam"
+          },
+          {
+            "want": "Cảm ơn rồi đi",
+            "say": "l02-cam-on",
+            "to": "chay-vong"
+          }
+        ]
+      },
+      {
+        "id": "cua-so-tam",
+        "note": null,
+        "them": "l12-d5",
+        "choices": [
+          {
+            "want": "Hỏi chuyến bay có trễ không",
+            "say": "l12-d6",
+            "to": "dung-gio"
+          },
+          {
+            "want": "Nhờ nói lại",
+            "say": "l02-noi-lai",
+            "to": "cua-so-tam"
+          },
+          {
+            "want": "Cảm ơn rồi đi",
+            "say": "l02-cam-on",
+            "to": "thong-tha"
+          }
+        ]
+      },
+      {
+        "id": "dung-gio",
+        "note": null,
+        "them": "l12-d7",
+        "choices": [
+          {
+            "want": "Cảm ơn và chào tạm biệt",
+            "say": "l12-d8",
+            "to": "yen-tam"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "yen-tam",
+        "them": null,
+        "title": "Yên tâm ra cửa số tám",
+        "text": "Máy bay cất cánh đúng giờ. Bạn còn kịp mua một món quà.",
+        "isGood": true
+      },
+      {
+        "id": "thong-tha",
+        "them": null,
+        "title": "Tới cửa số tám",
+        "text": "Tới sớm nửa tiếng, bạn ngồi xem máy bay lên xuống.",
+        "isGood": true
+      },
+      {
+        "id": "chay-vong",
+        "them": null,
+        "title": "Chạy vòng quanh sân bay",
+        "text": "Bạn chạy qua mười cửa mới tìm ra đúng chỗ. Hỏi một câu là xong mà!",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "xem-nha",
+    "title": "Xem nhà",
+    "place": "can-ho",
+    "partner": "khach",
+    "name": "Cô chủ nhà",
+    "goal": "Hỏi cho đủ rồi hãy quyết định thuê hay không.",
+    "steps": [
+      {
+        "id": "chao",
+        "note": null,
+        "them": "l14-d1",
+        "choices": [
+          {
+            "want": "Vâng, hỏi có mấy phòng",
+            "say": "l14-d2",
+            "to": "may-phong"
+          },
+          {
+            "want": "Hỏi luôn một tháng bao nhiêu",
+            "say": "l14-mot-thang",
+            "to": "gia-thue"
+          }
+        ]
+      },
+      {
+        "id": "may-phong",
+        "note": null,
+        "them": "l14-d3",
+        "choices": [
+          {
+            "want": "Hỏi giá một tháng",
+            "say": "l14-d4",
+            "to": "gia-thue"
+          },
+          {
+            "want": "Hỏi có gần ga không",
+            "say": "l14-d6",
+            "to": "gan-ga"
+          }
+        ]
+      },
+      {
+        "id": "gan-ga",
+        "note": null,
+        "them": "l14-d7",
+        "choices": [
+          {
+            "want": "Hỏi giá một tháng",
+            "say": "l14-d4",
+            "to": "gia-thue"
+          },
+          {
+            "want": "Hỏi có máy giặt không",
+            "say": "l14-may-giat",
+            "to": "may-giat"
+          }
+        ]
+      },
+      {
+        "id": "gia-thue",
+        "note": null,
+        "them": "l14-d5",
+        "choices": [
+          {
+            "want": "Chê đắt quá",
+            "say": "l05-dat-qua",
+            "to": "khong-bot"
+          },
+          {
+            "want": "Hỏi có máy giặt không",
+            "say": "l14-may-giat",
+            "to": "may-giat"
+          },
+          {
+            "want": "Tốt quá, hỏi khi nào dọn vào được",
+            "say": "l14-d8",
+            "to": "thue-voi"
+          }
+        ]
+      },
+      {
+        "id": "khong-bot",
+        "note": "Cô ấy cười, lắc đầu: khu này không đâu rẻ hơn.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi có máy giặt không",
+            "say": "l14-may-giat",
+            "to": "may-giat"
+          },
+          {
+            "want": "Thôi, không thuê",
+            "say": "l05-khong-lay",
+            "to": "tim-tiep"
+          }
+        ]
+      },
+      {
+        "id": "may-giat",
+        "note": null,
+        "them": "nl14-4",
+        "choices": [
+          {
+            "want": "Không sao, hỏi khi nào dọn vào được",
+            "say": "l14-khi-nao-don",
+            "to": "thue-ky"
+          },
+          {
+            "want": "Thôi, không thuê",
+            "say": "l05-khong-lay",
+            "to": "tim-tiep"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "thue-ky",
+        "them": null,
+        "title": "Thuê được nhà, biết rõ mọi thứ",
+        "text": "Có máy giặt, chưa có điều hòa. Bạn mua quạt trước khi dọn vào.",
+        "isGood": true
+      },
+      {
+        "id": "thue-voi",
+        "them": null,
+        "title": "Dọn vào mới biết",
+        "text": "Nhà đẹp, giá ổn. Nhưng đêm đầu tiên bạn mới phát hiện: không có điều hòa!",
+        "isGood": false
+      },
+      {
+        "id": "tim-tiep",
+        "them": null,
+        "title": "Xem căn khác",
+        "text": "Chưa ưng thì cứ tìm tiếp. Giờ bạn đã biết phải hỏi những gì.",
+        "isGood": true
+      }
+    ]
+  },
+  {
+    "id": "do-an-toi-roi",
+    "title": "Đồ ăn tới rồi",
+    "place": "cua-nha",
+    "partner": "tai-xe",
+    "name": "Anh giao hàng",
+    "goal": "Nhận đồ ăn, và nhớ xem có đủ món không.",
+    "steps": [
+      {
+        "id": "goi-dien",
+        "note": null,
+        "them": "l15-d1",
+        "choices": [
+          {
+            "want": "Nói bạn xuống ngay",
+            "say": "l15-xuong-ngay",
+            "to": "duoi-nha"
+          },
+          {
+            "want": "Nói bạn ở tầng ba",
+            "say": "l15-d2",
+            "to": "xuong-duoc-khong"
+          },
+          {
+            "want": "Nhờ để ở cửa",
+            "say": "l15-de-o-cua",
+            "to": "ngoai-cua"
+          }
+        ]
+      },
+      {
+        "id": "xuong-duoc-khong",
+        "note": null,
+        "them": "l15-d3",
+        "choices": [
+          {
+            "want": "Được, bạn xuống ngay",
+            "say": "l15-d4",
+            "to": "duoi-nha"
+          },
+          {
+            "want": "Nhờ để ở cửa",
+            "say": "l15-de-o-cua",
+            "to": "ngoai-cua"
+          }
+        ]
+      },
+      {
+        "id": "duoi-nha",
+        "note": null,
+        "them": "l15-d5",
+        "choices": [
+          {
+            "want": "Mở túi ra xem, báo thiếu chai nước",
+            "say": "l15-d6",
+            "to": "xin-loi"
+          },
+          {
+            "want": "Cảm ơn rồi lên nhà",
+            "say": "l02-cam-on",
+            "to": "kho-co"
+          }
+        ]
+      },
+      {
+        "id": "ngoai-cua",
+        "note": "Bạn mở cửa. Trong túi có cơm nhưng không có nước. Anh ấy vẫn còn ở cầu thang.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Báo thiếu một chai nước",
+            "say": "l15-thieu-nuoc",
+            "to": "xin-loi"
+          },
+          {
+            "want": "Thôi, cảm ơn anh ấy",
+            "say": "l02-cam-on",
+            "to": "kho-co"
+          }
+        ]
+      },
+      {
+        "id": "xin-loi",
+        "note": null,
+        "them": "l15-d7",
+        "choices": [
+          {
+            "want": "Không sao, cảm ơn anh ấy",
+            "say": "l15-d8",
+            "to": "du-mon"
+          },
+          {
+            "want": "Chỉ nói không sao",
+            "say": "l02-khong-sao",
+            "to": "du-mon"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "du-mon",
+        "them": null,
+        "title": "Đủ món",
+        "text": "Anh ấy chạy ra xe lấy chai nước, còn mát lạnh.",
+        "isGood": true
+      },
+      {
+        "id": "kho-co",
+        "them": null,
+        "title": "Cơm ngon, không có nước",
+        "text": "Món này mặn thật. Bạn đành đi đun nước uống.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "ve-di-hang-chau",
+    "title": "Vé đi Hàng Châu",
+    "place": "ga-tau",
+    "partner": "nhan-vien",
+    "name": "Cô bán vé",
+    "goal": "Mua vé và hỏi cho ra ke số mấy.",
+    "steps": [
+      {
+        "id": "di-dau",
+        "note": null,
+        "them": "l17-d1",
+        "choices": [
+          {
+            "want": "Đi Hàng Châu, mua một vé",
+            "say": "l17-d2",
+            "to": "hom-nao"
+          },
+          {
+            "want": "Chỉ nói bạn muốn đi Hàng Châu",
+            "say": "l17-di-hang-chau",
+            "to": "hom-nao"
+          }
+        ]
+      },
+      {
+        "id": "hom-nao",
+        "note": null,
+        "them": "l17-d3",
+        "choices": [
+          {
+            "want": "Sáng mai, hỏi mấy giờ chạy",
+            "say": "l17-d4",
+            "to": "gio-chay"
+          },
+          {
+            "want": "Nhờ nói lại",
+            "say": "l02-noi-lai",
+            "to": "hom-nao"
+          }
+        ]
+      },
+      {
+        "id": "gio-chay",
+        "note": null,
+        "them": "l17-d5",
+        "choices": [
+          {
+            "want": "Hỏi ke số mấy",
+            "say": "l17-d6",
+            "to": "ke-so-ba"
+          },
+          {
+            "want": "Hỏi bao nhiêu tiền",
+            "say": "l03-bao-nhieu-tien",
+            "to": "gia-ve"
+          }
+        ]
+      },
+      {
+        "id": "gia-ve",
+        "note": null,
+        "them": "l03-tong-cong",
+        "choices": [
+          {
+            "want": "Hỏi quẹt thẻ được không",
+            "say": "l04-quet-the",
+            "to": "da-tra"
+          },
+          {
+            "want": "Chê đắt quá",
+            "say": "l05-dat-qua",
+            "to": "xe-khach"
+          }
+        ]
+      },
+      {
+        "id": "da-tra",
+        "note": "Quẹt được. Cô ấy bắt đầu in vé.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi ke số mấy",
+            "say": "l17-ke-may",
+            "to": "ke-so-ba"
+          },
+          {
+            "want": "Cảm ơn rồi đi",
+            "say": "l02-cam-on",
+            "to": "chay-ke"
+          }
+        ]
+      },
+      {
+        "id": "ke-so-ba",
+        "note": null,
+        "them": "l17-d7",
+        "choices": [
+          {
+            "want": "Đưa hộ chiếu, cảm ơn",
+            "say": "l17-d8",
+            "to": "len-tau"
+          },
+          {
+            "want": "Không thấy hộ chiếu đâu",
+            "say": "l12-mat-ho-chieu",
+            "to": "quen-ho-chieu"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "len-tau",
+        "them": null,
+        "title": "Có vé trong tay",
+        "text": "Chín giờ sáng mai, ke số ba. Hàng Châu, Minh tới đây!",
+        "isGood": true
+      },
+      {
+        "id": "chay-ke",
+        "them": null,
+        "title": "Chạy tìm ke",
+        "text": "Sáng hôm sau bạn chạy từ ke một tới ke ba, vừa kịp lên tàu.",
+        "isGood": false
+      },
+      {
+        "id": "quen-ho-chieu",
+        "them": null,
+        "title": "Quay về lấy hộ chiếu",
+        "text": "Hộ chiếu nằm trên bàn ở nhà. Bạn quay lại mua vé vào buổi chiều.",
+        "isGood": false
+      },
+      {
+        "id": "xe-khach",
+        "them": null,
+        "title": "Thôi đi xe khách",
+        "text": "Rẻ hơn, nhưng mất ba tiếng rưỡi. Bạn ngủ một giấc là tới.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "chot-gia",
+    "title": "Chốt giá với quản lý Trần",
+    "place": "phong-hop",
+    "partner": "tran",
+    "name": "Quản lý Trần",
+    "goal": "Mua một nghìn cái với giá tốt, và biết ngày gửi hàng.",
+    "steps": [
+      {
+        "id": "hang-mau",
+        "note": null,
+        "them": "l19-d1",
+        "choices": [
+          {
+            "want": "Rất tốt, hỏi giá nếu mua một nghìn cái",
+            "say": "l19-d2",
+            "to": "gia-dau"
+          },
+          {
+            "want": "Hỏi làm nhỏ hơn được không",
+            "say": "l18-lam-nho-hon",
+            "to": "lam-lai"
+          }
+        ]
+      },
+      {
+        "id": "lam-lai",
+        "note": null,
+        "them": "l18-d7",
+        "choices": [
+          {
+            "want": "Hỏi giá nếu mua một nghìn cái",
+            "say": "l19-mua-nhieu",
+            "to": "gia-dau"
+          }
+        ]
+      },
+      {
+        "id": "gia-dau",
+        "note": null,
+        "them": "l19-d3",
+        "choices": [
+          {
+            "want": "Xin rẻ hơn chút nữa",
+            "say": "l19-d4",
+            "to": "gia-sau"
+          },
+          {
+            "want": "Hỏi đây là giá thấp nhất chưa",
+            "say": "l19-gia-cuoi",
+            "to": "gia-sau"
+          },
+          {
+            "want": "Nói bạn cần hỏi lại quản lý",
+            "say": "l19-hoi-quan-ly",
+            "to": "hoi-sep"
+          }
+        ]
+      },
+      {
+        "id": "gia-sau",
+        "note": null,
+        "them": "l19-d5",
+        "choices": [
+          {
+            "want": "Được, hỏi khi nào gửi hàng",
+            "say": "l19-d6",
+            "to": "ngay-gui"
+          },
+          {
+            "want": "Nói bạn cần hỏi lại quản lý",
+            "say": "l19-hoi-quan-ly",
+            "to": "hoi-sep"
+          }
+        ]
+      },
+      {
+        "id": "ngay-gui",
+        "note": null,
+        "them": "l19-d7",
+        "choices": [
+          {
+            "want": "Đồng ý, chúc hợp tác vui vẻ",
+            "say": "l19-d8",
+            "to": "ky-ket"
+          },
+          {
+            "want": "Hỏi trước cuối tháng được không",
+            "say": "l19-truoc-cuoi-thang",
+            "to": "khong-som-hon"
+          }
+        ]
+      },
+      {
+        "id": "khong-som-hon",
+        "note": "Quản lý Trần xem lịch rồi lắc đầu: sớm nhất là mùng năm.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Đồng ý, chúc hợp tác vui vẻ",
+            "say": "l19-d8",
+            "to": "ky-ket"
+          },
+          {
+            "want": "Nói bạn cần hỏi lại quản lý",
+            "say": "l19-hoi-quan-ly",
+            "to": "hoi-sep"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "ky-ket",
+        "them": null,
+        "title": "Chốt được đơn",
+        "text": "Hai mươi tám tệ một cái, mùng năm gửi hàng. Hai bên bắt tay.",
+        "isGood": true
+      },
+      {
+        "id": "hoi-sep",
+        "them": null,
+        "title": "Để mai trả lời",
+        "text": "Hỏi lại cho chắc cũng tốt. Quản lý Trần hẹn giữ giá tới hết tuần.",
+        "isGood": true
+      }
+    ]
+  },
+  {
+    "id": "mot-vach-pin",
+    "title": "Một vạch pin",
+    "place": "tien-loi",
+    "partner": "phuc-vu",
+    "name": "Cô thu ngân",
+    "goal": "Điện thoại sắp tắt mà bạn còn phải trả tiền.",
+    "steps": [
+      {
+        "id": "tinh-tien",
+        "note": null,
+        "them": "l21-d1",
+        "choices": [
+          {
+            "want": "Hỏi quét mã được không",
+            "say": "l21-d2",
+            "to": "quet"
+          },
+          {
+            "want": "Hỏi trả tiền mặt được không",
+            "say": "l21-tien-mat",
+            "to": "tien-mat"
+          }
+        ]
+      },
+      {
+        "id": "quet",
+        "note": "Bạn giơ điện thoại lên. Pin còn một phần trăm.",
+        "them": "l21-d3",
+        "choices": [
+          {
+            "want": "Quét được rồi, báo đã trả xong",
+            "say": "l21-tra-xong",
+            "to": "vua-kip"
+          },
+          {
+            "want": "Máy tắt mất, báo hết pin",
+            "say": "l21-d4",
+            "to": "tien-mat"
+          }
+        ]
+      },
+      {
+        "id": "tien-mat",
+        "note": null,
+        "them": "l21-d5",
+        "choices": [
+          {
+            "want": "Đưa tờ một trăm tệ",
+            "say": "l21-d6",
+            "to": "thoi-tien"
+          },
+          {
+            "want": "Hỏi mượn sạc dự phòng",
+            "say": "l21-muon-sac",
+            "to": "muon-sac"
+          }
+        ]
+      },
+      {
+        "id": "thoi-tien",
+        "note": null,
+        "them": "l21-d7",
+        "choices": [
+          {
+            "want": "Lấy một cái túi",
+            "say": "l21-d8",
+            "to": "co-tui"
+          },
+          {
+            "want": "Xin hóa đơn",
+            "say": "l21-xin-hoa-don",
+            "to": "om-do"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "vua-kip",
+        "them": null,
+        "title": "Vừa kịp",
+        "text": "Tiếng “tít” vang lên, rồi màn hình tối đen. Kịp trong gang tấc!",
+        "isGood": true
+      },
+      {
+        "id": "co-tui",
+        "them": null,
+        "title": "Xách túi ra về",
+        "text": "Đủ đồ, đủ tiền thối. Mai nhớ sạc pin từ sáng.",
+        "isGood": true
+      },
+      {
+        "id": "om-do",
+        "them": null,
+        "title": "Có hóa đơn, quên cái túi",
+        "text": "Bạn ôm bảy món đồ đi bộ về nhà, rơi mất một gói mì.",
+        "isGood": false
+      },
+      {
+        "id": "muon-sac",
+        "them": null,
+        "title": "Người lạ tốt bụng",
+        "text": "Cô ấy đưa cục sạc của mình cho bạn. Năm phút sau bạn quét mã trả tiền.",
+        "isGood": true
+      }
+    ]
+  },
+  {
+    "id": "cai-ao-chat",
+    "title": "Cái áo chật",
+    "place": "tiem-ao",
+    "partner": "nhan-vien",
+    "name": "Nhân viên",
+    "goal": "Áo mới mua mà không mặc vừa. Đổi hay trả là tùy bạn.",
+    "steps": [
+      {
+        "id": "chao",
+        "note": null,
+        "them": "l22-d1",
+        "choices": [
+          {
+            "want": "Muốn trả hàng, áo nhỏ quá",
+            "say": "l22-d2",
+            "to": "mua-khi-nao"
+          },
+          {
+            "want": "Chỉ vào chỗ bị hỏng",
+            "say": "l22-bi-hong",
+            "to": "mua-khi-nao"
+          }
+        ]
+      },
+      {
+        "id": "mua-khi-nao",
+        "note": null,
+        "them": "l22-d3",
+        "choices": [
+          {
+            "want": "Mua hôm qua, đưa hóa đơn",
+            "say": "l22-d4",
+            "to": "doi-co"
+          },
+          {
+            "want": "Nói bạn chưa dùng lần nào",
+            "say": "l22-chua-dung",
+            "to": "cho-tra-loi"
+          }
+        ]
+      },
+      {
+        "id": "cho-tra-loi",
+        "note": "Cô ấy gật đầu nhưng vẫn chờ. À, cô ấy hỏi mua khi nào.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Mua hôm qua, đưa hóa đơn",
+            "say": "l22-d4",
+            "to": "doi-co"
+          }
+        ]
+      },
+      {
+        "id": "doi-co",
+        "note": null,
+        "them": "l22-d5",
+        "choices": [
+          {
+            "want": "Đồng ý thử",
+            "say": "l22-d6",
+            "to": "co-vua"
+          },
+          {
+            "want": "Không đổi, xin hoàn tiền",
+            "say": "l22-hoan-tien",
+            "to": "bam-may"
+          }
+        ]
+      },
+      {
+        "id": "co-vua",
+        "note": null,
+        "them": "l22-d7",
+        "choices": [
+          {
+            "want": "Vừa lắm, cảm ơn",
+            "say": "l22-d8",
+            "to": "vua-van"
+          },
+          {
+            "want": "Chưa ưng, hỏi cái khác",
+            "say": "l22-con-cai-khac",
+            "to": "mau-khac"
+          }
+        ]
+      },
+      {
+        "id": "mau-khac",
+        "note": "Cô ấy mang ra thêm hai mẫu. Có một cái màu xanh rất đẹp.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Cái này vừa lắm, cảm ơn",
+            "say": "l22-d8",
+            "to": "mau-moi"
+          },
+          {
+            "want": "Thôi, xin hoàn tiền",
+            "say": "l22-hoan-tien",
+            "to": "bam-may"
+          }
+        ]
+      },
+      {
+        "id": "bam-may",
+        "note": "Cô ấy gật đầu, bấm máy một lúc rồi in ra một tờ giấy.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi mấy ngày thì tiền về",
+            "say": "l22-may-ngay-ve",
+            "to": "biet-ngay"
+          },
+          {
+            "want": "Cảm ơn rồi về",
+            "say": "l02-cam-on",
+            "to": "ngong-tien"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "vua-van",
+        "them": null,
+        "title": "Áo mới vừa in",
+        "text": "Giơ tay, cúi người, xoay một vòng. Không nghe tiếng “xoạc” nào.",
+        "isGood": true
+      },
+      {
+        "id": "mau-moi",
+        "them": null,
+        "title": "Đổi được cái đẹp hơn",
+        "text": "Bạn ra khỏi cửa hàng với cái áo màu xanh, không phải trả thêm đồng nào.",
+        "isGood": true
+      },
+      {
+        "id": "biet-ngay",
+        "them": null,
+        "title": "Hoàn tiền xong xuôi",
+        "text": "Cô ấy giơ ba ngón tay: ba ngày. Đúng ba ngày sau, điện thoại báo tiền về.",
+        "isGood": true
+      },
+      {
+        "id": "ngong-tien",
+        "them": null,
+        "title": "Ngóng tiền về",
+        "text": "Ngày nào bạn cũng mở tài khoản ra xem. Biết thế hỏi một câu cho yên tâm.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "kieu-toc-moi",
+    "title": "Kiểu tóc mới",
+    "place": "tiem-toc",
+    "partner": "nguoi-ban",
+    "name": "Thợ cắt tóc",
+    "goal": "Ra khỏi tiệm với kiểu tóc bạn muốn, không phải kiểu thợ muốn.",
+    "steps": [
+      {
+        "id": "vao-tiem",
+        "note": null,
+        "them": "l23-d1",
+        "choices": [
+          {
+            "want": "Cắt ngắn một chút, hỏi chờ bao lâu",
+            "say": "l23-d2",
+            "to": "cho-roi"
+          },
+          {
+            "want": "Chỉ cắt, không gội",
+            "say": "l23-khong-goi",
+            "to": "khong-goi"
+          }
+        ]
+      },
+      {
+        "id": "cho-roi",
+        "note": null,
+        "them": "l23-d3",
+        "choices": [
+          {
+            "want": "Đưa ảnh, dặn đừng ngắn quá",
+            "say": "l23-d4",
+            "to": "goi-dau"
+          },
+          {
+            "want": "Chỉ nói cắt ngắn một chút",
+            "say": "l23-ngan-chut",
+            "to": "goi-dau"
+          }
+        ]
+      },
+      {
+        "id": "khong-goi",
+        "note": null,
+        "them": "nl23-1",
+        "choices": [
+          {
+            "want": "Đưa ảnh, dặn đừng ngắn quá",
+            "say": "l23-d4",
+            "to": "soi-guong"
+          },
+          {
+            "want": "Hai bên ngắn hơn một chút",
+            "say": "l23-hai-ben",
+            "to": "soi-guong"
+          }
+        ]
+      },
+      {
+        "id": "goi-dau",
+        "note": "Bạn ngả đầu ra bồn. Nước vừa chạm vào thì bạn giật mình.",
+        "them": "l23-d5",
+        "choices": [
+          {
+            "want": "Nói nước hơi nóng",
+            "say": "l23-d6",
+            "to": "nuoc-am"
+          },
+          {
+            "want": "Kêu lên: nóng quá!",
+            "say": "l23-nuoc-nong",
+            "to": "nuoc-am"
+          }
+        ]
+      },
+      {
+        "id": "nuoc-am",
+        "note": null,
+        "them": "l23-d7",
+        "choices": [
+          {
+            "want": "Giờ được rồi",
+            "say": "l23-d8",
+            "to": "soi-guong"
+          },
+          {
+            "want": "Vẫn nóng quá",
+            "say": "l23-nuoc-nong",
+            "to": "nuoc-am"
+          }
+        ]
+      },
+      {
+        "id": "soi-guong",
+        "note": "Tóc rơi lả tả. Thợ giơ gương ra phía sau cho bạn xem.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Thế này được rồi",
+            "say": "l23-duoc-roi",
+            "to": "vua-y"
+          },
+          {
+            "want": "Hai bên ngắn thêm chút nữa",
+            "say": "l23-hai-ben",
+            "to": "cat-them"
+          }
+        ]
+      },
+      {
+        "id": "cat-them",
+        "note": "Kéo lách cách thêm một lúc. Thợ lại giơ gương lên.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Khen: bạn thích lắm",
+            "say": "l23-rat-thich",
+            "to": "rat-dep"
+          },
+          {
+            "want": "Ngắn thêm chút nữa đi",
+            "say": "l23-ngan-chut",
+            "to": "mat-dau"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "vua-y",
+        "them": null,
+        "title": "Gọn gàng, vừa ý",
+        "text": "Không ngắn, không dài. Thợ dặn một tháng nữa quay lại.",
+        "isGood": true
+      },
+      {
+        "id": "rat-dep",
+        "them": null,
+        "title": "Đẹp như trong ảnh",
+        "text": "Thợ xin chụp một tấm treo lên tường tiệm.",
+        "isGood": true
+      },
+      {
+        "id": "mat-dau",
+        "them": null,
+        "title": "Mát đầu thật",
+        "text": "Thêm chút nữa, rồi thêm chút nữa… Thôi, tóc sẽ dài lại mà.",
+        "isGood": false
+      }
+    ]
+  },
+  {
+    "id": "mat-the",
+    "title": "Mất thẻ ngân hàng",
+    "place": "ngan-hang",
+    "partner": "le-tan",
+    "name": "Giao dịch viên",
+    "goal": "Mở ví ra không thấy thẻ đâu. Làm lại thẻ trước khi quầy đóng cửa.",
+    "steps": [
+      {
+        "id": "toi-quay",
+        "note": "Bạn lục hết ví, hết túi áo. Thẻ biến mất rồi.",
+        "them": "l24-d1",
+        "choices": [
+          {
+            "want": "Báo bạn mất thẻ",
+            "say": "l24-mat-the",
+            "to": "ho-chieu"
+          },
+          {
+            "want": "Hỏi máy rút tiền ở đâu",
+            "say": "l24-may-rut-tien",
+            "to": "rut-tien"
+          }
+        ]
+      },
+      {
+        "id": "ho-chieu",
+        "note": null,
+        "them": "nl24-2",
+        "choices": [
+          {
+            "want": "Đưa hộ chiếu",
+            "say": "l09-ho-chieu",
+            "to": "to-don"
+          },
+          {
+            "want": "Hộ chiếu cũng không thấy",
+            "say": "l12-mat-ho-chieu",
+            "to": "mat-ca-hai"
+          }
+        ]
+      },
+      {
+        "id": "to-don",
+        "note": "Cô ấy đưa bạn một tờ đơn dày đặc chữ.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi điền thế nào",
+            "say": "l24-dien-sao",
+            "to": "ky-ten"
+          },
+          {
+            "want": "Hỏi mấy giờ đóng cửa",
+            "say": "l24-dong-cua",
+            "to": "con-nua-tieng"
+          }
+        ]
+      },
+      {
+        "id": "con-nua-tieng",
+        "note": "Cô ấy chỉ lên đồng hồ: còn nửa tiếng. Phải nhanh lên.",
+        "them": null,
+        "choices": [
+          {
+            "want": "Hỏi điền thế nào",
+            "say": "l24-dien-sao",
+            "to": "ky-ten"
+          }
+        ]
+      },
+      {
+        "id": "ky-ten",
+        "note": null,
+        "them": "l24-d5",
+        "choices": [
+          {
+            "want": "Xong, hỏi hôm nay lấy thẻ được không",
+            "say": "l24-d6",
+            "to": "cho-the"
+          },
+          {
+            "want": "Nhờ nói lại",
+            "say": "l02-noi-lai",
+            "to": "ky-ten"
+          }
+        ]
+      },
+      {
+        "id": "cho-the",
+        "note": null,
+        "them": "l24-d7",
+        "choices": [
+          {
+            "want": "Cảm ơn cô ấy",
+            "say": "l24-d8",
+            "to": "the-moi"
+          },
+          {
+            "want": "Nói bạn quên cả mật khẩu",
+            "say": "l24-quen-mat-khau",
+            "to": "mat-khau-moi"
+          }
+        ]
+      }
+    ],
+    "ends": [
+      {
+        "id": "the-moi",
+        "them": null,
+        "title": "Thẻ mới trong tay",
+        "text": "Mười phút sau bạn có thẻ mới. Lần này cất vào ngăn có khóa.",
+        "isGood": true
+      },
+      {
+        "id": "mat-khau-moi",
+        "them": null,
+        "title": "Thẻ mới, mật khẩu mới",
+        "text": "Cô ấy giúp bạn đặt lại mật khẩu. Nhớ đừng dùng ngày sinh nhé.",
+        "isGood": true
+      },
+      {
+        "id": "rut-tien",
+        "them": null,
+        "title": "Tới máy rút tiền mới nhớ",
+        "text": "Đứng trước máy bạn mới sực nhớ: làm gì có thẻ mà rút! Bạn quay lại xếp hàng.",
+        "isGood": false
+      },
+      {
+        "id": "mat-ca-hai",
+        "them": null,
+        "title": "Hóa ra để quên ở nhà",
+        "text": "Cả hộ chiếu lẫn thẻ nằm trong túi áo khoác hôm qua. Mừng quá!",
+        "isGood": true
+      }
+    ]
+  }
+]

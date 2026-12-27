@@ -10,8 +10,9 @@ import { Scene } from '../../ui/Scene'
 import { TabPage } from '../../ui/Shell'
 import { lessonPath } from '../shared/lessonParts'
 import { useMilestones } from '../shared/useMilestones'
+import { VoiceAlbum } from '../voice/VoiceAlbum'
 
-const KIND_ICONS: Readonly<Record<MilestoneKind, IconName>> = { cau: 'book', ngay: 'flame', tap: 'star', 'thu-thach': 'play' }
+const KIND_ICONS: Readonly<Record<MilestoneKind, IconName>> = { cau: 'book', ngay: 'flame', tap: 'star', 'thu-thach': 'play', 'ket-cuc': 'path' }
 
 function Postcard({ lesson }: { lesson: Lesson }) {
   const { lessons: progress } = useLearner()
@@ -71,6 +72,7 @@ export function AlbumPage() {
           <Postcard key={lesson.id} lesson={lesson} />
         ))}
       </ul>
+      <VoiceAlbum />
       <h2 className="mt-8 text-2xl font-bold">Cột mốc</h2>
       <ul className="mt-2 divide-y divide-line">
         {visibleMilestones(items).map((item) => (

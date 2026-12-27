@@ -7,6 +7,7 @@ import { Button } from '../../ui/Button'
 import type { CharacterId } from '../../ui/Character'
 import { OptionButton } from '../shared/OptionButton'
 import { RecordPanel } from '../shared/RecordPanel'
+import { StartHint } from '../shared/StartHint'
 import { CurrentBubble } from './Bubble'
 
 /** chon: chọn câu đúng rồi nói. tu-noi: tự nhớ câu rồi nói. */
@@ -20,9 +21,11 @@ type Props = {
   player: Player
   isRevealed: boolean
   onReveal: () => void
+  /** Chọn nhầm câu. Lời nhắc nằm ở thanh dưới để các ô không bị đẩy xuống. */
+  onMiss: (option: Utterance) => void
 }
 
-export function LearnerTurn({ lesson, line, mode, character, player, isRevealed, onReveal }: Props) {
+export function LearnerTurn({ lesson, line, mode, character, player, isRevealed, onReveal, onMiss }: Props) {
   const playEffect = useFeedback()
   const [options] = useState(() => replyOptions(lesson, line))
   const [wrong, setWrong] = useState<readonly Utterance[]>([])
@@ -31,6 +34,7 @@ export function LearnerTurn({ lesson, line, mode, character, player, isRevealed,
     if (option !== line) {
       playEffect('sai')
       setWrong([...wrong, option])
+      onMiss(option)
       return
     }
     playEffect('dung')
@@ -51,13 +55,8 @@ export function LearnerTurn({ lesson, line, mode, character, player, isRevealed,
     <section className="space-y-3">
       <p className="text-muted">Tới lượt bạn. Bạn muốn nói:</p>
       <p className="text-2xl leading-tight font-bold">{line.meaning}</p>
-      {wrong.length > 0 && (
-        <p role="status" className="text-bad">
-          Câu vừa chọn nghĩa là: {wrong.at(-1)?.meaning} Chọn lại nhé.
-        </p>
-      )}
       {mode === 'chon' ? (
-        <div className="space-y-3 pt-1">
+        <div className="grid gap-3 pt-1 sideways:grid-cols-3">
           {options.map((option) => (
             // Đổi key khi sai để ô rung lên.
             <div key={`${option.id}:${wrong.includes(option)}`} className={wrong.includes(option) ? 'shake' : ''}>
@@ -69,6 +68,7 @@ export function LearnerTurn({ lesson, line, mode, character, player, isRevealed,
         </div>
       ) : (
         <>
+          <StartHint pinyin={line.pinyin} />
           <Button variant="secondary" className="w-full" onClick={onReveal}>
             Xem câu mẫu
           </Button>

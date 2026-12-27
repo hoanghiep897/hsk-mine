@@ -1,82 +1,20 @@
-import type { Sandhi } from '../content/schema'
+import { ALL_DATES, sayDate, sayWeekday, WEEKDAYS } from './dates'
 import { shuffle, type Random } from './quiz'
+import { build, countWord, joinWords, word, wordsBelow100, type SpokenNumber, type Word } from './spokenNumber'
 
-/** so: số trơn. gia: số tiền. gia-lon: số tiền ba chữ số. gio: giờ. */
-export const NUMBER_KINDS = ['so', 'gia', 'gia-lon', 'gio'] as const
+export type { SpokenNumber } from './spokenNumber'
+
+/** so: số trơn. gia: số tiền. gia-lon: số tiền ba chữ số. gio: giờ. ngay: thứ và ngày tháng. dien-thoai: bốn số cuối. */
+export const NUMBER_KINDS = ['so', 'gia', 'gia-lon', 'gio', 'ngay', 'dien-thoai'] as const
 export type NumberKind = (typeof NUMBER_KINDS)[number]
 
-export type SpokenNumber = {
-  id: string
-  /** Cách viết bằng chữ số, cũng là đáp án: "25", "3:15". */
-  answer: string
-  meaning: string
-  hanzi: string
-  pinyin: string
-  sandhi: readonly Sandhi[]
-  audio: { normal: null; slow: null }
-}
-
 export const NUMBER_ROUND = 10
-const TIME_OPTIONS = 4
-
-const DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'] as const
-const DIGIT_PINYIN = ['', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'] as const
-/** Thanh 3 đứng trước 百 và 点, vốn cũng là thanh 3, thì đọc thành thanh 2. */
-const RISING: Readonly<Record<string, string>> = { wǔ: 'wú', jiǔ: 'jiú', liǎng: 'liáng' }
-
-/** Một từ: các âm tiết viết liền. */
-type Word = { hanzi: string; syllables: readonly { text: string; spoken?: string; rule?: Sandhi['rule'] }[] }
-
-function wordsBelow100(value: number): Word {
-  const tens = Math.floor(value / 10)
-  const ones = value % 10
-  const syllables = [
-    ...(tens > 1 ? [{ text: DIGIT_PINYIN[tens] }] : []),
-    ...(tens > 0 ? [{ text: 'shí' }] : []),
-    ...(ones > 0 ? [{ text: DIGIT_PINYIN[ones] }] : []),
-  ]
-  return { hanzi: `${tens > 1 ? DIGITS[tens] : ''}${tens > 0 ? '十' : ''}${DIGITS[ones]}`, syllables }
-}
-
-/** Số lượng đứng trước đơn vị: 2 đọc là 两; 一 và thanh 3 đổi thanh theo đơn vị. */
-function countWord(value: number, unitTone: 3 | 4): Word {
-  const base = value === 2 ? { hanzi: '两', syllables: [{ text: 'liǎng' }] } : wordsBelow100(value)
-  if (value > 9) return base
-  const { text } = base.syllables[0]
-  if (value === 1) {
-    const change = unitTone === 4 ? ({ spoken: 'yí', rule: 'yi-4' } as const) : ({ spoken: 'yì', rule: 'yi-123' } as const)
-    return { ...base, syllables: [{ text, ...change }] }
-  }
-  if (unitTone === 3 && RISING[text]) return { ...base, syllables: [{ text, spoken: RISING[text], rule: '3-3' }] }
-  return base
-}
-
-const joinWords = (...words: readonly Word[]): Word => ({
-  hanzi: words.map((word) => word.hanzi).join(''),
-  syllables: words.flatMap((word) => word.syllables),
-})
-const word = (hanzi: string, ...pinyin: readonly string[]): Word => ({ hanzi, syllables: pinyin.map((text) => ({ text })) })
+const OPTIONS = 4
+const WEEKDAYS_A_ROUND = 4
 
 /** Số tròn trăm hoặc từ 1 tới 99. */
 function numberWord(value: number): Word {
   return value < 100 ? wordsBelow100(value) : joinWords(countWord(value / 100, 3), word('百', 'bǎi'))
-}
-
-/** Âm tiết bắt đầu bằng nguyên âm phải có dấu ' phía trước khi viết liền. */
-const spell = ({ syllables }: Word) =>
-  syllables.map(({ text }, index) => (index > 0 && text === 'èr' ? `'${text}` : text)).join('')
-
-function build(answer: string, meaning: string, words: readonly Word[]): SpokenNumber {
-  const text = words.map(spell).join(' ')
-  return {
-    id: `so-${text}`,
-    answer,
-    meaning,
-    hanzi: words.map((item) => item.hanzi).join(''),
-    pinyin: text,
-    sandhi: joinWords(...words).syllables.flatMap(({ spoken, rule }, index) => (spoken && rule ? [{ index, spoken, rule }] : [])),
-    audio: { normal: null, slow: null },
-  }
 }
 
 export function sayNumber(value: number): SpokenNumber {
@@ -153,11 +91,59 @@ function timeOptions(target: SpokenNumber, random: Random): SpokenNumber[] {
   const [hour, minute] = target.answer.split(':').map(Number) as [number, TimeMinute]
   const near = [(hour % 12) + 1, ((hour + 10) % 12) + 1].map((other) => sayTime(other, minute))
   const sameHour = shuffle(TIME_MINUTES.filter((other) => other !== minute), random).map((other) => sayTime(hour, other))
-  return shuffle([target, shuffle(near, random)[0], ...sameHour.slice(0, TIME_OPTIONS - 2)], random)
+  return shuffle([target, shuffle(near, random)[0], ...sameHour.slice(0, OPTIONS - 2)], random)
+}
+
+/** Đáp án nhiễu của thứ: trước một ngày và sau một ngày, vì 星期三 là thứ Tư chứ không phải thứ Ba. */
+function weekdayQuestion(day: number, random: Random): NumberQuestion {
+  const around = [1, WEEKDAYS.length - 1, 3].map((shift) => sayWeekday((day + shift) % WEEKDAYS.length))
+  const target = sayWeekday(day)
+  return { target, options: shuffle([target, ...around], random) }
+}
+
+/** Đáp án nhiễu của ngày: đảo ngày với tháng, sai ngày, sai tháng. */
+function dateQuestion([month, day]: readonly [number, number], random: Random): NumberQuestion {
+  const target = sayDate(month, day)
+  const near = [sayDate(month, (day % 28) + 1), sayDate((month % 12) + 1, day), sayDate(month, ((day + 9) % 28) + 1)]
+  const swapped = day <= 12 && day !== month ? [sayDate(day, month)] : []
+  return { target, options: shuffle([target, ...[...swapped, ...near].slice(0, OPTIONS - 1)], random) }
+}
+
+function pickDays(random: Random): NumberQuestion[] {
+  const weekdays = shuffle(WEEKDAYS.map((_, day) => day), random).slice(0, WEEKDAYS_A_ROUND)
+  const dates = shuffle(ALL_DATES, random).slice(0, NUMBER_ROUND - WEEKDAYS_A_ROUND)
+  return shuffle([...weekdays.map((day) => weekdayQuestion(day, random)), ...dates.map((date) => dateQuestion(date, random))], random)
+}
+
+const PHONE_DIGITS = 4
+/** 五 và 九 cùng thanh 3. Không cho đứng liền nhau, vì khi đọc từng số người ta biến điệu không giống nhau. */
+const isThirdTone = (digit: number | undefined) => digit === 5 || digit === 9
+
+export function sayPhone(digits: readonly number[]): SpokenNumber {
+  const text = digits.join('')
+  return build(text, text, digits.map((digit) => (digit === 1 ? word('幺', 'yāo') : digit === 0 ? word('零', 'líng') : wordsBelow100(digit))))
+}
+
+function randomPhone(random: Random): number[] {
+  return Array.from({ length: PHONE_DIGITS }).reduce<number[]>((digits) => {
+    const choices = range(0, 9).filter((digit) => !(isThirdTone(digits.at(-1)) && isThirdTone(digit)))
+    return [...digits, choices[Math.floor(random() * choices.length)]]
+  }, [])
+}
+
+function pickPhones(random: Random): NumberQuestion[] {
+  const seen = new Map<string, SpokenNumber>()
+  while (seen.size < NUMBER_ROUND) {
+    const phone = sayPhone(randomPhone(random))
+    seen.set(phone.answer, phone)
+  }
+  return [...seen.values()].map((target) => ({ target, options: [] }))
 }
 
 export function numberQuestions(kind: NumberKind, random: Random = Math.random): NumberQuestion[] {
   if (kind === 'gio') return pickTimes(random).map((target) => ({ target, options: timeOptions(target, random) }))
+  if (kind === 'ngay') return pickDays(random)
+  if (kind === 'dien-thoai') return pickPhones(random)
   if (kind === 'gia-lon') return pickBigPrices(random).map((value) => ({ target: sayBigPrice(value), options: [] }))
   const say = kind === 'so' ? sayNumber : sayPrice
   return shuffle(pickValues(random), random).map((value) => ({ target: say(value), options: [] }))

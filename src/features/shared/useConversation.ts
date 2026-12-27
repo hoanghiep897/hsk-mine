@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Player } from '../../app/usePlayer'
-import type { Utterance } from '../../core/content/schema'
-import type { Speed } from '../../platform/audio/types'
+import type { Clip, Speed } from '../../platform/audio/types'
 
 /** Nghỉ giữa hai lượt lời, đủ để nhận ra người khác đang nói. */
 const GAP_MS = 450
 const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 
 /** Phát lần lượt cả đoạn hội thoại. `current` là câu đang đọc, null khi im lặng. */
-export function useConversation<Line extends Utterance>({ play, stop }: Player, lines: readonly Line[]) {
+export function useConversation<Line extends Clip & { id: string }>({ play, stop }: Player, lines: readonly Line[]) {
   const [current, setCurrent] = useState<Line | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const run = useRef(0)

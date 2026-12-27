@@ -27,20 +27,22 @@ type ViewProps = {
   step: Step
   episode: Episode
   legIndex: number
+  isFirstTime: boolean
+  isReplay: boolean
   player: Player
   onResult: (isCorrect: boolean) => void
   onNext: () => void
   onSkipSpeaking: () => void
 }
 
-function StepView({ step, episode, legIndex, onSkipSpeaking, onResult, ...shared }: ViewProps) {
+function StepView({ step, episode, legIndex, isFirstTime, isReplay, onSkipSpeaking, onResult, ...shared }: ViewProps) {
   switch (step.kind) {
     case 'mo-dau':
-      return <OpeningStep episode={episode} legIndex={legIndex} onNext={shared.onNext} />
+      return <OpeningStep episode={episode} legIndex={legIndex} isFirstTime={isFirstTime} onNext={shared.onNext} />
     case 'meo':
       return <TipStep card={step.card} {...shared} />
     case 'doan':
-      return <GuessStep step={step} {...shared} />
+      return <GuessStep step={step} isReplay={isReplay} {...shared} />
     case 'nghe':
       return <ListenStep step={step} onResult={onResult} {...shared} />
     case 'xep':
@@ -70,6 +72,8 @@ function LegSession({ lesson, legIndex }: { lesson: Lesson; legIndex: number }) 
     return drafts.find(draftKey) ?? { queue: steps.map((step) => ({ step, isRetry: false })), index: 0, missed: [], missCount: 0 }
   })
   const { queue, index, missed, missCount } = state
+  // Tính một lần lúc vào chặng: học xong thì các câu này đều đã có thẻ.
+  const [isReplay] = useState(() => leg.phrases.every((id) => cards.some(({ phraseId }) => phraseId === id)))
   const [footer, setFooter] = useState<HTMLElement | null>(null)
   const [tone, setTone] = useState<FooterTone>()
   const slot = useMemo(() => ({ element: footer, setTone }), [footer])
@@ -77,7 +81,7 @@ function LegSession({ lesson, legIndex }: { lesson: Lesson; legIndex: number }) 
 
   if (!item) {
     return (
-      <LegDone lesson={lesson} episode={episode} legIndex={legIndex} phrases={legPhrases(lesson, leg)} missCount={missCount} />
+      <LegDone lesson={lesson} episode={episode} legIndex={legIndex} phrases={legPhrases(lesson, leg)} missCount={missCount} isReplay={isReplay} />
     )
   }
 
@@ -125,6 +129,8 @@ function LegSession({ lesson, legIndex }: { lesson: Lesson; legIndex: number }) 
             step={item.step}
             episode={episode}
             legIndex={legIndex}
+            isFirstTime={cards.length === 0}
+            isReplay={isReplay}
             player={player}
             onResult={handleResult}
             onNext={() => goTo(index + 1, queue)}

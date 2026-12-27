@@ -78,7 +78,7 @@ export function Pinyin({ pinyin, sandhi, isPlaying = false, size = 'lg', isNoteH
         className={`${fontSize} flex flex-wrap gap-x-[0.28em] gap-y-2 font-bold leading-[1.05] ${isPlaying ? 'tone-draw' : ''}`}
       >
         {groupWords(syllables).map((word) => (
-          <span key={word[0].index} className="inline-flex">
+          <span key={word[0].index} className="inline-flex max-w-full flex-wrap">
             {word.map(({ syllable, index }, position) => (
               <Fragment key={index}>
                 {position > 0 && VOWEL_START.test(stripTone(syllable.text)) && <span className="self-end">&apos;</span>}

@@ -1,0 +1,664 @@
+{
+  "id": "doi-hang",
+  "stage": "song-o-day",
+  "order": 22,
+  "title": "Đổi hàng, trả hàng",
+  "goal": "Nói món đồ bị sao, đổi cỡ khác, xin hoàn tiền.",
+  "hasToneDrill": false,
+  "intro": [
+    {
+      "title": "Đếm quần áo",
+      "body": "Áo thì đếm bằng 件 (jiàn), quần thì đếm bằng 条 (tiáo).",
+      "examples": [
+        {
+          "hanzi": "一件衣服",
+          "pinyin": "yī jiàn yīfu",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "yí",
+              "rule": "yi-4"
+            }
+          ],
+          "meaning": "một cái áo",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "一条裤子",
+          "pinyin": "yī tiáo kùzi",
+          "sandhi": [
+            {
+              "index": 0,
+              "spoken": "yì",
+              "rule": "yi-123"
+            }
+          ],
+          "meaning": "một cái quần",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Nhấn vào lúc nào, ở đâu: …的",
+      "body": "Việc đã xong mà muốn nhấn vào lúc nào, ở đâu thì thêm 的 (de) ở cuối.",
+      "examples": [
+        {
+          "hanzi": "昨天买的",
+          "pinyin": "zuótiān mǎi de",
+          "sandhi": [],
+          "meaning": "mua hôm qua",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        },
+        {
+          "hanzi": "在这里买的",
+          "pinyin": "zài zhèlǐ mǎi de",
+          "sandhi": [
+            {
+              "index": 2,
+              "spoken": "lí",
+              "rule": "3-3"
+            }
+          ],
+          "meaning": "mua ở đây",
+          "audio": {
+            "normal": null,
+            "slow": null
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "l22-do-nho",
+      "hanzi": "这件衣服太小了。",
+      "pinyin": "Zhè jiàn yīfu tài xiǎo le.",
+      "sandhi": [],
+      "meaning": "Cái áo này nhỏ quá.",
+      "hanviet": [
+        {
+          "hanzi": "这件",
+          "reading": "giá kiện",
+          "hint": "cái này"
+        },
+        {
+          "hanzi": "衣服",
+          "reading": "y phục"
+        },
+        {
+          "hanzi": "太",
+          "reading": "thái",
+          "hint": "quá"
+        },
+        {
+          "hanzi": "小",
+          "reading": "tiểu"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-doi-co",
+      "hanzi": "可以换大一号的吗？",
+      "pinyin": "Kěyǐ huàn dà yī hào de ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        },
+        {
+          "index": 4,
+          "spoken": "yí",
+          "rule": "yi-4"
+        }
+      ],
+      "meaning": "Đổi cỡ lớn hơn một số được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "换",
+          "reading": "hoán",
+          "hint": "đổi"
+        },
+        {
+          "hanzi": "大",
+          "reading": "đại"
+        },
+        {
+          "hanzi": "一号",
+          "reading": "nhất hiệu",
+          "hint": "một số"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": "Nhỏ hơn một số là 小一号 (xiǎo yī hào).",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-con-cai-khac",
+      "hanzi": "还有别的吗？",
+      "pinyin": "Hái yǒu biéde ma?",
+      "sandhi": [],
+      "meaning": "Còn cái khác không?",
+      "hanviet": [
+        {
+          "hanzi": "还有",
+          "reading": "hoàn hữu",
+          "hint": "còn có"
+        },
+        {
+          "hanzi": "别的",
+          "reading": "biệt đích",
+          "hint": "cái khác"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": "Câu này dùng được khi chọn áo, chọn món, chọn phòng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-muon-tra",
+      "hanzi": "我想退货。",
+      "pinyin": "Wǒ xiǎng tuì huò.",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Tôi muốn trả hàng.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "想",
+          "reading": "tưởng",
+          "hint": "muốn"
+        },
+        {
+          "hanzi": "退",
+          "reading": "thoái",
+          "hint": "trả lại"
+        },
+        {
+          "hanzi": "货",
+          "reading": "hóa",
+          "hint": "hàng"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-mua-hom-qua",
+      "hanzi": "我昨天买的。",
+      "pinyin": "Wǒ zuótiān mǎi de.",
+      "sandhi": [],
+      "meaning": "Tôi mua hôm qua.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "昨天",
+          "reading": "tạc thiên",
+          "hint": "hôm qua"
+        },
+        {
+          "hanzi": "买",
+          "reading": "mãi"
+        },
+        {
+          "hanzi": "的",
+          "reading": "đích"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-phieu-day",
+      "hanzi": "小票在这里。",
+      "pinyin": "Xiǎopiào zài zhèlǐ.",
+      "sandhi": [],
+      "meaning": "Hóa đơn mua hàng đây ạ.",
+      "hanviet": [
+        {
+          "hanzi": "小票",
+          "reading": "tiểu phiếu",
+          "hint": "hóa đơn mua hàng"
+        },
+        {
+          "hanzi": "在",
+          "reading": "tại"
+        },
+        {
+          "hanzi": "这里",
+          "reading": "giá lý"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": "Nhớ giữ 小票, không có tờ này thì khó đổi trả.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-bi-hong",
+      "hanzi": "这里坏了。",
+      "pinyin": "Zhèlǐ huài le.",
+      "sandhi": [],
+      "meaning": "Chỗ này bị hỏng.",
+      "hanviet": [
+        {
+          "hanzi": "这里",
+          "reading": "giá lý"
+        },
+        {
+          "hanzi": "坏",
+          "reading": "hoại",
+          "hint": "hỏng"
+        },
+        {
+          "hanzi": "了",
+          "reading": "liễu"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": "Vừa nói vừa chỉ vào chỗ hỏng.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-chua-dung",
+      "hanzi": "我没用过。",
+      "pinyin": "Wǒ méi yòngguo.",
+      "sandhi": [],
+      "meaning": "Tôi chưa dùng lần nào.",
+      "hanviet": [
+        {
+          "hanzi": "我",
+          "reading": "ngã"
+        },
+        {
+          "hanzi": "没",
+          "reading": "một",
+          "hint": "chưa"
+        },
+        {
+          "hanzi": "用过",
+          "reading": "dụng quá",
+          "hint": "từng dùng"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-hoan-tien",
+      "hanzi": "可以退钱吗？",
+      "pinyin": "Kěyǐ tuì qián ma?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Hoàn tiền được không?",
+      "hanviet": [
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "退",
+          "reading": "thoái",
+          "hint": "trả lại"
+        },
+        {
+          "hanzi": "钱",
+          "reading": "tiền"
+        },
+        {
+          "hanzi": "吗",
+          "reading": "ma"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": "Mua trên mạng thường được trả hàng trong bảy ngày.",
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    {
+      "id": "l22-may-ngay-ve",
+      "hanzi": "几天可以到账？",
+      "pinyin": "Jǐ tiān kěyǐ dàozhàng?",
+      "sandhi": [
+        {
+          "index": 2,
+          "spoken": "ké",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Mấy ngày thì tiền về?",
+      "hanviet": [
+        {
+          "hanzi": "几天",
+          "reading": "kỷ thiên",
+          "hint": "mấy ngày"
+        },
+        {
+          "hanzi": "可以",
+          "reading": "khả dĩ"
+        },
+        {
+          "hanzi": "到账",
+          "reading": "đáo trướng",
+          "hint": "tiền về tài khoản"
+        }
+      ],
+      "topic": "doi-hang",
+      "stage": "song-o-day",
+      "note": null,
+      "audio": {
+        "normal": null,
+        "slow": null
+      },
+      "review": {
+        "status": "ok",
+        "reason": null
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Quầy đổi trả",
+    "situation": "Cái áo mặc thử thấy đẹp, về nhà giơ tay lên mới biết là chật.",
+    "roles": [
+      {
+        "id": "nhan-vien",
+        "name": "Nhân viên"
+      },
+      {
+        "id": "ban",
+        "name": "Bạn"
+      }
+    ],
+    "learnerRole": "ban",
+    "lines": [
+      {
+        "id": "l22-d1",
+        "role": "nhan-vien",
+        "hanzi": "您好，有什么可以帮您？",
+        "pinyin": "Nín hǎo, yǒu shénme kěyǐ bāng nín?",
+        "sandhi": [
+          {
+            "index": 5,
+            "spoken": "ké",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, tôi giúp gì được cho anh/chị?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l22-d2",
+        "role": "ban",
+        "hanzi": "你好，我想退货。这件衣服太小了。",
+        "pinyin": "Nǐ hǎo, wǒ xiǎng tuì huò. Zhè jiàn yīfu tài xiǎo le.",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ní",
+            "rule": "3-3"
+          },
+          {
+            "index": 2,
+            "spoken": "wó",
+            "rule": "3-3"
+          }
+        ],
+        "meaning": "Xin chào, tôi muốn trả hàng. Cái áo này nhỏ quá.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l22-d3",
+        "role": "nhan-vien",
+        "hanzi": "您是什么时候买的？",
+        "pinyin": "Nín shì shénme shíhou mǎi de?",
+        "sandhi": [],
+        "meaning": "Anh/chị mua khi nào ạ?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l22-d4",
+        "role": "ban",
+        "hanzi": "昨天买的。小票在这里。",
+        "pinyin": "Zuótiān mǎi de. Xiǎopiào zài zhèlǐ.",
+        "sandhi": [],
+        "meaning": "Mua hôm qua. Hóa đơn đây ạ.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l22-d5",
+        "role": "nhan-vien",
+        "hanzi": "可以换大一号的，您要试一下吗？",
+        "pinyin": "Kěyǐ huàn dà yī hào de, nín yào shì yīxià ma?",
+        "sandhi": [
+          {
+            "index": 0,
+            "spoken": "Ké",
+            "rule": "3-3"
+          },
+          {
+            "index": 4,
+            "spoken": "yí",
+            "rule": "yi-4"
+          },
+          {
+            "index": 10,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Đổi được cỡ lớn hơn một số, anh/chị muốn thử không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l22-d6",
+        "role": "ban",
+        "hanzi": "好的，我试一下。",
+        "pinyin": "Hǎo de, wǒ shì yīxià.",
+        "sandhi": [
+          {
+            "index": 4,
+            "spoken": "yí",
+            "rule": "yi-4"
+          }
+        ],
+        "meaning": "Vâng, để tôi thử.",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l22-d7",
+        "role": "nhan-vien",
+        "hanzi": "怎么样？合适吗？",
+        "pinyin": "Zěnmeyàng? Héshì ma?",
+        "sandhi": [],
+        "meaning": "Thế nào ạ? Có vừa không?",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      {
+        "id": "l22-d8",
+        "role": "ban",
+        "hanzi": "很合适，谢谢！",
+        "pinyin": "Hěn héshì, xièxie!",
+        "sandhi": [],
+        "meaning": "Vừa lắm, cảm ơn!",
+        "audio": {
+          "normal": null,
+          "slow": null
+        },
+        "review": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

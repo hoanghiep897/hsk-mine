@@ -70,6 +70,29 @@ test('rời app lúc đang ghi âm thì thôi ghi và tắt micro', async () => 
   expect(stopTrack).toHaveBeenCalledTimes(1)
 })
 
+test('ghi một câu tự dừng sau 15 giây, ghi cả bài thì được 90 giây', async () => {
+  vi.useFakeTimers()
+  vi.stubGlobal('document', createPage().page)
+  vi.stubGlobal('isSecureContext', true)
+  vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: () => Promise.resolve({ getTracks: () => [] }) } })
+  const stopped = vi.fn()
+  vi.stubGlobal('MediaRecorder', class {
+    static isTypeSupported = () => true
+    state = 'inactive'
+    mimeType = 'audio/webm'
+    onstop?: () => void
+    start() { this.state = 'recording' }
+    stop() { this.state = 'inactive'; stopped(); this.onstop?.() }
+  })
+  await createRecorder().start(undefined, 'cau')
+  await createRecorder().start(undefined, 'bai')
+  await vi.advanceTimersByTimeAsync(15_000)
+  expect(stopped).toHaveBeenCalledTimes(1)
+  await vi.advanceTimersByTimeAsync(75_000)
+  expect(stopped).toHaveBeenCalledTimes(2)
+  vi.useRealTimers()
+})
+
 describe('rung', () => {
   test('điện thoại Android rung khác nhau khi đúng và sai', () => {
     const vibrate = vi.fn()

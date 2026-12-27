@@ -1,0 +1,549 @@
+[
+  {
+    "id": "chao",
+    "ask": null,
+    "question": null,
+    "before": {
+      "hanzi": "大家好！",
+      "pinyin": "Dàjiā hǎo!",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "",
+      "pinyin": "",
+      "sandhi": []
+    },
+    "meaning": "Chào mọi người!",
+    "words": []
+  },
+  {
+    "id": "ho",
+    "ask": "Bạn họ gì?",
+    "question": {
+      "hanzi": "您贵姓？",
+      "pinyin": "Nín guìxìng?",
+      "sandhi": [],
+      "meaning": "Bạn họ gì ạ?"
+    },
+    "before": {
+      "hanzi": "我姓",
+      "pinyin": "Wǒ xìng",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "。",
+      "pinyin": ".",
+      "sandhi": []
+    },
+    "meaning": "Tôi họ {}.",
+    "words": [
+      {
+        "hanzi": "阮",
+        "pinyin": "Ruǎn",
+        "meaning": "Nguyễn"
+      },
+      {
+        "hanzi": "陈",
+        "pinyin": "Chén",
+        "meaning": "Trần"
+      },
+      {
+        "hanzi": "黎",
+        "pinyin": "Lí",
+        "meaning": "Lê"
+      },
+      {
+        "hanzi": "范",
+        "pinyin": "Fàn",
+        "meaning": "Phạm"
+      },
+      {
+        "hanzi": "黄",
+        "pinyin": "Huáng",
+        "meaning": "Hoàng, Huỳnh"
+      },
+      {
+        "hanzi": "潘",
+        "pinyin": "Pān",
+        "meaning": "Phan"
+      },
+      {
+        "hanzi": "武",
+        "pinyin": "Wǔ",
+        "meaning": "Vũ, Võ"
+      },
+      {
+        "hanzi": "邓",
+        "pinyin": "Dèng",
+        "meaning": "Đặng"
+      },
+      {
+        "hanzi": "裴",
+        "pinyin": "Péi",
+        "meaning": "Bùi"
+      },
+      {
+        "hanzi": "杜",
+        "pinyin": "Dù",
+        "meaning": "Đỗ"
+      },
+      {
+        "hanzi": "胡",
+        "pinyin": "Hú",
+        "meaning": "Hồ"
+      },
+      {
+        "hanzi": "吴",
+        "pinyin": "Wú",
+        "meaning": "Ngô"
+      },
+      {
+        "hanzi": "杨",
+        "pinyin": "Yáng",
+        "meaning": "Dương"
+      },
+      {
+        "hanzi": "李",
+        "pinyin": "Lǐ",
+        "meaning": "Lý"
+      },
+      {
+        "hanzi": "丁",
+        "pinyin": "Dīng",
+        "meaning": "Đinh"
+      },
+      {
+        "hanzi": "郑",
+        "pinyin": "Zhèng",
+        "meaning": "Trịnh"
+      },
+      {
+        "hanzi": "梁",
+        "pinyin": "Liáng",
+        "meaning": "Lương"
+      },
+      {
+        "hanzi": "梅",
+        "pinyin": "Méi",
+        "meaning": "Mai"
+      },
+      {
+        "hanzi": "段",
+        "pinyin": "Duàn",
+        "meaning": "Đoàn"
+      },
+      {
+        "hanzi": "张",
+        "pinyin": "Zhāng",
+        "meaning": "Trương"
+      },
+      {
+        "hanzi": "高",
+        "pinyin": "Gāo",
+        "meaning": "Cao"
+      },
+      {
+        "hanzi": "谢",
+        "pinyin": "Xiè",
+        "meaning": "Tạ"
+      }
+    ]
+  },
+  {
+    "id": "nuoc",
+    "ask": null,
+    "question": {
+      "hanzi": "你是哪国人？",
+      "pinyin": "Nǐ shì nǎ guó rén?",
+      "sandhi": [],
+      "meaning": "Bạn là người nước nào?"
+    },
+    "before": {
+      "hanzi": "我是越南人。",
+      "pinyin": "Wǒ shì Yuènán rén.",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "",
+      "pinyin": "",
+      "sandhi": []
+    },
+    "meaning": "Tôi là người Việt Nam.",
+    "words": []
+  },
+  {
+    "id": "que",
+    "ask": "Bạn từ đâu tới?",
+    "question": {
+      "hanzi": "你来自哪里？",
+      "pinyin": "Nǐ láizì nǎlǐ?",
+      "sandhi": [
+        {
+          "index": 3,
+          "spoken": "ná",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Bạn đến từ đâu?"
+    },
+    "before": {
+      "hanzi": "我来自",
+      "pinyin": "Wǒ láizì",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "。",
+      "pinyin": ".",
+      "sandhi": []
+    },
+    "meaning": "Tôi đến từ {}.",
+    "words": [
+      {
+        "hanzi": "河内",
+        "pinyin": "Hénèi",
+        "meaning": "Hà Nội"
+      },
+      {
+        "hanzi": "胡志明市",
+        "pinyin": "Húzhìmíng shì",
+        "meaning": "TP. Hồ Chí Minh"
+      },
+      {
+        "hanzi": "岘港",
+        "pinyin": "Xiàngǎng",
+        "meaning": "Đà Nẵng"
+      },
+      {
+        "hanzi": "海防",
+        "pinyin": "Hǎifáng",
+        "meaning": "Hải Phòng"
+      },
+      {
+        "hanzi": "芹苴",
+        "pinyin": "Qínjū",
+        "meaning": "Cần Thơ"
+      },
+      {
+        "hanzi": "顺化",
+        "pinyin": "Shùnhuà",
+        "meaning": "Huế"
+      },
+      {
+        "hanzi": "北宁",
+        "pinyin": "Běiníng",
+        "meaning": "Bắc Ninh"
+      },
+      {
+        "hanzi": "广宁",
+        "pinyin": "Guǎngníng",
+        "meaning": "Quảng Ninh"
+      },
+      {
+        "hanzi": "清化",
+        "pinyin": "Qīnghuà",
+        "meaning": "Thanh Hóa"
+      },
+      {
+        "hanzi": "义安",
+        "pinyin": "Yì'ān",
+        "meaning": "Nghệ An"
+      },
+      {
+        "hanzi": "同奈",
+        "pinyin": "Tóngnài",
+        "meaning": "Đồng Nai"
+      },
+      {
+        "hanzi": "平阳",
+        "pinyin": "Píngyáng",
+        "meaning": "Bình Dương"
+      }
+    ]
+  },
+  {
+    "id": "nghe",
+    "ask": "Bạn làm nghề gì?",
+    "question": {
+      "hanzi": "你做什么工作？",
+      "pinyin": "Nǐ zuò shénme gōngzuò?",
+      "sandhi": [],
+      "meaning": "Bạn làm nghề gì?"
+    },
+    "before": {
+      "hanzi": "我是",
+      "pinyin": "Wǒ shì",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "。",
+      "pinyin": ".",
+      "sandhi": []
+    },
+    "meaning": "Tôi là {}.",
+    "words": [
+      {
+        "hanzi": "公司职员",
+        "pinyin": "gōngsī zhíyuán",
+        "meaning": "nhân viên văn phòng"
+      },
+      {
+        "hanzi": "学生",
+        "pinyin": "xuésheng",
+        "meaning": "học sinh, sinh viên"
+      },
+      {
+        "hanzi": "老师",
+        "pinyin": "lǎoshī",
+        "meaning": "giáo viên"
+      },
+      {
+        "hanzi": "工程师",
+        "pinyin": "gōngchéngshī",
+        "meaning": "kỹ sư"
+      },
+      {
+        "hanzi": "程序员",
+        "pinyin": "chéngxùyuán",
+        "meaning": "lập trình viên"
+      },
+      {
+        "hanzi": "会计",
+        "pinyin": "kuàijì",
+        "meaning": "kế toán"
+      },
+      {
+        "hanzi": "设计师",
+        "pinyin": "shèjìshī",
+        "meaning": "nhà thiết kế"
+      },
+      {
+        "hanzi": "店员",
+        "pinyin": "diànyuán",
+        "meaning": "nhân viên cửa hàng"
+      },
+      {
+        "hanzi": "医生",
+        "pinyin": "yīshēng",
+        "meaning": "bác sĩ"
+      },
+      {
+        "hanzi": "护士",
+        "pinyin": "hùshi",
+        "meaning": "y tá"
+      },
+      {
+        "hanzi": "厨师",
+        "pinyin": "chúshī",
+        "meaning": "đầu bếp"
+      },
+      {
+        "hanzi": "司机",
+        "pinyin": "sījī",
+        "meaning": "tài xế"
+      }
+    ]
+  },
+  {
+    "id": "bao-lau",
+    "ask": "Bạn học tiếng Trung bao lâu rồi?",
+    "question": {
+      "hanzi": "你学中文多久了？",
+      "pinyin": "Nǐ xué Zhōngwén duō jiǔ le?",
+      "sandhi": [],
+      "meaning": "Bạn học tiếng Trung bao lâu rồi?"
+    },
+    "before": {
+      "hanzi": "我学中文",
+      "pinyin": "Wǒ xué Zhōngwén",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "了。",
+      "pinyin": "le.",
+      "sandhi": []
+    },
+    "meaning": "Tôi học tiếng Trung được {} rồi.",
+    "words": [
+      {
+        "hanzi": "两个星期",
+        "pinyin": "liǎng gè xīngqī",
+        "meaning": "hai tuần"
+      },
+      {
+        "hanzi": "三个星期",
+        "pinyin": "sān gè xīngqī",
+        "meaning": "ba tuần"
+      },
+      {
+        "hanzi": "两个月",
+        "pinyin": "liǎng gè yuè",
+        "meaning": "hai tháng"
+      },
+      {
+        "hanzi": "三个月",
+        "pinyin": "sān gè yuè",
+        "meaning": "ba tháng"
+      },
+      {
+        "hanzi": "半年",
+        "pinyin": "bàn nián",
+        "meaning": "nửa năm"
+      },
+      {
+        "hanzi": "两年",
+        "pinyin": "liǎng nián",
+        "meaning": "hai năm"
+      }
+    ]
+  },
+  {
+    "id": "vi-sao",
+    "ask": "Vì sao bạn học tiếng Trung?",
+    "question": {
+      "hanzi": "你为什么学中文？",
+      "pinyin": "Nǐ wèishénme xué Zhōngwén?",
+      "sandhi": [],
+      "meaning": "Sao bạn học tiếng Trung?"
+    },
+    "before": {
+      "hanzi": "我学中文，是因为",
+      "pinyin": "Wǒ xué Zhōngwén, shì yīnwèi",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "。",
+      "pinyin": ".",
+      "sandhi": []
+    },
+    "meaning": "Tôi học tiếng Trung vì {}.",
+    "words": [
+      {
+        "hanzi": "工作需要",
+        "pinyin": "gōngzuò xūyào",
+        "meaning": "công việc cần"
+      },
+      {
+        "hanzi": "想去中国旅游",
+        "pinyin": "xiǎng qù Zhōngguó lǚyóu",
+        "meaning": "muốn đi du lịch Trung Quốc"
+      },
+      {
+        "hanzi": "想在中国工作",
+        "pinyin": "xiǎng zài Zhōngguó gōngzuò",
+        "meaning": "muốn làm việc ở Trung Quốc"
+      },
+      {
+        "hanzi": "有中国朋友",
+        "pinyin": "yǒu Zhōngguó péngyou",
+        "meaning": "có bạn người Trung Quốc"
+      },
+      {
+        "hanzi": "喜欢中国电影",
+        "pinyin": "xǐhuan Zhōngguó diànyǐng",
+        "meaning": "thích phim Trung Quốc"
+      }
+    ]
+  },
+  {
+    "id": "thich",
+    "ask": "Lúc rảnh bạn thích làm gì?",
+    "question": {
+      "hanzi": "你喜欢做什么？",
+      "pinyin": "Nǐ xǐhuan zuò shénme?",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Ní",
+          "rule": "3-3"
+        }
+      ],
+      "meaning": "Bạn thích làm gì?"
+    },
+    "before": {
+      "hanzi": "我喜欢",
+      "pinyin": "Wǒ xǐhuan",
+      "sandhi": [
+        {
+          "index": 0,
+          "spoken": "Wó",
+          "rule": "3-3"
+        }
+      ]
+    },
+    "after": {
+      "hanzi": "。",
+      "pinyin": ".",
+      "sandhi": []
+    },
+    "meaning": "Tôi thích {}.",
+    "words": [
+      {
+        "hanzi": "旅游",
+        "pinyin": "lǚyóu",
+        "meaning": "du lịch"
+      },
+      {
+        "hanzi": "跑步",
+        "pinyin": "pǎobù",
+        "meaning": "chạy bộ"
+      },
+      {
+        "hanzi": "做饭",
+        "pinyin": "zuòfàn",
+        "meaning": "nấu ăn"
+      },
+      {
+        "hanzi": "看书",
+        "pinyin": "kàn shū",
+        "meaning": "đọc sách"
+      },
+      {
+        "hanzi": "游泳",
+        "pinyin": "yóuyǒng",
+        "meaning": "bơi"
+      },
+      {
+        "hanzi": "拍照",
+        "pinyin": "pāizhào",
+        "meaning": "chụp ảnh"
+      },
+      {
+        "hanzi": "唱歌",
+        "pinyin": "chàng gē",
+        "meaning": "hát"
+      },
+      {
+        "hanzi": "跳舞",
+        "pinyin": "tiàowǔ",
+        "meaning": "nhảy múa"
+      },
+      {
+        "hanzi": "看电影",
+        "pinyin": "kàn diànyǐng",
+        "meaning": "xem phim"
+      },
+      {
+        "hanzi": "踢足球",
+        "pinyin": "tī zúqiú",
+        "meaning": "đá bóng"
+      }
+    ]
+  },
+  {
+    "id": "ket",
+    "ask": null,
+    "question": null,
+    "before": {
+      "hanzi": "认识大家很高兴！",
+      "pinyin": "Rènshi dàjiā hěn gāoxìng!",
+      "sandhi": []
+    },
+    "after": {
+      "hanzi": "",
+      "pinyin": "",
+      "sandhi": []
+    },
+    "meaning": "Rất vui được quen mọi người!",
+    "words": []
+  }
+]

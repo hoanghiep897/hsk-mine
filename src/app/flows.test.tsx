@@ -2,10 +2,11 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { findLesson, lessons, stages, toneSets } from '../core/content/loadContent'
+import { findLesson, lessons, patterns, stages, toneSets } from '../core/content/loadContent'
 import { toneOf } from '../core/content/pinyin'
+import { twoSyllableWords } from '../core/practice/wordTones'
 import { DEFAULT_SETTINGS, serializeBackup, type Snapshot } from '../core/progress/backup'
-import { dayKey } from '../core/progress/progress'
+import { dayKey } from '../core/progress/studyDay'
 import { createCards } from '../core/srs/scheduler'
 import type { AudioProvider } from '../platform/audio/types'
 import type { ProgressStore } from '../platform/storage/progressStore'
@@ -42,9 +43,11 @@ function open(path: string, { services = {}, initial = EMPTY }: { services?: Par
   const playUrl = vi.fn<AudioProvider['playUrl']>().mockResolvedValue({ status: 'ended' })
   const store = createStore()
   const all: Services = {
-    audio: { play, playUrl, stop: vi.fn() },
-    speech: { voiceStatus: () => Promise.resolve({ status: 'ready', name: 'Tingting' }) },
+    audio: { play, playMeaning: vi.fn<AudioProvider['playMeaning']>().mockResolvedValue({ status: 'ended' }), playUrl, stop: vi.fn() },
+    speech: { voiceStatus: () => Promise.resolve({ status: 'ready', name: 'Tingting' }), hasVietnamese: () => false },
     recorder: { unavailableReason: () => null, start: () => Promise.resolve({ ok: false, reason: 'denied' }) },
+    voice: { decode: () => Promise.resolve(null) },
+    diary: { list: () => Promise.resolve([]), keep: () => Promise.resolve(null), clear: () => Promise.resolve(true) },
     recognizer: { isSupported: () => false, listen: vi.fn() },
     effects: { play: vi.fn() },
     haptics: { isSupported: () => false, play: vi.fn() },
@@ -52,6 +55,7 @@ function open(path: string, { services = {}, initial = EMPTY }: { services?: Par
     device: 'android',
     install: { way: () => 'khac', subscribe: () => () => undefined, install: () => Promise.resolve() },
     files: { save: () => Promise.resolve(true) },
+    clock: { read: () => ({}) },
     ...services,
   }
   render(
@@ -88,7 +92,7 @@ test('luyện nghe không để lộ chữ trước khi trả lời', async () =
 
 test('không có giọng zh-CN thì hướng dẫn cài', async () => {
   const failed = { status: 'failed', reason: 'no-voice' } as const
-  const audio: AudioProvider = { play: () => Promise.resolve(failed), playUrl: () => Promise.resolve(failed), stop: () => undefined }
+  const audio: AudioProvider = { play: () => Promise.resolve(failed), playMeaning: () => Promise.resolve({ status: 'ended' }), playUrl: () => Promise.resolve(failed), stop: () => undefined }
   open('/bai/chao-hoi/nghe', { services: { audio } })
   expect(await screen.findByText('Máy chưa có giọng tiếng Trung')).toBeTruthy()
 })
@@ -101,10 +105,27 @@ test('từ chối micro thì báo rõ và vẫn học tiếp được', async ()
   expect(screen.getByText('2/10')).toBeTruthy()
 })
 
+test('luyện nói: nói theo hết bài rồi nói lại từ trí nhớ, chỉ thấy nghĩa', async () => {
+  const { user, play } = open('/bai/chao-hoi/noi')
+  const [first, second] = lesson.phrases
+  expect(screen.getByText(first.hanzi)).toBeTruthy()
+  for (const _ of lesson.phrases.slice(1)) await user.click(button('Câu tiếp'))
+  await user.click(button('Nói xong'))
+  await user.click(button('Nói từ trí nhớ'))
+  expect(screen.getByText(first.meaning)).toBeTruthy()
+  expect(screen.queryByText(first.hanzi)).toBeNull()
+  await user.click(button('Xem câu mẫu'))
+  expect(screen.getByText(first.hanzi)).toBeTruthy()
+  expect(play.mock.lastCall?.[0]).toEqual(first)
+  await user.click(button('Câu tiếp'))
+  expect(screen.getByText(second.meaning)).toBeTruthy()
+  expect(screen.queryByText(second.hanzi)).toBeNull()
+})
+
 test('ghi âm rồi phát mẫu trước, giọng mình sau', async () => {
   const recorder: Services['recorder'] = {
     unavailableReason: () => null,
-    start: () => Promise.resolve({ ok: true, recording: { stop: () => undefined, result: Promise.resolve(new Blob(['x'])) } }),
+    start: () => Promise.resolve({ ok: true, recording: { canAutoStop: false, stop: () => undefined, result: Promise.resolve(new Blob(['x'])) } }),
   }
   const { user, play, playUrl } = open('/bai/chao-hoi/noi', { services: { recorder } })
   await user.click(button('Bấm để ghi âm'))
@@ -116,7 +137,7 @@ test('ghi âm rồi phát mẫu trước, giọng mình sau', async () => {
 test('chạm đúp nút ghi âm thì chỉ cách ghi, không đưa bản ghi rỗng ra nghe', async () => {
   const recorder: Services['recorder'] = {
     unavailableReason: () => null,
-    start: () => Promise.resolve({ ok: true, recording: { stop: () => undefined, result: Promise.resolve(new Blob([])) } }),
+    start: () => Promise.resolve({ ok: true, recording: { canAutoStop: false, stop: () => undefined, result: Promise.resolve(new Blob([])) } }),
   }
   const { user } = open('/bai/chao-hoi/noi', { services: { recorder } })
   await user.click(button('Bấm để ghi âm'))
@@ -143,9 +164,20 @@ test('ôn tập: trả lời Quên thì thẻ quay lại trong cùng lượt', a
   await user.click(button(/^Quên/))
   await user.click(button('Xem đáp án'))
   await user.click(button(/^Dễ/))
-  expect(screen.getByText('Xong 2 lượt ôn')).toBeTruthy()
+  expect(screen.getByText('Xong lượt này: 2 câu trả lời')).toBeTruthy()
   expect(screen.getByText('Vừa quên 1 câu')).toBeTruthy()
   expect(store.saveCard).toHaveBeenCalledTimes(2)
+})
+
+test('ôn tập: câu từng quên thì hiện lại mẹo, câu chưa quên thì không', async () => {
+  const phrase = lesson.phrases.find(({ note }) => note)!
+  const cards = createCards([phrase.id], new Date(Date.now() - 1000)).slice(0, 1)
+  const { user } = open('/on-tap', { initial: { ...EMPTY, cards } })
+  await user.click(button('Xem đáp án'))
+  expect(screen.queryByText(phrase.note!)).toBeNull()
+  await user.click(button(/^Quên/))
+  await user.click(button('Xem đáp án'))
+  expect(screen.getByText(phrase.note!)).toBeTruthy()
 })
 
 test('ôn tập: bấm nhầm thì sửa lại được, lịch ôn trở về như cũ', async () => {
@@ -161,7 +193,7 @@ test('ôn tập: bấm nhầm thì sửa lại được, lịch ôn trở về n
     if (index > 0) await user.click(button('Xem đáp án'))
     await user.click(button(/^Dễ/))
   }
-  expect(screen.getByText(`Xong ${cards.length} lượt ôn`)).toBeTruthy()
+  expect(screen.getByText(`Xong lượt này: ${cards.length} câu trả lời`)).toBeTruthy()
   expect(screen.queryByText(/Vừa quên/)).toBeNull()
 })
 
@@ -175,7 +207,7 @@ test('ôn tập: bấm nhầm ở thẻ cuối vẫn sửa lại được', asyn
   await user.click(button(/^Nhớ/))
   await user.click(button('Xem đáp án'))
   await user.click(button(/^Dễ/))
-  expect(screen.getByText('Xong 2 lượt ôn')).toBeTruthy()
+  expect(screen.getByText('Xong lượt này: 2 câu trả lời')).toBeTruthy()
 })
 
 test('phím tắt: Enter đi tiếp, số để chọn, N để nghe', async () => {
@@ -187,19 +219,20 @@ test('phím tắt: Enter đi tiếp, số để chọn, N để nghe', async () 
   await user.keyboard('n')
   expect(play.mock.calls.length).toBe(before + 1)
   await user.keyboard('4')
-  expect(screen.getByText('Xong 1 lượt ôn')).toBeTruthy()
+  expect(screen.getByText('Xong lượt này: 1 câu trả lời')).toBeTruthy()
 })
 
 test('đóng vai: chọn sai được báo nghĩa, chọn đúng rồi mới đi tiếp', async () => {
   const { user, play } = open('/bai/chao-hoi/hoi-thoai')
   const { lines } = lesson.dialogue
   await user.click(button(/có gợi ý/))
-  await waitFor(() => expect(play).toHaveBeenCalledWith(lines[0], 'normal'))
+  await waitFor(() => expect(play).toHaveBeenCalledWith(lines[0], 'normal', 1))
   await user.click(button('Tiếp'))
-  expect(button('Chọn câu trả lời')).toHaveProperty('disabled', true)
+  expect(screen.getByText('Chọn câu trả lời')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Tôi nói rồi' })).toBeNull()
   const wrong = screen.getAllByRole('button').find((item) => item.className.includes('min-h-16') && item.textContent !== lines[1].pinyin)!
   await user.click(wrong)
-  expect(screen.getByText(/Chọn lại nhé/)).toBeTruthy()
+  expect(screen.getByText(/Câu vừa chọn nghĩa là/)).toBeTruthy()
   await user.click(button(lines[1].pinyin))
   expect(button('Tôi nói rồi')).toHaveProperty('disabled', false)
 })
@@ -213,16 +246,28 @@ test('đóng vai cách khó: chỉ hiện nghĩa cho tới khi xem câu mẫu', 
   expect(screen.getByText(lesson.dialogue.lines[1].hanzi)).toBeTruthy()
 })
 
-test('nhập sao lưu phải xác nhận rồi mới thay dữ liệu', async () => {
+const backupOf = (data: Snapshot) => new File([serializeBackup(data, new Date())], 'x.json', { type: 'application/json' })
+
+test('máy đang có tiến độ: nhập sao lưu phải xác nhận rồi mới thay', async () => {
   const data: Snapshot = { ...EMPTY, days: ['2026-01-01'] }
-  const { user, store } = open('/cai-dat')
-  const file = new File([serializeBackup(data, new Date())], 'x.json', { type: 'application/json' })
-  await user.upload(screen.getByLabelText('Nhập file sao lưu'), file)
+  const { user, store } = open('/cai-dat', { initial: { ...EMPTY, days: ['2026-01-05'] } })
+  await user.upload(screen.getByLabelText('Nhập file sao lưu'), backupOf(data))
   expect(await screen.findByText('Thay toàn bộ tiến độ hiện tại?')).toBeTruthy()
   expect(store.replaceAll).not.toHaveBeenCalled()
   await user.click(button('Thay'))
-  expect(await screen.findByText('Đã nhập xong tiến độ.')).toBeTruthy()
+  expect(await screen.findByText('Đã nhập xong: 0 thẻ, 1 ngày học.')).toBeTruthy()
   expect(store.replaceAll).toHaveBeenCalledWith(data)
+})
+
+test('máy mới còn trống: từ trang chủ tới chỗ nhập, chọn file là xong', async () => {
+  const data: Snapshot = { ...EMPTY, days: ['2026-01-01'] }
+  const { user, store } = open('/')
+  await user.click(await screen.findByRole('link', { name: 'Đã học trên máy khác? Nhập tiến độ' }))
+  await user.upload(await screen.findByLabelText('Nhập file sao lưu'), backupOf(data))
+  expect(await screen.findByText('Đã nhập xong: 0 thẻ, 1 ngày học.')).toBeTruthy()
+  expect(store.replaceAll).toHaveBeenCalledWith(data)
+  await user.click(screen.getByRole('link', { name: 'Học tiếp' }))
+  expect(screen.queryByText(/Đã học trên máy khác/)).toBeNull()
 })
 
 test('mọi bài trong lộ trình đều đã có nội dung, theo đúng thứ tự', () => {
@@ -286,6 +331,16 @@ test('luyện cặp âm dễ nhầm: có mẹo và nghe so sánh sau khi trả l
   expect(play.mock.calls.length).toBe(before + 1)
 })
 
+test('nghe nhầm thanh thì chỉ ngay cách phân biệt hai thanh đó', async () => {
+  const { user, play } = open('/luyen-thanh')
+  await user.click(button(/^Bốn thanh/))
+  const { hanzi } = play.mock.lastCall![0]
+  const spoken = toneSets.flatMap((set) => set.sounds).find((item) => item.hanzi === hanzi)!.pinyin
+  const wrongTone = toneOf(spoken) === 1 ? 4 : 1
+  await user.click(button(`Thanh ${wrongTone}`))
+  expect(screen.getByText(/Bấm để nghe so sánh/).textContent).toMatch(/^Thanh 1|^Cả hai đều bắt đầu cao/)
+})
+
 test('nghe nhầm thanh thì cuối lượt có âm đó để nghe lại, và luyện lại được ngay', async () => {
   const { user, play } = open('/luyen-thanh')
   await user.click(button(/^Bốn thanh/))
@@ -313,4 +368,23 @@ test('tắt chữ Hán thì bài học không hiện chữ Hán', async () => {
 test('bài không tồn tại thì báo rõ', () => {
   open('/bai/khong-co')
   expect(screen.getByText('Không tìm thấy bài này')).toBeTruthy()
+})
+
+test('luyện thanh trong từ hai âm: chọn sai thì chỉ cách phân biệt, cuối lượt nghe lại được từ đã nhầm', async () => {
+  const { user, play } = open('/luyen-thanh')
+  await user.click(button(/^Thanh trong từ hai âm/))
+  const words = twoSyllableWords(patterns)
+  const heard = () => words.find(({ hanzi }) => hanzi === play.mock.lastCall![0].hanzi)!
+  const missed = heard()
+  for (let question = 0; question < 10; question++) {
+    const right = heard().tones.join(' – ')
+    const options = screen.getAllByRole('button', { name: /^Thanh \d, thanh \d$/ })
+    expect(options).toHaveLength(4)
+    await user.click(options.find((option) => (option.textContent === right) === (question > 0))!)
+    if (question === 0) expect(screen.getAllByText(/^(Thanh \d .*\.|Cả hai đều .*)$/).length).toBeGreaterThan(0)
+    await user.click(button('Tiếp'))
+  }
+  expect(screen.getByText(/đúng 9\/10/)).toBeTruthy()
+  await user.click(button(missed.pinyin))
+  expect(play.mock.lastCall![0].hanzi).toBe(missed.hanzi)
 })

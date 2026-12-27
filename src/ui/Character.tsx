@@ -189,6 +189,25 @@ const LOOKS: Readonly<Record<CharacterId, Look>> = {
       </>
     ),
   },
+  tran: {
+    skin: '#f1c7a1',
+    outfit: '#3f7d74',
+    back: <path d="M48 96C40 46 70 28 100 28S160 46 152 96C154 112 150 122 144 126H56C50 122 46 112 48 96Z" fill="#4b2f27" />,
+    front: (
+      <>
+        <path d="M53 92C50 52 74 38 100 38S150 52 147 92C142 74 134 64 124 58C100 66 72 66 53 92Z" fill="#4b2f27" />
+        <circle cx="53" cy="110" r="4.5" fill="#fdfdfb" />
+        <circle cx="147" cy="110" r="4.5" fill="#fdfdfb" />
+      </>
+    ),
+    detail: (
+      <>
+        <path d="M78 156L100 204L122 156L112 151L100 168L88 151Z" fill={SHIRT} />
+        <path d="M78 156L70 176L88 186L100 214L112 186L130 176L122 156L100 204Z" fill="#2f625b" />
+        <rect x="126" y="188" width="26" height="12" rx="2" fill={SHIRT} />
+      </>
+    ),
+  },
 }
 
 const MOUTHS: Readonly<Record<Mood, ReactNode>> = {
@@ -248,6 +267,7 @@ const DISC: Readonly<Record<CharacterId, string>> = {
   'le-tan': '#f3dcc0',
   'duoc-si': '#cfe8de',
   'nhan-vien': '#cfe0f0',
+  tran: '#e3e6cf',
 }
 
 export function Avatar({ id, mood, className = 'size-14' }: { id: CharacterId; mood?: Mood; className?: string }) {

@@ -10,6 +10,7 @@ const PATTERNS: Readonly<Record<Effect, number | number[]>> = {
   dung: 15,
   sai: [40, 60, 40],
   xong: [20, 60, 20, 60, 50],
+  chuong: [400, 200, 400],
 }
 
 /** iPhone không cho trang web rung. Máy tính bàn có hàm này nhưng không có mô-tơ, nên chỉ tính máy cảm ứng. */

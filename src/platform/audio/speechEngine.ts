@@ -10,6 +10,11 @@ const TIMEOUT_PER_CHAR_MS = 1200
  * Chờ một chút rồi hủy lần nữa thì hết kẹt.
  */
 const SETTLE_MS = 60
+/**
+ * Safari: hủy câu cũ rồi đọc câu mới sau vài mili giây thì câu mới nhận nhầm tin "xong" của câu cũ. Tiếng vẫn phát nhưng
+ * trang không theo dõi được nữa. Không câu nào đọc xong nhanh hơn mức này, nên coi đó là tin nhầm: hủy rồi đọc lại.
+ */
+const STRAY_END_MS = 100
 
 const PREFERRED_VOICES = [/xiaoxiao|yunxi|xiaoyi/i, /google/i, /premium|enhanced|cao cấp|nâng cao/i, /ting-?ting/i]
 /** Giọng hiệu ứng của Apple, nghe không tự nhiên. */
@@ -28,6 +33,8 @@ export function chooseVoice<T extends Pick<SpeechSynthesisVoice, 'lang' | 'name'
   }
   return voices.filter((voice) => isMainlandMandarin(voice.lang)).toSorted((a, b) => score(a) - score(b))[0] ?? null
 }
+
+const isVietnamese = ({ lang }: Pick<SpeechSynthesisVoice, 'lang'>) => /^vi\b/i.test(lang.replace('_', '-'))
 
 function toFailure(code: SpeechSynthesisErrorCode): PlayResult {
   if (code === 'canceled' || code === 'interrupted') return { status: 'stopped' }
@@ -50,6 +57,9 @@ export function createSpeechEngine(
   let turn = 0
   let hasStarted = false
   let settled: Promise<unknown> | null = null
+
+  // Android chỉ bắt đầu nạp danh sách giọng khi có người hỏi. Hỏi sớm để lúc cần thì đã có.
+  synth?.getVoices()
 
   const findVoiceNow = () => (synth ? chooseVoice(synth.getVoices()) : null)
 
@@ -86,12 +96,13 @@ export function createSpeechEngine(
     settled = settling
   }
 
-  const speakWith = (voice: SpeechSynthesisVoice, text: string, speed: Speed, target: SpeechSynthesis) =>
+  const speakWith = (voice: SpeechSynthesisVoice, text: string, rate: number, pitch: number, target: SpeechSynthesis) =>
     new Promise<PlayResult>((resolve) => {
       const utterance = new SpeechSynthesisUtterance(text)
       utterance.voice = voice
       utterance.lang = voice.lang
-      utterance.rate = RATES[speed]
+      utterance.rate = rate
+      utterance.pitch = pitch
       const finish = (result: PlayResult) => {
         if (finishCurrent !== finish) return
         finishCurrent = null
@@ -99,6 +110,8 @@ export function createSpeechEngine(
         resolve(result)
       }
       const timer = setTimeout(() => {
+        // Nhắc tới utterance ở đây để nó được giữ lại tới khi đọc xong. Chrome có lúc dọn mất nó, và không báo 'end' nữa.
+        utterance.onend = null
         const isCurrent = finishCurrent === finish
         finish({ status: 'failed', reason: 'failed' })
         if (isCurrent) target.cancel()
@@ -108,8 +121,24 @@ export function createSpeechEngine(
       utterance.onstart = () => {
         if (finishCurrent === finish) hasStarted = true
       }
-      utterance.onend = () => finish({ status: 'ended' })
-      utterance.onerror = (event) => finish(toFailure(event.error))
+      const spokenAt = Date.now()
+      let hasRetried = false
+      let isWaiting = false
+      utterance.onend = () => {
+        const isStray = !hasStarted && !hasRetried && Date.now() - spokenAt < STRAY_END_MS
+        if (!isStray || finishCurrent !== finish) return finish({ status: 'ended' })
+        hasRetried = true
+        isWaiting = true
+        target.cancel()
+        setTimeout(() => {
+          isWaiting = false
+          if (finishCurrent === finish) target.speak(utterance)
+        }, SETTLE_MS)
+      }
+      utterance.onerror = (event) => {
+        // Tin 'canceled' lúc này là do mình vừa hủy để đọc lại.
+        if (!isWaiting) finish(toFailure(event.error))
+      }
       target.speak(utterance)
     })
 
@@ -123,9 +152,20 @@ export function createSpeechEngine(
     else if (hasStarted && !synth.speaking) finishCurrent({ status: 'stopped' })
   })
 
+  const findVietnameseVoice = () => synth?.getVoices().find(isVietnamese)
+
   return {
     stop,
-    async speak(text, speed) {
+    hasVietnamese: () => findVietnameseVoice() !== undefined,
+    async speakVietnamese(text) {
+      stop()
+      const voice = findVietnameseVoice()
+      if (!synth || !voice) return { status: 'failed', reason: 'no-voice' }
+      const myTurn = turn
+      while (settled) await settled
+      return myTurn === turn ? speakWith(voice, text, 1, 1, synth) : { status: 'stopped' }
+    },
+    async speak(text, speed, { pitch = 1, pace = 1 } = {}) {
       stop()
       if (!synth) return { status: 'failed', reason: 'unsupported' }
       if (isUntouched()) return { status: 'failed', reason: 'blocked' }
@@ -135,7 +175,7 @@ export function createSpeechEngine(
       while (settled) await settled
       if (myTurn !== turn) return { status: 'stopped' }
       if (!voice) return { status: 'failed', reason: 'no-voice' }
-      return speakWith(voice, text, speed, synth)
+      return speakWith(voice, text, speed === 'slow' ? RATES.slow : RATES.normal * pace, pitch, synth)
     },
     async voiceStatus(): Promise<VoiceStatus> {
       if (!synth) return { status: 'unsupported' }

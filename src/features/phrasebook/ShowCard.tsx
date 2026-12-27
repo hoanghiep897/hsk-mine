@@ -20,7 +20,7 @@ export function ShowCard({ entry, player, onClose }: { entry: Entry; player: Pla
     >
       <div className="mx-auto flex min-h-full max-w-lg flex-col px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <p className="text-center text-lg text-muted">{entry.meaning}</p>
-        <p lang="zh-CN" className="my-auto py-6 text-center text-6xl leading-tight font-bold break-words">
+        <p lang="zh-CN" className="my-auto py-6 text-center text-6xl leading-tight font-bold text-balance break-words">
           {entry.hanzi}
         </p>
         <PlayFailureNotice failure={player.failure} />

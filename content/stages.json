@@ -104,5 +104,51 @@
         "title": "Đến nhà bạn chơi"
       }
     ]
+  },
+  {
+    "id": "cong-tac",
+    "title": "Đi Hàng Châu",
+    "summary": "Tàu cao tốc, xem hàng, chốt đơn, kể chuyện",
+    "lessons": [
+      {
+        "id": "tau-cao-toc",
+        "title": "Đi tàu cao tốc"
+      },
+      {
+        "id": "xem-hang",
+        "title": "Xem hàng ở xưởng"
+      },
+      {
+        "id": "chot-don",
+        "title": "Chốt đơn hàng"
+      },
+      {
+        "id": "ke-chuyen",
+        "title": "Kể chuyện đã qua"
+      }
+    ]
+  },
+  {
+    "id": "song-o-day",
+    "title": "Sống như người ở đây",
+    "summary": "Quét mã, đổi hàng, cắt tóc, ngân hàng",
+    "lessons": [
+      {
+        "id": "tra-tien",
+        "title": "Trả tiền bằng điện thoại"
+      },
+      {
+        "id": "doi-hang",
+        "title": "Đổi hàng, trả hàng"
+      },
+      {
+        "id": "cat-toc",
+        "title": "Đi cắt tóc"
+      },
+      {
+        "id": "ngan-hang",
+        "title": "Ở ngân hàng"
+      }
+    ]
   }
 ]

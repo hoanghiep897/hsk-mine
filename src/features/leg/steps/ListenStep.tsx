@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Phrase } from '../../../core/content/schema'
 import { BigListenButton } from '../../shared/BigListenButton'
+import { ChosenPhrase } from '../../shared/ChosenPhrase'
 import { isClipPlaying, ListenButtons } from '../../shared/ListenButtons'
 import { OptionButton } from '../../shared/OptionButton'
 import { UtteranceView } from '../../shared/PhraseDetails'
@@ -25,12 +26,13 @@ export function ListenStep({ step, player, onResult, onNext }: StepProps<'nghe'>
         <div className="step-in space-y-6">
           <UtteranceView item={phrase} isPlaying={isClipPlaying(player, phrase.id)} />
           <ListenButtons player={player} name={phrase.id} clip={phrase} />
+          {!isCorrect && <ChosenPhrase phrase={chosen} player={player} />}
           {!isCorrect && phrase.note && <p className="leading-relaxed">{phrase.note}</p>}
         </div>
         <VerdictFooter
           isCorrect={isCorrect}
           title={isCorrect ? 'Đúng rồi!' : 'Chưa đúng'}
-          detail={isCorrect ? undefined : `Bạn chọn: ${chosen.meaning} Nghe lại một lần nhé.`}
+          detail={isCorrect ? undefined : 'Nghe hai câu cạnh nhau xem khác chỗ nào.'}
           onNext={onNext}
         />
       </>
@@ -42,7 +44,7 @@ export function ListenStep({ step, player, onResult, onNext }: StepProps<'nghe'>
       <div className="my-5 short:my-3">
         <BigListenButton player={player} name={phrase.id} clip={phrase} />
       </div>
-      <div className="mt-auto space-y-3 short:space-y-2">
+      <div className="mt-auto grid gap-3 short:gap-2 sideways:grid-cols-2">
         {options.map((option) => (
           <OptionButton key={option.id} state="open" onChoose={() => choose(option)}>
             {option.meaning}

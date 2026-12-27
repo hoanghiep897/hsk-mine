@@ -2,9 +2,7 @@ import { Link } from 'react-router'
 import { useLearner } from '../../app/learner'
 import { findEpisode, findLesson, lessons, stages } from '../../core/content/loadContent'
 import type { Lesson, Stage } from '../../core/content/schema'
-import {
-  currentStreak, daysAway, doneParts, isLessonDone, nextPathPart, PATH_PARTS, todayLesson, weekDays,
-} from '../../core/progress/progress'
+import { PATH_PARTS, daysAway, doneParts, isLessonDone, nextPathPart, stageProgress, todayLesson } from '../../core/progress/progress'
 import { nearestMilestone } from '../../core/progress/milestones'
 import { dueCards, REVIEW_ROUND } from '../../core/srs/scheduler'
 import { ButtonLink } from '../../ui/Button'
@@ -17,12 +15,17 @@ import { learnedPhrases, TOTAL_PHRASES } from '../shared/learned'
 import { useMilestones } from '../shared/useMilestones'
 import { useStepsLeft } from '../leg/drafts'
 import { BackupReminder } from './BackupReminder'
+import { CallCard } from './CallCard'
 import { BringProgressCard, InstallCard, OtherAppNotice } from './InstallCard'
 import { LONG_BREAK_DAYS, WelcomeBack } from './WelcomeBack'
 import { TodayCard } from './TodayCard'
+import { WeekCard } from './WeekCard'
 import { lessonPath, pathPartPath, pathPartTitle } from '../shared/lessonParts'
 
-const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const
+/** Cầm ngang máy thì tranh nằm cạnh chữ, để nút học không bị đẩy khỏi màn. */
+const HERO = 'overflow-hidden rounded-3xl bg-brand text-on-brand sideways:flex'
+const HERO_SCENE = 'aspect-[400/220] sideways:aspect-auto sideways:w-2/5!'
+
 
 function PathDots({ lessonId, className }: { lessonId: string; className: string }) {
   const { lessons: progress } = useLearner()
@@ -44,9 +47,9 @@ function ContinueCard({ lesson }: { lesson: Lesson }) {
   const stepsLeft = useStepsLeft(lesson.id, PATH_PARTS.indexOf(next))
   const isFirstTime = progress.length === 0 && stepsLeft === null
   return (
-    <section className="overflow-hidden rounded-3xl bg-brand text-on-brand">
-      <Scene place={episode.place} partner={episode.partner} className="aspect-[400/220]" />
-      <div className="p-5">
+    <section className={HERO}>
+      <Scene place={episode.place} partner={episode.partner} className={HERO_SCENE} />
+      <div className="p-5 sideways:min-w-0 sideways:flex-1">
         <p className="text-base">
           Tập {lesson.order}: {lesson.title}
         </p>
@@ -66,35 +69,6 @@ function ContinueCard({ lesson }: { lesson: Lesson }) {
           <Icon name="next" />
         </Link>
       </div>
-    </section>
-  )
-}
-
-function Week() {
-  const { days } = useLearner()
-  const now = new Date()
-  const streak = currentStreak(days, now)
-  return (
-    <section className="mt-5 rounded-3xl bg-surface p-4">
-      <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
-          <Icon name="flame" className={`size-6 ${streak > 0 ? 'text-sun' : 'text-line'}`} />
-          {streak > 0 ? `${streak} ngày liền` : 'Học hôm nay để thắp lửa'}
-        </h2>
-      </div>
-      <ol className="mt-3 flex justify-between">
-        {weekDays(days, now).map(({ isStudied, isToday }, index) => (
-          <li key={WEEKDAYS[index]} className={`flex flex-col items-center gap-1 text-sm ${isToday ? 'font-bold' : 'text-muted'}`}>
-            {WEEKDAYS[index]}
-            <span
-              className={`grid size-8 max-[360px]:size-7 place-items-center rounded-full ${isStudied ? 'bg-sun text-[#231f2e]' : 'bg-sunken'} ${isToday ? 'ring-2 ring-brand ring-offset-1 ring-offset-surface' : ''}`}
-            >
-              {isStudied && <Icon name="check" className="size-5" />}
-              <span className="sr-only">{isStudied ? 'đã học' : 'chưa học'}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
     </section>
   )
 }
@@ -131,7 +105,7 @@ function EpisodeRow({ lesson }: { lesson: Lesson }) {
         to={lessonPath(lesson.id)}
         className="flex items-center gap-4 rounded-2xl bg-surface p-2.5 pr-4 transition-transform active:scale-[0.98]"
       >
-        <Scene place={episode.place} partner={episode.partner} className="still h-20 w-28! max-[360px]:w-20! shrink-0 rounded-xl" />
+        <Scene place={episode.place} partner={episode.partner} className="still h-20 w-[min(7rem,28vw)]! shrink-0 rounded-xl" />
         <span className="min-w-0 flex-1">
           <span className="block text-base text-muted">Tập {lesson.order}</span>
           <span className="block text-lg leading-tight font-bold">{episode.title}</span>
@@ -146,13 +120,29 @@ function EpisodeRow({ lesson }: { lesson: Lesson }) {
   )
 }
 
+/** Bài trộn ở cuối mỗi phần. Ai đã biết sẵn thì làm bài này để bỏ qua cả phần. */
+function StageTestRow({ stage, hasStarted }: { stage: Stage; hasStarted: boolean }) {
+  const isPassed = useLearner().settings.passedStages.includes(stage.id)
+  return (
+    <li>
+      <Link to={`/thu-suc/${stage.id}`} className="flex min-h-16 items-center gap-4 rounded-2xl bg-sunken px-4 py-2 transition-transform active:scale-[0.98]">
+        <Icon name="star" className={`size-6 ${isPassed ? 'text-sun-ink' : 'text-brand'}`} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg leading-tight font-bold">Thử sức cuối phần</span>
+          <span className="block text-base leading-tight text-muted">
+            {isPassed ? 'Đã đạt. Làm lại lúc nào cũng được' : hasStarted ? 'Nghe và nói trộn cả phần' : 'Biết phần này rồi? Đạt là được bỏ qua'}
+          </span>
+        </span>
+        {isPassed ? <Icon name="check" className="size-6 text-good" /> : <Icon name="next" className="size-5 text-muted" />}
+      </Link>
+    </li>
+  )
+}
+
 /** Chỉ mở sẵn phần đang học. Các phần khác gập lại để danh sách không dài. */
 function StageSection({ stage, isCurrent }: { stage: Stage; isCurrent: boolean }) {
   const { lessons: progress } = useLearner()
-  const doneCount = stage.lessons.filter(({ id }) => {
-    const lesson = findLesson(id)
-    return lesson && isLessonDone(lesson, progress)
-  }).length
+  const { done, total } = stageProgress(stage, lessons, progress)
   return (
     <details open={isCurrent} className="group border-b border-line py-3">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
@@ -162,8 +152,8 @@ function StageSection({ stage, isCurrent }: { stage: Stage; isCurrent: boolean }
           </span>
           <span className="block text-base text-muted">{stage.summary}</span>
         </span>
-        <span className={`text-base ${doneCount === stage.lessons.length ? 'font-bold text-good' : 'text-muted'}`}>
-          {doneCount}/{stage.lessons.length} tập
+        <span className={`text-base ${done === total ? 'font-bold text-good' : 'text-muted'}`}>
+          {done}/{total} tập
         </span>
         <Icon name="next" className="size-5 text-muted transition-transform group-open:rotate-90" />
       </summary>
@@ -178,6 +168,7 @@ function StageSection({ stage, isCurrent }: { stage: Stage; isCurrent: boolean }
             </li>
           )
         })}
+        <StageTestRow stage={stage} hasStarted={done > 0} />
       </ul>
     </details>
   )
@@ -186,13 +177,13 @@ function StageSection({ stage, isCurrent }: { stage: Stage; isCurrent: boolean }
 /** Học hết truyện: vẫn có đúng một việc rõ ràng để làm mỗi ngày. */
 function StoryDone({ dueCount }: { dueCount: number }) {
   return (
-    <section className="overflow-hidden rounded-3xl bg-brand text-on-brand">
-      <Scene place="gap-mat" partner="lan" minhMood="mung" partnerMood="mung" className="aspect-[400/220]" />
-      <div className="p-5">
+    <section className={HERO}>
+      <Scene place="gap-mat" partner="lan" minhMood="mung" partnerMood="mung" className={HERO_SCENE} />
+      <div className="p-5 sideways:min-w-0 sideways:flex-1">
         <h2 className="text-3xl font-bold">Bạn đã đi hết câu chuyện</h2>
         <p className="mt-1">Giữ tiếng Trung bằng vài phút mỗi ngày.</p>
-        <ButtonLink to={dueCount > 0 ? '/on-tap' : '/tinh-huong'} className="mt-4 w-full bg-on-brand! text-brand!">
-          {dueCount > 0 ? `Ôn ${Math.min(dueCount, REVIEW_ROUND)} thẻ` : 'Thử tình huống bất ngờ'}
+        <ButtonLink to={dueCount > 0 ? '/on-tap' : '/dap-ngay'} className="mt-4 w-full bg-on-brand! text-brand!">
+          {dueCount > 0 ? `Ôn ${Math.min(dueCount, REVIEW_ROUND)} thẻ` : 'Nghe rồi đáp ngay'}
         </ButtonLink>
       </div>
     </section>
@@ -233,8 +224,14 @@ export function HomePage() {
       ) : (
         <StoryDone dueCount={due} />
       )}
+      {cards.length === 0 && progress.length === 0 && (
+        <Link to={`/thu-suc/${stages[0].id}`} className="mt-3 flex min-h-12 items-center justify-center text-center font-bold text-brand">
+          Đã biết chút tiếng Trung? Thử sức
+        </Link>
+      )}
+      <CallCard />
       <TodayCard />
-      <Week />
+      <WeekCard />
       <InstallCard />
       <BringProgressCard />
       <BackupReminder />

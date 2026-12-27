@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
-  answerCard, ANSWERS, createCards, dueCards, forgottenPhraseIds, formatInterval, nextReviewAt, previewIntervals, reviewCardSchema, shouldRepeatInSession,
+  isReviewEnough, needsSecondRound,
+  answerCard, cardsToReviewSoon, ANSWERS, createCards, createKnownCards, dueCards, forgottenPhraseIds, formatInterval, nextReviewAt, previewIntervals, reviewCardSchema, shouldRepeatInSession, type ReviewCard,
 } from './scheduler'
 
 const NOW = new Date('2026-01-10T08:00:00.000Z')
@@ -109,8 +110,61 @@ describe('hẹn theo ngày, không theo giờ', () => {
 
   test('chưa có thẻ thì không có lần ôn kế tiếp', () => expect(nextReviewAt([])).toBeUndefined())
 
+  test('ôn lúc nửa đêm được tính như ôn trước nửa đêm', () => {
+    const first = answerCard(createCards(['p1'], at(1, 20))[0], 'nho', at(1, 20))
+    const late = answerCard(first, 'nho', new Date(2026, 0, 3, 0, 30))
+    expect(late.scheduledDays).toBe(answerCard(first, 'nho', at(2, 23)).scheduledDays)
+    expect(nextReviewAt([late])).toEqual(at(2 + late.scheduledDays, 4))
+  })
+
   test('ôn lúc 6 giờ sáng hôm sau được tính là đã qua một ngày, như ôn buổi tối', () => {
     const first = answerCard(createCards(['p1'], at(1, 20))[0], 'nho', at(1, 20))
     expect(answerCard(first, 'nho', at(2, 6)).scheduledDays).toBe(answerCard(first, 'nho', at(2, 20)).scheduledDays)
   })
+})
+
+test('câu vừa sai khi chơi được dời về sáng mai, giữ nguyên độ nhớ', () => {
+  const now = new Date(2026, 0, 10, 20)
+  const cards = createCards(['sai', 'dung'], now).map((card) => ({ ...answerCard(card, 'de', now), due: new Date(2026, 1, 20).toISOString() }))
+  const sooner = cardsToReviewSoon(cards, ['sai', 'khong-co-the'], 'noi', now)
+  expect(sooner).toEqual([{ ...cards.find(({ id }) => id === 'sai:noi'), due: new Date(2026, 0, 11, 4).toISOString() }])
+  // Thẻ đã tới hạn hoặc sắp tới hạn thì không bị đẩy lùi.
+  expect(cardsToReviewSoon(createCards(['sai'], now), ['sai'], 'noi', now)).toEqual([])
+  expect(cardsToReviewSoon(sooner, ['sai'], 'noi', now)).toEqual([])
+})
+
+describe('ôn bao nhiêu là đủ trong ngày', () => {
+  const now = new Date(2026, 0, 10, 20)
+  const lastWeek = new Date(2026, 0, 3, 20)
+  /** Thẻ đã nhớ một lần từ tuần trước, đang tới hạn. */
+  const old = (count: number) =>
+    createCards(Array.from({ length: count / 2 }, (_, index) => `c${index}`), lastWeek).map((card) => answerCard(card, 'nho', lastWeek))
+  const review = (cards: readonly ReviewCard[], count: number) =>
+    cards.map((card, index) => (index < count ? answerCard(card, 'nho', now) : card))
+
+  test('còn ít thẻ thì một lượt là đủ', () => {
+    expect(isReviewEnough(review(old(60), 20), now)).toBe(true)
+  })
+  test('còn hơn 40 thẻ thì cần lượt thứ hai, xong lượt đó là đủ dù còn bao nhiêu', () => {
+    const cards = old(200)
+    expect(needsSecondRound(cards, now)).toBe(false)
+    expect(needsSecondRound(review(cards, 20), now)).toBe(true)
+    expect(isReviewEnough(review(cards, 40), now)).toBe(true)
+  })
+  test('vừa học xong một chặng thì chưa tính là đã ôn', () => {
+    const fresh = createCards(['moi-1', 'moi-2'], now).map((card) => answerCard(card, 'nho', now))
+    expect(needsSecondRound([...old(100), ...fresh], now)).toBe(false)
+  })
+})
+
+test('bỏ qua cả khóa một lần thì mỗi ngày cũng chỉ thêm 12 thẻ, phần sau xếp tiếp phần trước', () => {
+  const now = new Date(2026, 0, 5, 9)
+  const ids = Array.from({ length: 240 }, (_, index) => `cau-${index}`)
+  const first = createKnownCards(ids.slice(0, 100), [], now)
+  const all = [...first, ...createKnownCards(ids, first, now)]
+  expect(all).toHaveLength(480)
+  expect(new Set(all.map(({ id }) => id)).size).toBe(480)
+  const perDay = [...Map.groupBy(all, ({ due }) => due).values()].map((day) => day.length)
+  expect(Math.max(...perDay)).toBe(12)
+  expect(dueCards(all, now)).toEqual([])
 })

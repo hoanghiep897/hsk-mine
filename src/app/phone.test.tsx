@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import { lessons } from '../core/content/loadContent'
 import { createCards } from '../core/srs/scheduler'
@@ -15,8 +15,8 @@ const learned = { ...EMPTY, cards: createCards(lessons[0].phrases.map((phrase) =
 test('đóng bài thì lùi về trang trước, bấm back không mở lại bài vừa đóng', async () => {
   const { user } = openApp('/')
   await user.click(link('Luyện tập'))
-  await user.click(await screen.findByRole('link', { name: /Nghe số, giá, giờ/ }))
-  await heading('Nghe số, giá, giờ')
+  await user.click(await screen.findByRole('link', { name: /Số, giá, ngày giờ/ }))
+  await heading('Số, giá, ngày giờ')
   await user.click(screen.getAllByRole('link', { name: 'Luyện tập' })[0])
   await heading('Luyện tập')
   pressBack()
@@ -35,8 +35,8 @@ test('xem qua nhiều mục rồi bấm back thì về Học', async () => {
 
 test('chạm đúp vào mục Học chỉ lùi một lần', async () => {
   const { user } = openApp('/luyen-tap')
-  await user.click(link(/Nghe số, giá, giờ/))
-  await heading('Nghe số, giá, giờ')
+  await user.click(link(/Số, giá, ngày giờ/))
+  await heading('Số, giá, ngày giờ')
   const go = vi.spyOn(history, 'go')
   act(() => {
     const back = screen.getAllByRole('link', { name: 'Luyện tập' })[0]
@@ -51,11 +51,11 @@ test('chạm đúp vào mục Học chỉ lùi một lần', async () => {
 test('back giữa lượt nghe số thì về danh sách, không văng ra ngoài', async () => {
   const { user } = openApp('/')
   await user.click(link('Luyện tập'))
-  await user.click(await screen.findByRole('link', { name: /Nghe số, giá, giờ/ }))
+  await user.click(await screen.findByRole('link', { name: /Số, giá, ngày giờ/ }))
   await user.click(await screen.findByRole('button', { name: /Nghe giờ/ }))
   expect(await screen.findByText('Mấy giờ?')).toBeTruthy()
   pressBack()
-  expect(await heading('Nghe số, giá, giờ')).toBeTruthy()
+  expect(await heading('Số, giá, ngày giờ')).toBeTruthy()
 })
 
 test('back giữa chặng thì hỏi trước, chọn Thoát mới rời', async () => {
@@ -64,7 +64,7 @@ test('back giữa chặng thì hỏi trước, chọn Thoát mới rời', async
   await user.click(await screen.findByRole('button', { name: /Bắt đầu|Vào học|Tiếp/ }))
   pressBack()
   expect(await heading('Dừng ở đây?')).toBeTruthy()
-  await user.click(button('Học tiếp'))
+  await user.click(await screen.findByRole('button', { name: 'Học tiếp' }))
   await waitFor(() => expect(screen.queryByRole('heading', { name: 'Dừng ở đây?' })).toBeNull())
   pressBack()
   await user.click(await screen.findByRole('button', { name: 'Thoát' }))
@@ -101,7 +101,7 @@ test('back giữa lượt ôn thì hỏi, còn bấm Đóng thì thoát luôn', 
   await user.click(button(/^Dễ/))
   pressBack()
   expect(await screen.findByText(/Các thẻ đã trả lời vẫn được tính/)).toBeTruthy()
-  await user.click(button('Học tiếp'))
+  await user.click(await screen.findByRole('button', { name: 'Học tiếp' }))
   await user.click(link('Đóng'))
   expect(await heading('Luyện tập')).toBeTruthy()
 })
@@ -126,6 +126,27 @@ test('trả lời thì rung, kể cả khi tắt âm báo', async () => {
   expect(silent.sounds).not.toHaveBeenCalled()
 })
 
+test('Cài đặt chỉ cách nhắc học bằng báo thức, đúng loại điện thoại', () => {
+  openApp('/cai-dat', EMPTY, { device: 'iphone' })
+  expect(screen.getByRole('heading', { name: 'Nhắc học mỗi ngày' })).toBeTruthy()
+  expect(screen.getByText(/mục Lặp lại/)).toBeTruthy()
+})
+
+test('máy tính thì không hiện cách đặt báo thức', () => {
+  openApp('/cai-dat', EMPTY, { device: 'windows' })
+  expect(screen.queryByRole('heading', { name: 'Nhắc học mỗi ngày' })).toBeNull()
+})
+
+test.each([
+  ['/nghe-len', 'Luyện tập'],
+  ['/album', 'Học'],
+  ['/bai/chao-hoi', 'Học'],
+])('trang con %s làm sáng mục %s ở thanh đáy', (path, label) => {
+  openApp(path)
+  const lit = within(screen.getByRole('navigation')).getAllByRole('link').filter((link) => link.classList.contains('text-brand'))
+  expect(lit.map((link) => link.textContent)).toEqual([label])
+})
+
 test('tắt rung trong Cài đặt', async () => {
   const { user, store } = openApp('/cai-dat')
   await user.click(screen.getByRole('switch', { name: 'Rung khi trả lời' }))
@@ -133,13 +154,21 @@ test('tắt rung trong Cài đặt', async () => {
 })
 
 test('máy thiếu giọng Trung: trang chủ báo ngay, chỉ hiện cách cài của máy đang dùng', async () => {
-  openApp('/', EMPTY, { speech: { voiceStatus: () => Promise.resolve({ status: 'missing' }) } })
+  openApp('/', EMPTY, { speech: { voiceStatus: () => Promise.resolve({ status: 'missing' }), hasVietnamese: () => false } })
   const notice = await screen.findByRole('alert')
   expect(notice.textContent).toContain('công cụ của Google')
   expect(notice.textContent).not.toContain('Tingting')
 })
 
 test('không nhận ra loại máy thì hiện cách cài của mọi máy', async () => {
-  openApp('/cai-dat', EMPTY, { device: 'khac', speech: { voiceStatus: () => Promise.resolve({ status: 'missing' }) } })
+  openApp('/cai-dat', EMPTY, { device: 'khac', speech: { voiceStatus: () => Promise.resolve({ status: 'missing' }), hasVietnamese: () => false } })
   expect((await screen.findByRole('alert')).textContent).toMatch(/iPhone.*Android.*Mac.*Windows/)
+})
+
+test('chọn tốc độ giọng đọc trong Cài đặt thì nghe thử theo tốc độ đó và được lưu lại', async () => {
+  const { user, play, store } = openApp('/cai-dat')
+  await user.click(screen.getByRole('radio', { name: 'Chậm rãi' }))
+  expect(store.saveSettings.mock.lastCall?.[0]).toMatchObject({ pace: 'cham' })
+  await user.click(await screen.findByRole('button', { name: 'Nghe thử' }))
+  expect(play.mock.lastCall?.slice(1)).toEqual(['normal', 0.8])
 })

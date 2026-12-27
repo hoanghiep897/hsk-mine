@@ -1,87 +1,31 @@
 import { useState } from 'react'
 import { useLearner } from '../../app/learner'
-import { usePlayer } from '../../app/usePlayer'
-import { pairSets, toneSets } from '../../core/content/loadContent'
-import type { DrillSound, Lesson, PairSet } from '../../core/content/schema'
-import { buildSetQuestions, type Question } from '../../core/practice/quiz'
+import { pairSets } from '../../core/content/loadContent'
+import type { DrillSound } from '../../core/content/schema'
 import { BackLink } from '../../ui/BackLink'
 import { Button } from '../../ui/Button'
 import { TabPage } from '../../ui/Shell'
 import { Icon } from '../../ui/icons'
-import { PlayFailureNotice } from '../shared/audioMessages'
-import { lessonPath } from '../shared/lessonParts'
-import { PartDone } from '../shared/PartDone'
-import { ToneQuiz, type ToneQuizMode } from './ToneQuiz'
+import { MissedSounds } from './MissedSounds'
+import {
+  missedSounds,
+  missedWords,
+  SPEAK_TITLE,
+  startPairs,
+  startSpeaking,
+  startTones,
+  startWords,
+  unspokenSounds,
+  WORD_TITLE,
+  type Missed,
+  type Round,
+} from './rounds'
+import { ToneQuiz } from './ToneQuiz'
+import { ToneSpeakQuiz } from './ToneSpeakQuiz'
+import { WordToneQuiz } from './WordToneQuiz'
 
-const QUESTION_COUNT = 10
-
-type Round = { again: () => Round; mode: ToneQuizMode; title: string; questions: readonly Question<DrillSound>[]; missed: readonly DrillSound[] | null }
-
-const startTones = (): Round => ({
-  again: startTones,
-  mode: 'thanh',
-  title: 'Nghe và chọn thanh',
-  questions: buildSetQuestions(toneSets, QUESTION_COUNT),
-  missed: null,
-})
-const startPairs = (group: PairSet['group']): Round => ({
-  again: () => startPairs(group),
-  mode: 'cap-am',
-  title: `Phân biệt ${group}`,
-  questions: buildSetQuestions(pairSets.filter((set) => set.group === group), QUESTION_COUNT),
-  missed: null,
-})
 const tipOf = (sound: DrillSound) => pairSets.find((set) => set.sounds.includes(sound))?.tip
 const groups = [...new Set(pairSets.map((set) => set.group))]
-
-type DoneRound = Round & { missed: readonly DrillSound[] }
-const isDone = (round: Round): round is DoneRound => round.missed !== null
-
-const scoreText = ({ missed, questions }: DoneRound) => `Đúng ${questions.length - missed.length}/${questions.length}`
-
-/** Các âm vừa nghe nhầm, chạm để nghe lại. */
-function MissedSounds({ missed }: { missed: readonly DrillSound[] }) {
-  const player = usePlayer()
-  if (missed.length === 0) return null
-  return (
-    <div className="mt-4">
-      <h2 className="text-lg font-bold">Nghe lại âm đã nhầm</h2>
-      <PlayFailureNotice failure={player.failure} />
-      <div className="mt-2 flex flex-wrap gap-2">
-        {[...new Set(missed)].map((sound) => (
-          <Button key={sound.id} variant="secondary" icon="play" onClick={() => void player.play(sound.id, sound)}>
-            {sound.pinyin}
-          </Button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/** Phần luyện thanh trong một bài. */
-export function LessonTonesPage({ lesson }: { lesson: Lesson }) {
-  const { finishPart } = useLearner()
-  const [round, setRound] = useState(startTones)
-  if (isDone(round)) {
-    return (
-      <PartDone title={round.title} lesson={lesson} headline={scoreText(round)}>
-        <MissedSounds missed={round.missed} />
-      </PartDone>
-    )
-  }
-  return (
-    <ToneQuiz
-      mode={round.mode}
-      title={round.title}
-      closeTo={lessonPath(lesson.id)}
-      questions={round.questions}
-      onDone={(missed) => {
-        setRound({ ...round, missed })
-        finishPart(lesson, 'thanh')
-      }}
-    />
-  )
-}
 
 function Choice({ title, detail, onStart }: { title: string; detail: string; onStart: () => void }) {
   return (
@@ -97,45 +41,57 @@ function Choice({ title, detail, onStart }: { title: string; detail: string; onS
   )
 }
 
+function RoundResult({ round, missed, onAgain }: { round: Round; missed: Missed; onAgain: () => void }) {
+  return (
+    <section className="mt-4 rounded-3xl bg-surface p-4">
+      <p role="status" className="text-xl font-bold">
+        {round.title}: {missed.score.toLowerCase()}
+      </p>
+      <MissedSounds {...missed} />
+      <Button className="mt-4 w-full" onClick={onAgain}>
+        Luyện lại
+      </Button>
+    </section>
+  )
+}
+
+function RunningRound({ round, onClose, onDone }: { round: Round; onClose: () => void; onDone: (missed: Missed) => void }) {
+  const shared = { title: round.title, closeTo: '/luyen-tap', onClose }
+  if (round.mode === 'tu') return <WordToneQuiz {...shared} questions={round.questions} onDone={(missed) => onDone(missedWords(missed))} />
+  if (round.mode === 'noi') return <ToneSpeakQuiz {...shared} sounds={round.questions} onDone={(result) => onDone(unspokenSounds(result))} />
+  return (
+    <ToneQuiz
+      {...shared}
+      mode={round.mode}
+      questions={round.questions}
+      tipOf={round.mode === 'cap-am' ? tipOf : undefined}
+      onDone={(missed) => onDone(missedSounds(missed))}
+    />
+  )
+}
+
 /** Luyện tự do, mở từ thanh điều hướng. */
 export function TonesPage() {
-  const { finishTask } = useLearner()
+  const { finishGame } = useLearner()
   const [round, setRound] = useState<Round | null>(null)
-  if (round && !isDone(round)) {
-    return (
-      <ToneQuiz
-        mode={round.mode}
-        title={round.title}
-        closeTo="/luyen-tap"
-        onClose={() => setRound(null)}
-        questions={round.questions}
-        tipOf={round.mode === 'cap-am' ? tipOf : undefined}
-        onDone={(missed) => {
-          setRound({ ...round, missed })
-          finishTask('choi')
-          scrollTo(0, 0)
-        }}
-      />
-    )
+  if (round && !round.missed) {
+    const finish = (missed: Missed) => {
+      setRound({ ...round, missed })
+      finishGame('/luyen-thanh')
+      scrollTo(0, 0)
+    }
+    return <RunningRound round={round} onClose={() => setRound(null)} onDone={finish} />
   }
   return (
     <TabPage>
       <BackLink to="/luyen-tap">Luyện tập</BackLink>
-      <h1 className="mt-2 text-4xl font-bold">Luyện thanh</h1>
-      <p className="mt-2 text-xl">Nghe một âm rồi chọn đúng âm vừa nghe.</p>
-      {round && (
-        <section className="mt-4 rounded-3xl bg-surface p-4">
-          <p role="status" className="text-xl font-bold">
-            {round.title}: {scoreText(round).toLowerCase()}
-          </p>
-          <MissedSounds missed={round.missed} />
-          <Button className="mt-4 w-full" onClick={() => setRound(round.again())}>
-            Luyện lại
-          </Button>
-        </section>
-      )}
+      <h1 className="mt-2 text-4xl font-bold">Thanh và âm khó</h1>
+      <p className="mt-2 text-xl">Tập nói để thấy giọng mình lên hay xuống. Hoặc nghe rồi đoán.</p>
+      {round?.missed && <RoundResult round={round} missed={round.missed} onAgain={() => setRound(round.again())} />}
       <ul className="mt-6 border-b border-line">
         <Choice title="Bốn thanh" detail="Thanh 1, 2, 3, 4" onStart={() => setRound(startTones())} />
+        <Choice title={SPEAK_TITLE} detail="Nói theo rồi xem giọng mình đi lên hay xuống" onStart={() => setRound(startSpeaking())} />
+        <Choice title={WORD_TITLE} detail="Khó hơn: nghe cả từ, chọn thanh của hai âm" onStart={() => setRound(startWords())} />
         {groups.map((group) => (
           <Choice
             key={group}
