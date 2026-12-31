@@ -3,6 +3,7 @@ import type { Phrase } from '../../core/content/schema'
 import { openCalls } from '../../core/practice/calls'
 import { foundEnds, isMissionOpen } from '../../core/practice/missions'
 import { isOverheardOpen, overheardId } from '../../core/practice/overheard'
+import { isCloseListeningOpen } from '../../core/practice/closeListening'
 import { countUnsaid } from '../../core/practice/patterns'
 import { MIN_REPLIES, replyQuestions } from '../../core/practice/quickReply'
 import { MIN_SITUATIONS, situationQuestions } from '../../core/practice/situations'
@@ -78,6 +79,10 @@ export const GAMES: readonly Game[] = [
     to: '/nghe-so', icon: 'number', title: 'Số, giá, ngày giờ', detail: 'Nghe rồi gõ lại, hoặc nhìn số rồi nói', skill: 'nghe', isPlayableEarly: true,
     // Học số ở tập 3 rồi mới gợi ý, dù lúc nào cũng vào chơi được.
     isOpen: (learned) => learned.some((phrase) => phrase.id === 'l03-bao-nhieu-tien'),
+  },
+  {
+    to: '/nghe-ky', icon: 'search', title: 'Nghe kỹ từng từ', detail: 'Cả câu giống nhau, chỉ khác một từ. Từ nào?', skill: 'nghe',
+    isOpen: (learned) => isCloseListeningOpen(patterns, new Set(learned.map(({ id }) => id))),
   },
   {
     to: '/thu-thach', icon: 'flame', title: 'Thử thách 60 giây', detail: 'Nghe và chọn nghĩa thật nhanh', skill: 'nghe',

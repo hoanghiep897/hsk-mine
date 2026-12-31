@@ -3,6 +3,7 @@ import { act, cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { lessons, messages, overheard, replies, situations } from '../core/content/loadContent'
+import { CLOSE_ROUND } from '../core/practice/closeListening'
 import { sayPrice } from '../core/practice/numbers'
 import { PATTERN_ROUND } from '../core/practice/patterns'
 import { PATH_PARTS } from '../core/progress/progress'
@@ -503,4 +504,30 @@ test('nhật ký của Minh: nghe từ lạ trước, bấm mới đọc cả đ
   expect(has(diary.lines[1].pinyin)).toBe(true)
   await user.click(button('Xong'))
   expect(screen.getByText('Minh đã kể')).toBeTruthy()
+})
+
+test('nghe kỹ từng từ: chọn sai thì nghe lại được từ đã chọn, chơi hết có kết quả', async () => {
+  const { user, play, store } = openApp('/nghe-ky', afterEpisodes(4))
+  await user.click(button('Bắt đầu'))
+  for (let index = 0; index < CLOSE_ROUND; index++) {
+    const heard = play.mock.lastCall![0].hanzi
+    expect(has(heard)).toBe(false)
+    const choices = [...document.querySelectorAll<HTMLButtonElement>('[data-choice]')]
+    expect(choices).toHaveLength(3)
+    const isTarget = (choice: HTMLButtonElement) => heard.includes(choice.dataset.word ?? choice.querySelector('[data-word]')?.getAttribute('data-word') ?? '?')
+    const pick = choices.find((choice) => (index === 0 ? !isTarget(choice) : isTarget(choice)))
+    await user.click(pick!)
+    expect(has(heard)).toBe(true)
+    expect(has('Câu bạn chọn nghe thế này:')).toBe(index === 0)
+    await user.click(button(index === CLOSE_ROUND - 1 ? 'Xem kết quả' : 'Tiếp'))
+  }
+  expect(has(`Đúng ${CLOSE_ROUND - 1}/${CLOSE_ROUND}`)).toBe(true)
+  expect(has('Nghe lại 1 câu')).toBe(true)
+  expect(store.saveSettings).toHaveBeenCalledWith(expect.objectContaining({ today: expect.objectContaining({ done: ['choi'] }) }))
+})
+
+test('nghe kỹ từng từ: người mới được dẫn về học trước', () => {
+  openApp('/nghe-ky')
+  expect(has(/^Học xong tập \d+ là chơi được\.$/)).toBe(true)
+  expect(screen.getByRole('link', { name: 'Vào học' })).toBeTruthy()
 })

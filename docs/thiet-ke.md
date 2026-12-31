@@ -106,6 +106,8 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
 - **Ghép câu mới:** lấy khung của câu đã học, thay một từ mới, người học tự nói rồi tự đánh giá. Khung khác câu gốc thì cho nghe một câu mẫu cùng khung. Khung nằm ở
 - Ghép câu nhớ từng câu đã nói (`settings.said`: `tron` hoặc `vap`). Mỗi lượt có tối đa nửa số câu là câu còn vấp, phần còn lại ưu tiên câu chưa thử. Trang Luyện tập báo số câu chưa thử.
   `content/patterns.json`, câu được ghép trong mã nên cũng luôn dùng giọng máy.
+- **Nghe kỹ từng từ:** `/nghe-ky`, dùng lại các khung của Ghép câu. App đọc một câu, ba đáp án cùng khung và chỉ khác một từ, chọn trong các từ gần âm nhất
+  (`closeListening.ts`). Các trò nghe khác hỏi nghĩa cả câu nên bắt được một từ là đoán ra, trò này thì không. Mở khi đã học được ba khung.
 - **Tự giới thiệu:** `/gioi-thieu`, người học chọn họ, quê, nghề, lý do học… và app ghép thành một bài nói (`content/about.json`, `aboutMe.ts`). Câu nào không chọn thì bỏ khỏi bài. Tập từng câu rồi nói liền cả bài khi chỉ nhìn ý tiếng Việt. Lúc nói liền, người học có thể ghi cả bài (tối đa 90 giây, không tự dừng); app giữ bản đầu tiên và bản mới nhất trong kho giọng, mã `tu-gioi-thieu`, nghe lại ở Album. Lựa chọn lưu ở `settings.about`. Câu ghép trong mã nên luôn dùng giọng máy.
 - **Nghe lén:** 24 đoạn hội thoại ngắn và 21 tin nhắn thoại, loa thông báo, 8 đoạn nhật ký của Minh dài 5 tới 7 câu, có vài từ lạ cho nghe trước (`words`), tất cả ở `content/messages.json`, không hiện chữ. Nghe cả đoạn, trả lời 2 hoặc 3 câu hỏi, rồi mới xem lời thoại. Trả lời xong mỗi câu hỏi, app chỉ ra câu có đáp án (`line`) để nghe lại.
   Nội dung nằm ở `content/overheard.json`, mỗi bài một đoạn, mở khi học hết câu của bài đó.

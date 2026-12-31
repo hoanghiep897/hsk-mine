@@ -14,6 +14,7 @@ import { CallPage } from '../features/call/CallPage'
 import { MissionsPage } from '../features/mission/MissionsPage'
 import { OverheardPage } from '../features/overheard/OverheardPage'
 import { PhrasebookPage } from '../features/phrasebook/PhrasebookPage'
+import { CloseListeningPage } from '../features/practice/CloseListeningPage'
 import { NonstopPage } from '../features/practice/NonstopPage'
 import { NumbersPage } from '../features/practice/NumbersPage'
 import { PatternPage } from '../features/practice/PatternPage'
@@ -48,6 +49,7 @@ function Screens() {
         <Route path="/nghe-lien-tuc" element={<NonstopPage />} />
         <Route path="/nghe-len" element={<OverheardPage />} />
         <Route path="/nghe-so" element={<NumbersPage />} />
+        <Route path="/nghe-ky" element={<CloseListeningPage />} />
         <Route path="/ghep-cau" element={<PatternPage />} />
         <Route path="/gioi-thieu" element={<AboutPage />} />
         <Route path="/dap-ngay" element={<ReplyPage />} />

@@ -20,15 +20,16 @@ export function TipCard({ card, player }: { card: IntroCard; player: Player }) {
               className="flex min-h-20 w-full items-center gap-4 rounded-2xl bg-surface px-4 py-3 text-left transition-transform active:scale-[0.98]"
             >
               <Icon name="play" className="size-7 text-brand" />
-              <span className="flex-1">
+              {/* Không đủ chỗ thì nghĩa xuống dòng dưới, để pinyin không bị bẻ giữa từ. */}
+              <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
                 <Pinyin
                   pinyin={example.pinyin}
                   sandhi={example.sandhi}
                   size="md"
                   isPlaying={isClipPlaying(player, example.hanzi)}
                 />
+                <span>{example.meaning}</span>
               </span>
-              <span className="max-w-[45%] text-right">{example.meaning}</span>
             </button>
           </li>
         ))}

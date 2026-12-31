@@ -54,7 +54,7 @@ export type SaidSentences = Readonly<Record<string, 'tron' | 'vap'>>
 const MAX_STUMBLED = PATTERN_ROUND / 2
 
 /** Mọi câu ghép được từ các khung đã mở, chia theo khung. */
-function openGroups(patterns: readonly Pattern[], learnedIds: ReadonlySet<string>): PatternQuestion[][] {
+export function openGroups(patterns: readonly Pattern[], learnedIds: ReadonlySet<string>): PatternQuestion[][] {
   return patterns.filter((pattern) => learnedIds.has(pattern.phrase)).map((pattern) =>
     pattern.words.map((word, at) => ({
       id: `${pattern.id}-${word.hanzi}`,

@@ -17,6 +17,9 @@ export function optionState<T>(option: T, target: T, chosen: T | null): OptionSt
   return option === chosen ? 'wrong' : 'other'
 }
 
+/** Nhãn nằm đè lên viền. Để trong dòng thì câu dài bị xuống hàng, các nút khác xê dịch ngay lúc đang bấm nhanh. */
+const TAG = 'absolute -top-3 right-3 flex items-center gap-1 rounded-full border-2 px-2 text-sm font-bold'
+
 type Props = { state: OptionState; onChoose: () => void; children: ReactNode }
 
 export function OptionButton({ state, onChoose, children }: Props) {
@@ -31,12 +34,12 @@ export function OptionButton({ state, onChoose, children }: Props) {
     >
       <span className="flex-1">{children}</span>
       {state === 'correct' && (
-        <span className="flex items-center gap-1 text-base font-bold text-good">
-          <Icon name="check" className="size-5" />
+        <span className={`${TAG} border-good bg-good-bg text-good`}>
+          <Icon name="check" className="size-4" />
           Đúng
         </span>
       )}
-      {state === 'wrong' && <span className="text-base font-bold text-bad">Bạn chọn</span>}
+      {state === 'wrong' && <span className={`${TAG} border-bad bg-bad-bg text-bad`}>Bạn chọn</span>}
     </button>
   )
 }
