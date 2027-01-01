@@ -16,7 +16,7 @@ const TITLES: Readonly<Record<MilestoneKind, (target: number) => string>> = {
   ngay: (target) => `Học ${target} ngày liền`,
   tap: (target) => (target === 1 ? 'Xong tập đầu tiên' : `Xong ${target} tập`),
   'thu-thach': (target) => `${target} câu trong 60 giây`,
-  'ket-cuc': (target) => (target === 1 ? 'Kết cục đầu tiên' : `Gặp ${target} kết cục`),
+  'ket-cuc': (target) => (target === 1 ? 'Xoay xở xong một chuyện' : `Gặp ${target} kết cục`),
 }
 const KINDS = Object.keys(TARGETS) as MilestoneKind[]
 
@@ -57,9 +57,10 @@ export function newlyReached(before: readonly Milestone[], after: readonly Miles
   return fresh.length <= MAX_NEW_AT_ONCE ? fresh.at(-1) : undefined
 }
 
-/** Cột mốc gần đạt nhất trong số đã bắt đầu. */
+/** Cột mốc gần đạt nhất. Người mới tinh thì chưa gợi ý, để trang chủ gọn. */
 export function nearestMilestone(items: readonly Milestone[]): Milestone | undefined {
+  if (items.every((item) => item.value === 0)) return undefined
   return items
-    .filter((item) => !item.isReached && item.value > 0)
-    .toSorted((a, b) => b.value / b.target - a.value / a.target)[0]
+    .filter((item) => !item.isReached)
+    .toSorted((a, b) => b.value / b.target - a.value / a.target || a.target - b.target)[0]
 }

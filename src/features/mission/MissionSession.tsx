@@ -122,9 +122,10 @@ export function MissionSession({ mission, onClose, onDone }: Props) {
       </ul>
       <div ref={current} key={turns.length} className="step-in flex flex-1 scroll-mt-4 flex-col pt-3">
         {turns.length === 0 && phase.name === 'chon' && (
-          <div className="mb-5">
-            <Scene place={mission.place} partner={mission.partner} minhMood="nghi" className="h-36 rounded-3xl short:hidden sideways:hidden" />
-            <p className="mt-3 text-xl leading-snug short:mt-0">{mission.goal}</p>
+          <div className="mb-5 empty:hidden">
+            <Scene place={mission.place} partner={mission.partner} minhMood="nghi" className="h-28 rounded-3xl [@media(max-height:760px)]:hidden sideways:hidden" />
+            {/* Lời dẫn đã kể đủ, và ý chính vừa đọc ở danh sách: nhường chỗ cho các lựa chọn. */}
+            {!step.note && <p className="mt-3 text-xl leading-snug short:mt-0">{mission.goal}</p>}
           </div>
         )}
         {step.note && !isRepeat && <p className="mb-4 text-xl leading-snug">{step.note}</p>}

@@ -72,7 +72,7 @@ export function PracticePage() {
       <section className="mt-6">
         <h2 className="text-xl font-bold">Tra cứu</h2>
         <ul className="mt-3">
-          <PracticeRow to="/phien-am" icon="ear" title="Cách đọc phiên âm" detail="q, c, zh, x… đọc thế nào cho khỏi sai" />
+          <PracticeRow to="/phien-am" icon="letters" title="Cách đọc phiên âm" detail="q, c, zh, x… đọc thế nào cho khỏi sai" />
         </ul>
       </section>
     </TabPage>

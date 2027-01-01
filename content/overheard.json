@@ -1058,7 +1058,7 @@
         "hanzi": "对不起！您住几号房间？",
         "pinyin": "Duìbuqǐ! Nín zhù jǐ hào fángjiān?",
         "sandhi": [],
-        "meaning": "Xin lỗi! Bà ở phòng số mấy ạ?",
+        "meaning": "Xin lỗi! Anh/chị ở phòng số mấy ạ?",
         "audio": {
           "normal": null,
           "slow": null
@@ -3030,7 +3030,7 @@
             "rule": "3-3"
           }
         ],
-        "meaning": "Không sao. Cho tôi xin hộ chiếu của chị.",
+        "meaning": "Không sao. Cho tôi xin hộ chiếu của anh/chị.",
         "audio": {
           "normal": null,
           "slow": null

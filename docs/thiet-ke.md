@@ -16,6 +16,7 @@ Chỉ luyện nghe và nói. Không dạy viết chữ Hán. Không chấm đi�
   đọc bằng giọng máy, rung, lưu file, giữ sáng màn hình, cách cài (luôn là `da-cai`); nút back của Android cần nối vào `history.back()`.
 
 ## Quy ước
+- Người ta nói với Minh thì dịch 您 là "anh/chị", vì một câu có thể dùng lại ở nhiều chuyện.
 - Mỗi câu có 2 thẻ: nghe rồi nhớ nghĩa; thấy tiếng Việt rồi nói tiếng Trung. Thẻ được tạo khi học xong một chặng, hẹn ôn
   từ 4 giờ sáng hôm sau. Câu nào trả lời sai trong chặng thì tới hạn ngay.
 - Thẻ hẹn từ một ngày trở lên thì ôn được từ 4 giờ sáng ngày đó, không phải đợi đúng giờ đã ôn lần trước.
@@ -104,13 +105,14 @@ Mỗi tập có 3 chặng ngắn, sau đó đóng vai Minh trong hội thoại. 
   Trong Cài đặt có thể đặt mục tiêu 15, 30 hoặc 45 phút mỗi ngày (`settings.goal`, mặc định không đặt), trang chủ hiện thanh tiến độ.
   Thứ Hai thì trang chủ có thêm một dòng tổng kết tuần trước.
 - **Ghép câu mới:** lấy khung của câu đã học, thay một từ mới, người học tự nói rồi tự đánh giá. Khung khác câu gốc thì cho nghe một câu mẫu cùng khung. Khung nằm ở
-- Ghép câu nhớ từng câu đã nói (`settings.said`: `tron` hoặc `vap`). Mỗi lượt có tối đa nửa số câu là câu còn vấp, phần còn lại ưu tiên câu chưa thử. Trang Luyện tập báo số câu chưa thử.
   `content/patterns.json`, câu được ghép trong mã nên cũng luôn dùng giọng máy.
+- Ghép câu nhớ từng câu đã nói (`settings.said`: `tron` hoặc `vap`). Mỗi lượt có tối đa nửa số câu là câu còn vấp, phần còn lại ưu tiên câu chưa thử. Trang Luyện tập báo số câu chưa thử.
 - **Nghe kỹ từng từ:** `/nghe-ky`, dùng lại các khung của Ghép câu. App đọc một câu, ba đáp án cùng khung và chỉ khác một từ, chọn trong các từ gần âm nhất
   (`closeListening.ts`). Các trò nghe khác hỏi nghĩa cả câu nên bắt được một từ là đoán ra, trò này thì không. Mở khi đã học được ba khung.
 - **Tự giới thiệu:** `/gioi-thieu`, người học chọn họ, quê, nghề, lý do học… và app ghép thành một bài nói (`content/about.json`, `aboutMe.ts`). Câu nào không chọn thì bỏ khỏi bài. Tập từng câu rồi nói liền cả bài khi chỉ nhìn ý tiếng Việt. Lúc nói liền, người học có thể ghi cả bài (tối đa 90 giây, không tự dừng); app giữ bản đầu tiên và bản mới nhất trong kho giọng, mã `tu-gioi-thieu`, nghe lại ở Album. Lựa chọn lưu ở `settings.about`. Câu ghép trong mã nên luôn dùng giọng máy.
 - **Nghe lén:** 24 đoạn hội thoại ngắn và 21 tin nhắn thoại, loa thông báo, 8 đoạn nhật ký của Minh dài 5 tới 7 câu, có vài từ lạ cho nghe trước (`words`), tất cả ở `content/messages.json`, không hiện chữ. Nghe cả đoạn, trả lời 2 hoặc 3 câu hỏi, rồi mới xem lời thoại. Trả lời xong mỗi câu hỏi, app chỉ ra câu có đáp án (`line`) để nghe lại.
   Nội dung nằm ở `content/overheard.json`, mỗi bài một đoạn, mở khi học hết câu của bài đó.
+  Danh sách lọc được theo loại, đoạn đã nghe gập lại ở cuối. Xem lời thoại xong thì "Đoạn tiếp" mở thẳng đoạn chưa nghe kế tiếp cùng loại.
   Xem lời thoại xong thì có thể **Nói đuổi**: app đọc một câu, chừa một khoảng lặng dài hơn câu đó để người học nói lại, rồi tự sang câu sau. Không ghi âm, không chấm điểm.
 - **Câu hay quên:** câu từng nhớ rồi quên khi ôn được đưa lên đầu Sổ câu và nghe liên tục riêng được.
 - **Số, giá, ngày giờ:** số sinh ngẫu nhiên trong `src/core/practice/numbers.ts`, nên phần này luôn dùng giọng máy.

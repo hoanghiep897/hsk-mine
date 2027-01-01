@@ -360,11 +360,26 @@ test('tin nhắn thoại: nghe một người nói, nghe xong được đánh d�
     await user.click(button(answer))
     await user.click(button(text === questions.at(-1)!.text ? 'Xem lời thoại' : 'Tiếp'))
   }
-  await user.click(button('Đoạn khác'))
-  expect(button(new RegExp(title)).textContent).toContain('Đã nghe')
-  expect(screen.getAllByText('Đã nghe')).toHaveLength(1)
-  // Đoạn đã nghe lùi xuống cuối danh sách.
+  await user.click(button('Đóng'))
+  // Đoạn đã nghe được gập lại ở cuối danh sách.
+  expect(screen.getByText('Đã nghe').closest('details')?.textContent).toContain(title)
   expect(screen.getAllByRole('listitem').findLast((row) => row.querySelector('button'))?.textContent).toContain(title)
+})
+
+test('nghe lén: lọc theo loại, nghe xong thì mở thẳng đoạn chưa nghe kế tiếp cùng loại', async () => {
+  const { user } = openApp('/nghe-len', afterEpisodes(12))
+  await user.click(screen.getByRole('radio', { name: 'Loa' }))
+  const kinds = messages.filter(({ kind, lesson }) => kind === 'loa' && lessons.some(({ id, order }) => id === lesson && order <= 12))
+  const last = kinds.at(-1)!
+  expect(screen.getAllByRole('button', { name: /^Tập \d+/ })).toHaveLength(kinds.length)
+  await user.click(button(new RegExp(last.title)))
+  await user.click(button('Trả lời câu hỏi'))
+  for (const { answer } of last.questions) {
+    await user.click(button(answer))
+    await user.click(button(/^(Tiếp|Xem lời thoại)$/))
+  }
+  await user.click(button('Đoạn tiếp'))
+  expect(screen.getByRole('heading', { name: kinds.at(-2)!.title })).toBeTruthy()
 })
 
 test('nghe liên tục, hội thoại: đọc liền các câu theo thứ tự, tập mới nhất trước', async () => {

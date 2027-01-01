@@ -12,6 +12,15 @@ export function isOverheardOpen(item: Overheard, lessons: readonly Lesson[], lea
   return phrases.length > 0 && phrases.every((phrase) => learned.includes(phrase))
 }
 
+export type OverheardFilter = Overheard['kind'] | 'tat-ca'
+
+/** Chia đoạn đã mở thành chưa nghe và đã nghe, đoạn của tập mới nhất đứng trước. */
+export function splitByHeard(open: readonly Overheard[], heard: readonly string[], filter: OverheardFilter): { fresh: Overheard[]; done: Overheard[] } {
+  const shown = open.filter(({ kind }) => filter === 'tat-ca' || kind === filter).toReversed()
+  const isHeard = (item: Overheard) => heard.includes(overheardId(item))
+  return { fresh: shown.filter((item) => !isHeard(item)), done: shown.filter(isHeard) }
+}
+
 export function overheardQuestions({ questions, lines }: Overheard, random: Random = Math.random): OverheardQuestion[] {
   return questions.map(({ text, answer, wrong, line }) => {
     const source = lines.find(({ id }) => id === line)

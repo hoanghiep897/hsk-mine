@@ -512,7 +512,7 @@
     "phrase": "l08-y-la-mai-hop",
     "before": {"hanzi": "您的意思是", "pinyin": "Nín de yìsi shì", "sandhi": []},
     "after": {"hanzi": "开会吗？", "pinyin": "kāihuì ma?", "sandhi": []},
-    "meaning": "Ý ông/bà là {} họp phải không?",
+    "meaning": "Ý anh/chị là {} họp phải không?",
     "words": [
       {"hanzi": "后天", "pinyin": "hòutiān", "meaning": "ngày kia"},
       {"hanzi": "今天下午", "pinyin": "jīntiān xiàwǔ", "meaning": "chiều nay"},

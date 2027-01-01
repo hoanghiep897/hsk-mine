@@ -63,3 +63,9 @@ test('chỉ đếm kết cục của đúng nhiệm vụ đó', () => {
   expect(foundEnds(item, ['thu/het', 'khac/khac']).map(({ id }) => id)).toEqual(['het'])
   expect(() => findLine(index, 'khong-co')).toThrow('không tồn tại')
 })
+
+test('không ai gọi Minh là "chị"', () => {
+  const heard = missions.flatMap(({ steps, ends }) => [...steps.map(({ them }) => them), ...ends.map(({ them }) => them)]).flatMap((ids) => ids ?? [])
+  const wrong = heard.map((id) => findLine(index, id).meaning).filter((meaning) => /(?<!anh\/)chị(?!\p{L})|^.*! Bà ở/iu.test(meaning))
+  expect(wrong).toEqual([])
+})

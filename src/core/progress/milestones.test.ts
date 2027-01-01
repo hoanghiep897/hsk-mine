@@ -29,7 +29,12 @@ test('mỗi loại chỉ hiện mốc đã đạt và một mốc kế tiếp', 
 })
 
 test('gặp kết cục đầu tiên thì có mốc', () => {
-  expect(newlyReached(milestones(none), milestones({ ...none, endings: 1 }))?.title).toBe('Kết cục đầu tiên')
+  expect(newlyReached(milestones(none), milestones({ ...none, endings: 1 }))?.title).toBe('Xoay xở xong một chuyện')
+})
+
+test('còn mốc chưa bắt đầu thì vẫn gợi ý, không báo đã đạt hết', () => {
+  const days = Array.from({ length: 28 }, (_, index) => `2026-01-${String(index + 1).padStart(2, '0')}`)
+  expect(nearestMilestone(milestones({ ...none, learned: 240, episodes: 24, days }))?.id).toBe('ket-cuc-1')
 })
 
 test('người mới chưa có mốc nào để gợi ý', () => {
